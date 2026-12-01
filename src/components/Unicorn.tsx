@@ -49,9 +49,7 @@ export default function Unicorn({ src }: Readonly<{ src: string }>) {
     const element = ref.current;
     if (
       !element ||
-      !window.matchMedia(
-        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-      ).matches
+      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches
     )
       return;
     let scene: UnicornScene | null = null;

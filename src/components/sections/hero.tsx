@@ -1,6 +1,6 @@
 import Unicorn from "@/components/Unicorn";
 import { profile } from "@/lib/data";
-import { ArrowDown, FileText, Mail } from "lucide-react";
+import { ArrowRight, FileText, Mail } from "lucide-react";
 import Link from "next/link";
 
 export default function Hero() {
@@ -8,52 +8,50 @@ export default function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-title"
-      className="relative isolate overflow-hidden border-b border-border pt-16"
+      className="relative isolate mt-16 overflow-hidden border-b border-border bg-background text-foreground"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#07342f_0%,transparent_58%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#07342f_0%,transparent_58%)]"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 hidden opacity-35 md:block motion-reduce:hidden"
-      >
+      <div aria-hidden="true" className="absolute inset-0 motion-reduce:hidden">
         <Unicorn src="/src/img/index/hero-bg.json" />
       </div>
-      <div className="mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-6 md:pt-20 md:pb-16 lg:px-8">
-        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
-          Pakistan · Open to remote roles
-        </p>
-        <h1
-          id="hero-title"
-          className="mt-4 text-4xl leading-[1.04] font-medium tracking-[-0.055em] text-foreground sm:text-6xl lg:text-7xl"
-        >
-          {profile.name}
-          <span className="mt-1 block font-light">Full-stack engineer</span>
-        </h1>
-        <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-foreground-muted md:text-lg">
-          I build React and Next.js apps, Python APIs, and real-time voice
-          systems.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center gap-2.5">
-          <a
-            href="#work"
-            className="portfolio-action bg-foreground text-background hover:opacity-85"
-          >
-            Selected work <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
-          <Link
-            href="/resume"
-            className="portfolio-action border border-border-strong text-foreground hover:border-accent"
-          >
-            Résumé <FileText aria-hidden="true" className="size-4" />
-          </Link>
-          <a
-            href={`mailto:${profile.email}`}
-            className="portfolio-action border border-border-strong text-foreground hover:border-accent"
-          >
-            Email <Mail aria-hidden="true" className="size-4" />
-          </a>
+      <div className="pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
+        <div className="max-w-5xl">
+          <h1 className="nd-heading-2xl" id="hero-title">
+            Shipping full-stack <br className="hidden md:block" />
+            <span className="font-light">
+              products with intelligent, real-time systems.
+            </span>
+          </h1>
+          <p className="nd-body-xl mt-5 max-w-[30rem] font-medium text-foreground-muted md:mt-6">
+            I&apos;m {profile.name}, a full-stack engineer building React and
+            Next.js apps, Python APIs, and real-time voice systems.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-2.5 md:mt-13">
+            <a
+              href="#work"
+              className="portfolio-action pointer-events-auto bg-foreground pl-5 text-background hover:opacity-85"
+            >
+              See what shipped
+              <span className="flex size-8 items-center justify-center rounded-full bg-background text-accent">
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </span>
+            </a>
+            <Link
+              href="/resume"
+              className="portfolio-action pointer-events-auto border border-border-strong bg-background/70 text-foreground hover:border-accent"
+            >
+              Résumé <FileText aria-hidden="true" className="size-4" />
+            </Link>
+            <a
+              href={`mailto:${profile.email}`}
+              className="portfolio-action pointer-events-auto border border-border-strong bg-background/70 text-foreground hover:border-accent"
+            >
+              Email <Mail aria-hidden="true" className="size-4" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
