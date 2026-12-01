@@ -5,10 +5,14 @@ import { usePathname } from "next/navigation";
 
 export default function Nav() {
   const pathname = usePathname();
+  const workActive = pathname === "/work" || pathname.startsWith("/work/");
 
   return (
     <header className="animate-nav-in fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl backdrop-saturate-150">
-      <nav className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 font-mono tracking-wider sm:px-6 lg:px-8">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 font-mono tracking-wider sm:px-6 lg:px-8"
+      >
         <Link
           href="/"
           className="group flex items-center gap-2 text-foreground"
@@ -19,7 +23,12 @@ export default function Nav() {
         </Link>
         <div className="flex items-center gap-2">
           <NavLink to="/" label="Home" active={pathname === "/"} />
-          <NavLink to="/work" label="Work" active={pathname === "/work"} />
+          <NavLink to="/work" label="Work" active={workActive} />
+          <NavLink
+            to="/resume"
+            label="Résumé"
+            active={pathname === "/resume"}
+          />
         </div>
       </nav>
     </header>
@@ -30,11 +39,16 @@ function NavLink({
   to,
   label,
   active,
-}: Readonly<{ to: "/" | "/work"; label: string; active: boolean }>) {
+}: Readonly<{
+  to: "/" | "/work" | "/resume";
+  label: string;
+  active: boolean;
+}>) {
   return (
     <Link
       href={to}
-      className={`rounded-full border px-3 py-1.5 font-mono text-xs uppercase tracking-widest transition-colors ${
+      aria-current={active ? "page" : undefined}
+      className={`rounded-full border px-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent font-mono text-xs uppercase tracking-widest transition-colors ${
         active
           ? "border-white/10 bg-white/10 text-foreground"
           : "border-transparent text-foreground-muted hover:text-foreground"

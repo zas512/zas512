@@ -878,3 +878,46 @@ body {
     border-style: solid;
   }
 }
+
+
+.portfolio-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border-radius: 999px;
+  padding: .5rem .9rem;
+  font-size: .875rem;
+  font-weight: 600;
+  transition: border-color .2s, opacity .2s;
+}
+
+.portfolio-action:focus-visible,
+.portfolio-skip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portfolio-skip {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: .5rem;
+  padding: .65rem 1rem;
+  color: var(--background);
+  background: var(--foreground);
+}
+
+.portfolio-skip:focus { transform: none; }
+
+@media print {
+  body:has(.portfolio-resume) { color: #111; background: #fff; }
+  body:has(.portfolio-resume) > header,
+  body:has(.portfolio-resume) > .portfolio-skip { display: none; }
+  .portfolio-resume { padding: 0; }
+  .portfolio-resume * { color: #111 !important; border-color: #bbb !important; }
+  .portfolio-resume article { break-inside: avoid; }
+}

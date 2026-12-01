@@ -1,50 +1,59 @@
 import Unicorn from "@/components/Unicorn";
 import { profile } from "@/lib/data";
+import { ArrowDown, FileText, Mail } from "lucide-react";
+import Link from "next/link";
 
 export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative mt-10 mx-0 mb-0 overflow-hidden bg-nd-inverse text-nd-high-em-text text-left border-b border-nd-border-light"
       aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden border-b border-border pt-16"
     >
-      <Unicorn src="/src/img/index/hero-bg.json" />
-      <div className="flex min-h-175">
-        <div className="max-w-screen-2xl w-full mx-auto px-5 md:px-8 xl:px-10 flex flex-col justify-between relative pt-12 xl:pt-41.25 md:pb-8 xl:pb-10 min-h-[calc(100svh-2.5rem)]">
-          <div className="max-w-5xl">
-            <h1 className="nd-heading-2xl" id="hero-title">
-              Shipping full-stack <br />
-              <span className="font-light">
-                products with intelligent, real-time systems.
-              </span>
-            </h1>
-            <p className="text-nd-mid-em-text font-medium max-md:mt-5 md:mt-6 nd-body-xl xl:max-w-110">
-              I&apos;m {profile.shortName}, a {profile.role} specializing in
-              scalable multi-tenant platforms, async state machines, and
-              polished interfaces.
-            </p>
-            <div className="mt-13">
-              <button
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-11 px-6 rounded-full md:h-12 nd-body-m py-3 bg-nd-cta text-nd-inverse hover:bg-nd-primary/90! md:tracking-[-0.18px]"
-                aria-label="See what shipped"
-              >
-                <span>See what shipped</span>
-                <span className="-mr-3 p-1 size-8! bg-nd-inverse text-nd-cta rounded-full inline-flex items-center justify-center">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    width="24"
-                    height="24"
-                    fill="currentColor"
-                    className="size-4! block"
-                    aria-hidden="true"
-                  >
-                    <path d="M6 13h6v4l6-5-6-5v4H6z" />
-                  </svg>
-                </span>
-              </button>
-            </div>
-          </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#07342f_0%,transparent_58%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 hidden opacity-35 md:block motion-reduce:hidden"
+      >
+        <Unicorn src="/src/img/index/hero-bg.json" />
+      </div>
+      <div className="mx-auto max-w-7xl px-5 pt-12 pb-10 sm:px-6 md:pt-20 md:pb-16 lg:px-8">
+        <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+          Pakistan · Open to remote roles
+        </p>
+        <h1
+          id="hero-title"
+          className="mt-4 text-4xl leading-[1.04] font-medium tracking-[-0.055em] text-foreground sm:text-6xl lg:text-7xl"
+        >
+          {profile.name}
+          <span className="mt-1 block font-light">Full-stack engineer</span>
+        </h1>
+        <p className="mt-5 max-w-[34rem] text-base leading-relaxed text-foreground-muted md:text-lg">
+          I build React and Next.js apps, Python APIs, and real-time voice
+          systems.
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-2.5">
+          <a
+            href="#work"
+            className="portfolio-action bg-foreground text-background hover:opacity-85"
+          >
+            Selected work <ArrowDown aria-hidden="true" className="size-4" />
+          </a>
+          <Link
+            href="/resume"
+            className="portfolio-action border border-border-strong text-foreground hover:border-accent"
+          >
+            Résumé <FileText aria-hidden="true" className="size-4" />
+          </Link>
+          <a
+            href={`mailto:${profile.email}`}
+            className="portfolio-action border border-border-strong text-foreground hover:border-accent"
+          >
+            Email <Mail aria-hidden="true" className="size-4" />
+          </a>
         </div>
       </div>
     </section>

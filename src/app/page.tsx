@@ -8,16 +8,16 @@ import { Timeline } from "@/components/sections/timeline";
 
 export default function Home() {
   return (
-    <>
+    <main>
       <Hero />
-      <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-12 sm:px-6 lg:px-8">
+        <FeaturedWork />
         <Bento />
         <Timeline />
         <TechOrbit />
-        <FeaturedWork />
         <GithubActivity />
         <Contact />
       </div>
-    </>
+    </main>
   );
 }

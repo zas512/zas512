@@ -47,7 +47,13 @@ export default function Unicorn({ src }: Readonly<{ src: string }>) {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (
+      !element ||
+      !window.matchMedia(
+        "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      ).matches
+    )
+      return;
     let scene: UnicornScene | null = null;
     let cancelled = false;
     loadUnicorn()
@@ -56,8 +62,8 @@ export default function Unicorn({ src }: Readonly<{ src: string }>) {
           element,
           filePath: src,
           production: true,
-          lazyLoad: true
-        })
+          lazyLoad: true,
+        }),
       )
       .then((s) => {
         if (cancelled) s.destroy();
@@ -72,10 +78,5 @@ export default function Unicorn({ src }: Readonly<{ src: string }>) {
     };
   }, [src]);
 
-  return (
-    <div
-      ref={ref}
-      className="absolute inset-0 z-0 size-full"
-    />
-  );
+  return <div ref={ref} className="absolute inset-0 z-0 size-full" />;
 }

@@ -1,18 +1,12 @@
 "use client";
 import { projects, type Project } from "@/lib/data";
-import { gsap } from "gsap";
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowUpRight,
-  Database,
-  Lock
-} from "lucide-react";
-import Image from "next/image";
+import { ProjectPreview } from "@/components/project-preview";
+import { projectNotes } from "@/lib/portfolio";
+import { AlertCircle, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiGithub } from "react-icons/si";
-import { use, useEffect, useRef, useState } from "react";
+import { use } from "react";
 
 function isVideoUrl(url: string) {
   if (!url) {
@@ -25,113 +19,6 @@ function isVideoUrl(url: string) {
     normalized.endsWith(".webm") ||
     normalized.endsWith(".ogg") ||
     normalized.includes("/video/upload/")
-  );
-}
-
-function isTrustedRemoteImage(url: string) {
-  return /^https:\/\/res\.cloudinary\.com\//i.test(url);
-}
-
-function mediaKey(src: string, index: number) {
-  return `${src}-${index}`;
-}
-
-function HeroMedia({
-  title,
-  image,
-  video,
-  onImageError,
-  heroImageFailed
-}: Readonly<{
-  title: string;
-  image?: string;
-  video?: string;
-  onImageError: () => void;
-  heroImageFailed: boolean;
-}>) {
-  if (video) {
-    return (
-      <video
-        src={video}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 size-full object-cover opacity-90"
-      />
-    );
-  }
-
-  if (image && !heroImageFailed && isTrustedRemoteImage(image)) {
-    return (
-      <Image
-        src={image}
-        alt={title}
-        fill
-        sizes="(max-width: 768px) 100vw, 80vw"
-        onError={onImageError}
-        className="absolute inset-0 size-full object-cover opacity-90"
-      />
-    );
-  }
-
-  return (
-    <div className="absolute inset-0 flex items-center justify-center bg-black/35">
-      <div className="rounded-full border border-white/10 bg-white/5 px-4 py-2 font-mono text-xs uppercase tracking-[0.16em] text-white/70">
-        Media unavailable
-      </div>
-    </div>
-  );
-}
-
-function GalleryMedia({
-  src,
-  index,
-  title,
-  failed,
-  onImageError
-}: Readonly<{
-  src: string;
-  index: number;
-  title: string;
-  failed: boolean;
-  onImageError: () => void;
-}>) {
-  if (isVideoUrl(src)) {
-    return (
-      <video
-        src={src}
-        controls
-        loop
-        muted
-        playsInline
-        className="aspect-4/3 w-full object-cover transition duration-700"
-      />
-    );
-  }
-
-  if (failed || !isTrustedRemoteImage(src)) {
-    return (
-      <div className="flex aspect-4/3 items-center justify-center bg-black/20 text-center">
-        <span className="px-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-          Image unavailable
-        </span>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative aspect-4/3">
-      <Image
-        src={src}
-        alt={`${title} screenshot ${index + 1}`}
-        fill
-        sizes="(max-width: 768px) 100vw, 50vw"
-        loading="lazy"
-        onError={onImageError}
-        className="object-cover transition duration-700"
-      />
-    </div>
   );
 }
 
@@ -150,44 +37,14 @@ function projectRepoHref(project: Project) {
 }
 
 export function ProjectPageClient({
-  project: p
+  project: p,
 }: Readonly<{ project: Project }>) {
-  const pageRef = useRef<HTMLDivElement>(null);
-  const [heroImageFailed, setHeroImageFailed] = useState(false);
-  const [galleryImageFailed, setGalleryImageFailed] = useState<
-    Record<string, boolean>
-  >({});
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const staggers = pageRef.current?.querySelectorAll(".animate-stagger");
-      if (!staggers || staggers.length === 0) {
-        return;
-      }
-
-      gsap.fromTo(
-        staggers,
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.64,
-          stagger: 0.06,
-          ease: "power4.out",
-          delay: 0.06
-        }
-      );
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, [p.slug]);
-
-  const hasMedia = Boolean(p.image || p.video);
+  const notes = projectNotes[p.slug];
   const repoHref = projectRepoHref(p);
-  const isPrivateRepo = !repoHref;
+  const isPrivateRepo = projectStatus(p) === "Proprietary";
 
   return (
-    <main ref={pageRef} className="relative overflow-hidden pt-28">
+    <main className="relative overflow-hidden pt-28">
       <div
         className={`pointer-events-none absolute -top-40 -z-10 size-125 rounded-full bg-linear-to-br ${p.accent ?? "from-primary/20 to-accent/10"} left-1/4 blur-3xl opacity-20`}
       />
@@ -196,7 +53,7 @@ export function ProjectPageClient({
       />
 
       <div className="container mx-auto max-w-5xl px-6">
-        <div className="animate-stagger">
+        <div>
           <Link
             href="/work"
             data-cursor="hover"
@@ -207,7 +64,7 @@ export function ProjectPageClient({
           </Link>
         </div>
 
-        <div className="animate-stagger mt-8">
+        <div className="mt-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-3xl">
               <div className="flex flex-wrap gap-1.5">
@@ -262,62 +119,58 @@ export function ProjectPageClient({
           </div>
         </div>
 
-        {hasMedia ? (
-          <div className="animate-stagger mt-12 overflow-hidden rounded-3xl border border-border bg-card/40 shadow-2xl">
-            <div className="relative aspect-video overflow-hidden">
-              <div
-                className={`absolute inset-0 bg-linear-to-br ${p.accent ?? "from-primary/20 to-accent/10"} opacity-40`}
-              />
-              <HeroMedia
-                title={p.title}
-                image={p.image}
-                video={p.video}
-                heroImageFailed={heroImageFailed}
-                onImageError={() => setHeroImageFailed(true)}
-              />
-              <div className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
-            </div>
-          </div>
-        ) : (
-          <div className="animate-stagger mt-12 overflow-hidden rounded-3xl border border-border bg-card/10 shadow-2xl">
-            <div className="relative flex aspect-video select-none flex-col items-center justify-center overflow-hidden p-8">
-              <div
-                className={`absolute inset-0 bg-linear-to-br ${p.accent ?? "from-neutral-900 via-neutral-950 to-neutral-900"}`}
-              />
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-size-[40px_40px] opacity-35" />
-              <div className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[96px]" />
-
-              <div className="relative z-10 flex max-w-md flex-col items-center gap-4 text-center">
-                <div className="relative flex size-20 items-center justify-center rounded-3xl border border-white/10 bg-white/5 backdrop-blur-md">
-                  <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-primary/10 to-accent/10" />
-                  {p.type === "backend" ? (
-                    <Database className="size-9 text-muted-foreground" />
-                  ) : (
-                    <Lock className="size-9 text-muted-foreground" />
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="font-display text-3xl text-foreground">{p.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {p.type === "backend"
-                      ? "Architecture, APIs, and systems design under active deployment."
-                      : "Details are restricted under non-disclosure agreements."}
-                  </p>
-                </div>
-
-                <span className="mt-2 rounded-full border border-white/5 bg-white/5 px-3 py-1 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground/80">
-                  {p.type === "backend"
-                    ? "Proprietary Backend System"
-                    : "Client NDA Protected"}
-                </span>
+        {notes && (
+          <section
+            aria-label="Case study at a glance"
+            className="mt-8 grid gap-5 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-3 sm:p-6"
+          >
+            {[
+              ["My role", p.role],
+              ["What I built", notes.contribution],
+              ["Result", notes.result],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <h2 className="font-mono text-xs tracking-wider text-accent uppercase">
+                  {label}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-foreground">
+                  {value}
+                </p>
               </div>
-              <div className="absolute inset-0 bg-linear-to-t from-background via-background/10 to-transparent" />
-            </div>
-          </div>
+            ))}
+          </section>
         )}
 
-        <div className="animate-stagger mt-16 grid grid-cols-2 gap-6 border-y border-border py-8 md:grid-cols-4">
+        {(notes || p.image) && (
+          <figure className="relative mt-7 aspect-[2.35] overflow-hidden rounded-2xl border border-border sm:aspect-[3]">
+            <ProjectPreview
+              key={p.slug}
+              image={p.image}
+              title={p.title}
+              flow={notes?.flow}
+              tags={p.tags}
+            />
+          </figure>
+        )}
+        {isPrivateRepo && (
+          <p className="mt-4 text-sm text-foreground-muted">
+            Proprietary project. Source code and private client materials are
+            not shared.
+          </p>
+        )}
+        {p.video && (
+          // biome-ignore lint/a11y/useMediaCaption: Existing product footage is provided without a caption file.
+          <video
+            src={p.video}
+            aria-label={`${p.title} product demo`}
+            controls
+            preload="none"
+            playsInline
+            className="mt-6 w-full rounded-2xl border border-border"
+          />
+        )}
+
+        <div className="mt-16 grid grid-cols-2 gap-6 border-y border-border py-8 md:grid-cols-4">
           <div>
             <div className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
               Year
@@ -344,12 +197,14 @@ export function ProjectPageClient({
           </div>
         </div>
 
-        <div className="animate-stagger mt-20 grid gap-12 md:grid-cols-5">
+        <div className="mt-20 grid gap-12 md:grid-cols-5">
           <div className="md:col-span-2">
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
               Overview
             </p>
-            <h2 className="mt-3 font-display text-3xl md:text-4xl">The brief</h2>
+            <h2 className="mt-3 font-display text-3xl md:text-4xl">
+              The brief
+            </h2>
           </div>
           <div className="space-y-6 md:col-span-3">
             <p className="text-lg leading-relaxed text-foreground/90">
@@ -369,7 +224,7 @@ export function ProjectPageClient({
         </div>
 
         {p.features && p.features.length > 0 && (
-          <div className="animate-stagger mt-20 grid gap-12 border-t border-border pt-16 md:grid-cols-5">
+          <div className="mt-20 grid gap-12 border-t border-border pt-16 md:grid-cols-5">
             <div className="md:col-span-2">
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
                 Features
@@ -381,7 +236,7 @@ export function ProjectPageClient({
             <ul className="divide-y divide-border/40 md:col-span-3">
               {p.features.map((feature, index) => (
                 <li
-                  key={`${feature}-${index}`}
+                  key={feature}
                   className="flex items-start gap-4 py-4 text-base text-foreground/90"
                 >
                   <span className="mt-0.5 font-mono text-xs text-muted-foreground">
@@ -395,7 +250,7 @@ export function ProjectPageClient({
         )}
 
         {p.stack && p.stack.length > 0 && (
-          <div className="animate-stagger mt-20 border-t border-border pt-16">
+          <div className="mt-20 border-t border-border pt-16">
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
               Tech Stack
             </p>
@@ -413,7 +268,7 @@ export function ProjectPageClient({
         )}
 
         {p.metrics && p.metrics.length > 0 && (
-          <div className="animate-stagger mt-20 space-y-6 border-t border-border pt-16">
+          <div className="mt-20 space-y-6 border-t border-border pt-16">
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
               Impact & Performance
             </p>
@@ -436,35 +291,43 @@ export function ProjectPageClient({
         )}
 
         {p.gallery && p.gallery.length > 0 && (
-          <div className="animate-stagger mt-20 space-y-6 border-t border-border pt-16">
+          <div className="mt-20 space-y-6 border-t border-border pt-16">
             <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
               Project Gallery
             </p>
             <div className="grid gap-6 md:grid-cols-2">
               {p.gallery.map((src, i) => (
                 <div
-                  key={mediaKey(src, i)}
+                  key={src}
                   className="group overflow-hidden rounded-2xl border border-border bg-secondary/10 shadow-md transition duration-300 hover:border-primary/40"
                 >
-                  <GalleryMedia
-                    src={src}
-                    index={i}
-                    title={p.title}
-                    failed={Boolean(galleryImageFailed[mediaKey(src, i)])}
-                    onImageError={() =>
-                      setGalleryImageFailed((prev) => ({
-                        ...prev,
-                        [mediaKey(src, i)]: true
-                      }))
-                    }
-                  />
+                  {isVideoUrl(src) ? (
+                    // biome-ignore lint/a11y/useMediaCaption: Existing product footage is provided without a caption file.
+                    <video
+                      src={src}
+                      aria-label={`${p.title} product demo`}
+                      controls
+                      preload="none"
+                      playsInline
+                      className="aspect-video w-full object-contain"
+                    />
+                  ) : (
+                    <div className="relative aspect-video">
+                      <ProjectPreview
+                        image={src}
+                        title={p.title}
+                        alt={`${p.title} screenshot ${i + 1}`}
+                        tags={p.tags}
+                      />
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
           </div>
         )}
 
-        <div className="animate-stagger mt-32 flex flex-col items-center gap-6 border-t border-border pt-16 pb-24 text-center">
+        <div className="mt-32 flex flex-col items-center gap-6 border-t border-border pt-16 pb-24 text-center">
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
             Next
           </p>
@@ -485,7 +348,7 @@ export function ProjectPageClient({
 }
 
 export default function ProjectPage({
-  params
+  params,
 }: Readonly<{
   params: Promise<{ id: string }>;
 }>) {

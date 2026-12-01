@@ -5,21 +5,26 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Zain Ali - Software Engineer",
+  title: "Zain Ali | Full-Stack Engineer",
   description:
-    "I am a software engineer with a passion for building scalable and efficient applications. I specialize in web development, cloud computing, and AI integration."
+    "Portfolio of Zain Ali, a full-stack engineer building React and Next.js apps, Python APIs, and real-time voice systems.",
 };
 
 export default async function RootLayout({
-  children
+  children,
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
     <html suppressHydrationWarning lang="en">
       <body className="dark">
+        <a href="#main-content" className="portfolio-skip">
+          Skip to content
+        </a>
         <Navbar />
-        {children}
+        <div id="main-content" tabIndex={-1}>
+          {children}
+        </div>
         <Analytics />
       </body>
     </html>
