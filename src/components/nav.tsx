@@ -2,6 +2,7 @@
 import { profile } from "@/lib/data";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import styles from "./nav.module.css";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -21,7 +22,16 @@ export default function Nav() {
             {profile.handle}
           </span>
         </Link>
-        <div className="flex items-center gap-2">
+        <div
+          className={`${styles.tabs} relative isolate grid items-center`}
+          data-selected={workActive ? "work" : pathname === "/" ? "home" : "none"}
+        >
+          <span
+            aria-hidden="true"
+            className={`${styles.indicator} pointer-events-none absolute inset-y-0 left-0 rounded-full`}
+          >
+            <span className={styles.glass} />
+          </span>
           <NavLink to="/" label="Home" active={pathname === "/"} />
           <NavLink to="/work" label="Work" active={workActive} />
         </div>
@@ -43,10 +53,10 @@ function NavLink({
     <Link
       href={to}
       aria-current={active ? "page" : undefined}
-      className={`inline-flex min-h-11 items-center rounded-full border px-3.5 font-sans text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${
+      className={`relative z-10 inline-flex min-h-11 items-center justify-center rounded-full border border-transparent font-sans text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
         active
-          ? "liquid-control liquid-selected"
-          : "border-transparent text-foreground-muted hover:text-foreground"
+          ? "text-[#fffbff]"
+          : "text-foreground-muted hover:text-foreground"
       }`}
     >
       {label}

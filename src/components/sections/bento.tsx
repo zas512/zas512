@@ -12,30 +12,29 @@ export function Bento() {
     {
       Icon: FileTextIcon,
       name: "Trust & Reliability",
-      description:
-        "I deliver on time, communicate clearly, and keep progress visible.",
+      description: "On-time delivery, clear communication, and zero guesswork.",
       background: <TrustCardBackground />,
-      className: "lg:col-start-1 lg:col-end-3 lg:row-start-1 lg:row-end-2",
+      className: "lg:col-start-1 lg:col-end-3 lg:row-start-1 lg:row-end-2"
     },
     {
       background: <BentoTechStackCard />,
-      className: "lg:col-start-3 lg:col-end-4 lg:row-start-1 lg:row-end-3",
+      className: "lg:col-start-3 lg:col-end-4 lg:row-start-1 lg:row-end-3"
     },
     {
       Icon: MapPin,
       name: "Remote",
       description: "Based in Pakistan, working worldwide.",
       background: <LocationCard />,
-      className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-4",
+      className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-4"
     },
     {
       background: <CollaborationBoxCard />,
-      className: "lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3",
+      className: "lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3"
     },
     {
       background: <DomainExpertiseCardBackground />,
-      className: "lg:col-start-2 lg:col-end-4 lg:row-start-3 lg:row-end-4",
-    },
+      className: "lg:col-start-2 lg:col-end-4 lg:row-start-3 lg:row-end-4"
+    }
   ];
 
   return (
@@ -50,14 +49,12 @@ export function Bento() {
           integration, scalable SaaS product architectures, and DevOps.
         </p>
       </div>
-
       <BentoGrid>
         {features.map((feature, index) => (
           <BentoCard
             key={feature.name || feature.className || index}
             {...feature}
             className={`${feature.className} liquid-panel`}
-            data-glass-card=""
           />
         ))}
       </BentoGrid>

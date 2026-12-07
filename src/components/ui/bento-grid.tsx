@@ -17,7 +17,10 @@ interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
 const BentoGrid = ({ children, className, ...props }: BentoGridProps) => {
   return (
     <div
-      className={cn("grid w-full grid-cols-3 gap-4 auto-rows-[minmax(17rem,auto)] lg:auto-rows-[minmax(16rem,1fr)]", className)}
+      className={cn(
+        "grid w-full grid-cols-3 gap-4 auto-rows-[minmax(17rem,auto)] lg:auto-rows-[minmax(16rem,1fr)]",
+        className
+      )}
       {...props}
     >
       {children}
@@ -46,24 +49,22 @@ const BentoCard = ({
         "z-0",
         Icon || name || description
           ? "absolute inset-0"
-          : "relative flex flex-1 flex-col [&>*]:grow"
+          : "relative flex flex-1 flex-col *:grow"
       )}
     >
       {background}
     </div>
     {(Icon || name || description) && (
       <div className="pointer-events-none relative z-10 mt-auto px-5 pt-8 pb-5 sm:px-6">
-        <div className="flex max-w-[23rem] flex-col gap-1">
-          {Icon ? (
-            <Icon className="size-5 text-accent" />
-          ) : null}
+        <div className="flex flex-col gap-1">
+          {Icon ? <Icon className="size-5 text-accent" /> : null}
           {name ? (
             <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
               {name}
             </h3>
           ) : null}
           {description ? (
-            <p className="max-w-lg text-sm leading-relaxed text-foreground-muted font-sans">
+            <p className="w-full text-sm leading-relaxed text-foreground-muted font-sans">
               {description}
             </p>
           ) : null}

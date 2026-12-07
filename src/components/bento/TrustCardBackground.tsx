@@ -1,5 +1,4 @@
 "use client";
-
 import { person } from "@/app/resources";
 import { loadUnicorn } from "@/components/Unicorn";
 import Image from "next/image";
@@ -10,25 +9,21 @@ const SPEED_POSTER = "/src/img/index/performance-bg.webp";
 
 export function TrustCardBackground() {
   const sceneRef = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
     const element = sceneRef.current;
     if (!element || !("IntersectionObserver" in window)) return;
-
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let intersecting = false;
     let disposed = false;
     let version = 0;
     let pending = false;
     let scene: { destroy: () => void } | undefined;
-
     function stop() {
       version += 1;
-      element?.removeAttribute("data-running");
+      if (element) delete element.dataset.running;
       scene?.destroy();
       scene = undefined;
     }
-
     function start() {
       if (
         !element ||
@@ -41,7 +36,6 @@ export function TrustCardBackground() {
       ) {
         return;
       }
-
       pending = true;
       const attempt = version;
       void loadUnicorn()
@@ -54,7 +48,7 @@ export function TrustCardBackground() {
             lazyLoad: false,
             fps: 24,
             dpi: 1,
-            scale: 0.75,
+            scale: 0.75
           });
         })
         .then((next) => {
@@ -64,7 +58,7 @@ export function TrustCardBackground() {
             return;
           }
           scene = next;
-          element.setAttribute("data-running", "");
+          if (element) element.dataset.running = "";
         })
         .catch(() => {
           // Keep the poster if the runtime or WebGL is unavailable.
@@ -85,7 +79,7 @@ export function TrustCardBackground() {
         intersecting = entry.isIntersecting && entry.intersectionRatio >= 0.18;
         sync();
       },
-      { threshold: 0.18 },
+      { threshold: 0.18 }
     );
 
     observer.observe(element);
@@ -106,21 +100,21 @@ export function TrustCardBackground() {
       aria-hidden="true"
       className="pointer-events-none relative h-full overflow-hidden"
     >
-      <div className="absolute inset-0 opacity-55">
+      <div className="absolute inset-0 bg-surface">
+        <div
+          ref={sceneRef}
+          className="peer absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 data-running:opacity-100"
+        />
         <Image
           src={SPEED_POSTER}
           alt=""
           fill
           sizes="(min-width: 1024px) 65vw, 100vw"
           unoptimized
-          className="object-cover object-center"
-        />
-        <div
-          ref={sceneRef}
-          className="absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 data-[running]:opacity-100"
+          className="object-cover object-center transition-opacity duration-300 peer-data-running:opacity-0"
         />
       </div>
-      <div className="absolute inset-0 bg-linear-to-t from-surface via-surface/75 to-transparent lg:bg-linear-to-r lg:from-surface lg:via-surface/70 lg:to-transparent" />
+      <div className="absolute inset-0 bg-background/20" />
       <Image
         src={person.avatar}
         alt=""
