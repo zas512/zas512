@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   memo,
   useCallback,
@@ -7,9 +8,8 @@ import {
   useState,
   type CSSProperties,
   type ReactNode,
-  type RefObject,
+  type RefObject
 } from "react";
-import Image from "next/image";
 import "./LogoLoop.css";
 
 const ANIMATION_CONFIG = { SMOOTH_TAU: 0.25, MIN_COPIES: 2, COPY_HEADROOM: 2 };
@@ -62,7 +62,7 @@ const toCssLength = (value?: number | string) =>
 const useResizeObserver = (
   callback: () => void,
   elements: Array<RefObject<Element | null>>,
-  dependencies: unknown[],
+  dependencies: unknown[]
 ) => {
   useEffect(() => {
     if (!window.ResizeObserver) {
@@ -89,7 +89,7 @@ const useResizeObserver = (
 const useImageLoader = (
   seqRef: RefObject<HTMLElement | null>,
   onLoad: () => void,
-  dependencies: unknown[],
+  dependencies: unknown[]
 ) => {
   useEffect(() => {
     const images = seqRef.current?.querySelectorAll("img") ?? [];
@@ -128,7 +128,7 @@ const useAnimationLoop = (
   isHovered: boolean,
   hoverSpeed: number | undefined,
   isVertical: boolean,
-  paused: boolean,
+  paused: boolean
 ) => {
   const rafRef = useRef<number | null>(null);
   const lastTimestampRef = useRef<number | null>(null);
@@ -149,39 +149,30 @@ const useAnimationLoop = (
     }
 
     const animate = (timestamp: number) => {
-      if (lastTimestampRef.current === null) {
-        lastTimestampRef.current = timestamp;
-      }
-
+      lastTimestampRef.current ??= timestamp;
       const deltaTime =
         Math.max(0, timestamp - (lastTimestampRef.current ?? timestamp)) / 1000;
       lastTimestampRef.current = timestamp;
-
-      const target = paused
-        ? 0
-        : isHovered && hoverSpeed !== undefined
-          ? hoverSpeed
-          : targetVelocity;
-
+      let target = targetVelocity;
+      if (paused) {
+        target = 0;
+      } else if (isHovered && hoverSpeed !== undefined) {
+        target = hoverSpeed;
+      }
       const easingFactor =
         1 - Math.exp(-deltaTime / ANIMATION_CONFIG.SMOOTH_TAU);
       velocityRef.current += (target - velocityRef.current) * easingFactor;
-
       if (seqSize > 0) {
         let nextOffset = offsetRef.current + velocityRef.current * deltaTime;
         nextOffset = ((nextOffset % seqSize) + seqSize) % seqSize;
         offsetRef.current = nextOffset;
-
         track.style.transform = isVertical
           ? `translate3d(0, ${-offsetRef.current}px, 0)`
           : `translate3d(${-offsetRef.current}px, 0, 0)`;
       }
-
       rafRef.current = window.requestAnimationFrame(animate);
     };
-
     rafRef.current = window.requestAnimationFrame(animate);
-
     return () => {
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
@@ -197,7 +188,7 @@ const useAnimationLoop = (
     hoverSpeed,
     isVertical,
     paused,
-    trackRef,
+    trackRef
   ]);
 };
 
@@ -217,7 +208,7 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
   ariaLabel = "Partner logos",
   className,
   style,
-  paused = false,
+  paused = false
 }: LogoLoopProps<TItem>) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -282,14 +273,14 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
   useResizeObserver(
     updateDimensions,
     [containerRef, seqRef],
-    [logos, gap, logoHeight, isVertical],
+    [logos, gap, logoHeight, isVertical]
   );
 
   useImageLoader(seqRef, updateDimensions, [
     logos,
     gap,
     logoHeight,
-    isVertical,
+    isVertical
   ]);
 
   useAnimationLoop(
@@ -300,16 +291,16 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
     isHovered,
     effectiveHoverSpeed,
     isVertical,
-    paused,
+    paused
   );
 
   const cssVariables = useMemo(
     () => ({
       "--logoloop-gap": `${gap}px`,
       "--logoloop-logoHeight": `${logoHeight}px`,
-      ...(fadeOutColor && { "--logoloop-fadeColor": fadeOutColor }),
+      ...(fadeOutColor && { "--logoloop-fadeColor": fadeOutColor })
     }),
-    [gap, logoHeight, fadeOutColor],
+    [gap, logoHeight, fadeOutColor]
   );
 
   const rootClassName = useMemo(
@@ -319,11 +310,11 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
         isVertical ? "logoloop--vertical" : "logoloop--horizontal",
         fadeOut && "logoloop--fade",
         scaleOnHover && "logoloop--scale-hover",
-        className,
+        className
       ]
         .filter(Boolean)
         .join(" "),
-    [isVertical, fadeOut, scaleOnHover, className],
+    [isVertical, fadeOut, scaleOnHover, className]
   );
 
   const handleMouseEnter = useCallback(() => {
@@ -385,7 +376,7 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
         </li>
       );
     },
-    [renderItem],
+    [renderItem]
   );
 
   const logoLists = useMemo(
@@ -399,24 +390,28 @@ const LogoLoopComponent = <TItem extends LogoLoopItem>({
           ref={copyIndex === 0 ? seqRef : undefined}
         >
           {logos.map((item, itemIndex) =>
-            renderLogoItem(item, `${copyIndex}-${itemIndex}`),
+            renderLogoItem(item, `${copyIndex}-${itemIndex}`)
           )}
         </ul>
       )),
-    [copyCount, logos, renderLogoItem],
+    [copyCount, logos, renderLogoItem]
   );
+
+  let containerWidth: string | undefined;
+  if (isVertical) {
+    const resolvedWidth = toCssLength(width);
+    containerWidth = resolvedWidth === "100%" ? undefined : resolvedWidth;
+  } else {
+    containerWidth = toCssLength(width) ?? "100%";
+  }
 
   const containerStyle = useMemo(
     (): CSSProperties => ({
-      width: isVertical
-        ? toCssLength(width) === "100%"
-          ? undefined
-          : toCssLength(width)
-        : (toCssLength(width) ?? "100%"),
+      width: containerWidth,
       ...cssVariables,
-      ...style,
+      ...style
     }),
-    [width, cssVariables, style, isVertical],
+    [width, cssVariables, style, isVertical]
   );
 
   return (
@@ -443,7 +438,7 @@ const MemoizedLogoLoop = memo(LogoLoopComponent);
 MemoizedLogoLoop.displayName = "LogoLoop";
 
 export const LogoLoop = MemoizedLogoLoop as <TItem extends LogoLoopItem>(
-  props: LogoLoopProps<TItem>,
+  props: LogoLoopProps<TItem>
 ) => ReactNode;
 
 export default LogoLoop;
