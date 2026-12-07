@@ -1,28 +1,32 @@
 import { FontPreloads } from "@/components/font-preloads";
 import Navbar from "@/components/nav";
+import { SiteAtmosphere } from "@/components/site-atmosphere";
+import styles from "@/components/site-atmosphere.module.css";
+import { Analytics } from "@vercel/analytics/next";
+import { Link } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Zain Ali | Full-Stack Engineer",
   description:
-    "Portfolio of Zain Ali, a full-stack engineer building React and Next.js apps, Python APIs, and real-time voice systems.",
+    "Portfolio of Zain Ali, a full-stack engineer building React and Next.js apps, Python APIs, and real-time voice systems."
 };
 
-export default async function RootLayout({
-  children,
+export default function RootLayout({
+  children
 }: Readonly<{
   children: ReactNode;
 }>) {
   return (
-    <html suppressHydrationWarning lang="en">
-      <body className="dark">
+    <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth">
+      <body className={`dark ${styles.site}`}>
+        <SiteAtmosphere />
         <FontPreloads />
-        <a href="#main-content" className="portfolio-skip">
+        <Link href="#main-content" className="portfolio-skip">
           Skip to content
-        </a>
+        </Link>
         <Navbar />
         <div id="main-content" tabIndex={-1}>
           {children}

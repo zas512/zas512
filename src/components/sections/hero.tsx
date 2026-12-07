@@ -1,6 +1,6 @@
 import Unicorn from "@/components/Unicorn";
 import { profile } from "@/lib/data";
-import { ArrowRight, FileText, Mail } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 import Link from "next/link";
 
 export default function Hero() {
@@ -32,25 +32,19 @@ export default function Hero() {
               products with intelligent, real-time systems.
             </span>
           </h1>
-          <p className="nd-body-xl mt-5 max-w-[30rem] font-medium text-foreground-muted md:mt-6">
+          <p className="nd-body-xl mt-5 max-w-120 font-medium text-foreground-muted md:mt-6">
             I&apos;m {profile.name}, a full-stack engineer building React and
             Next.js apps, Python APIs, and real-time voice systems.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-2.5 md:mt-13">
-            <a
+            <Link
               href="#work"
               className="portfolio-action pointer-events-auto bg-foreground pl-5 text-background hover:opacity-85"
             >
-              See what shipped
+              <p>See what shipped</p>
               <span className="flex size-8 items-center justify-center rounded-full bg-background text-accent">
                 <ArrowRight aria-hidden="true" className="size-4" />
               </span>
-            </a>
-            <Link
-              href="/resume"
-              className="portfolio-action pointer-events-auto border border-border-strong bg-background/70 text-foreground hover:border-accent"
-            >
-              Résumé <FileText aria-hidden="true" className="size-4" />
             </Link>
             <a
               href={`mailto:${profile.email}`}

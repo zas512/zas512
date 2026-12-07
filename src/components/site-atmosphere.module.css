@@ -1,0 +1,72 @@
+.site {
+  isolation: isolate;
+}
+
+.atmosphere {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.contours {
+  position: absolute;
+  inset: -8%;
+  inline-size: 116%;
+  block-size: 116%;
+  animation: drift 32s ease-in-out infinite alternate paused;
+}
+
+.atmosphere[data-moving] .contours {
+  animation-play-state: running;
+}
+
+.line {
+  stroke: #75859e;
+  stroke-opacity: 0.19;
+  stroke-width: 1;
+}
+
+.line:nth-child(2n) {
+  stroke: #6981ad;
+  stroke-opacity: 0.22;
+}
+
+.trace {
+  stroke: #37506a;
+  stroke-opacity: 0.26;
+  stroke-width: 9;
+  filter: blur(5px);
+}
+
+.echo {
+  opacity: 0.42;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-1.6%, -1%, 0) rotate(-1.7deg);
+  }
+  to {
+    transform: translate3d(1.6%, 1%, 0) rotate(1.7deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .contours {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .contours {
+    animation: none;
+  }
+}
+
+@media print {
+  .atmosphere {
+    display: none;
+  }
+}

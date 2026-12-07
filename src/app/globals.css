@@ -3,7 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Keep the fallback for this navigation if a face misses the first paint. */
 @font-face {
   font-family: Diatype;
   src: url("/fonts/ABCDiatype-Light.1a9eca98.woff2") format("woff2");
@@ -64,13 +63,11 @@
   --font-sans: "Diatype", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Diatype", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Diatype Mono", ui-monospace, monospace;
-
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
-
   --color-void: var(--void);
   --color-signal: var(--signal);
   --color-signal-2: var(--signal-2);
@@ -85,7 +82,6 @@
   --color-highlight-orange: var(--highlight-orange);
   --color-highlight-lime: var(--highlight-lime);
   --color-highlight-lavender: var(--highlight-lavender);
-
   --color-nd-bg: #000;
   --color-nd-inverse: #000;
   --color-nd-primary: #fff;
@@ -99,7 +95,6 @@
   --color-nd-highlight-orange: rgb(244 130 82);
   --color-nd-highlight-lime: rgb(207 241 94);
   --color-nd-highlight-lavendar: rgb(202 159 245);
-
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
@@ -128,7 +123,6 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-surface-2: var(--surface-2);
-
   --animate-float: float 6s ease-in-out infinite;
   --animate-grid: grid 20s linear infinite;
   --animate-shimmer: shimmer 2.5s linear infinite;
@@ -253,7 +247,6 @@
 :root,
 .dark {
   --void: #000;
-  /* Solana-inspired roles: black canvas, neutral panels, green actions, purple atmosphere. */
   --signal: #121212;
   --signal-2: #1c1c1c;
   --cyan: #14f195;
@@ -268,7 +261,6 @@
   --highlight-orange: #f48252;
   --highlight-lime: #cff15e;
   --highlight-lavender: #ca9ff5;
-
   --color-nd-bg: #000;
   --color-nd-inverse: #000;
   --color-nd-primary: #fff;
@@ -282,7 +274,6 @@
   --color-nd-highlight-orange: rgb(244 130 82);
   --color-nd-highlight-lime: rgb(207 241 94);
   --color-nd-highlight-lavendar: rgb(202 159 245);
-
   --radius: 0.75rem;
   --background: var(--void);
   --surface: var(--signal);
@@ -839,7 +830,8 @@ body {
     height: 13px;
     -webkit-mask: linear-gradient(90deg, #000 25%, #0000 0) 0/10%;
     mask: linear-gradient(90deg, #000 25%, #0000 0) 0/10%;
-    background: linear-gradient(var(--accent) 0 0) 0/8% no-repeat var(--border-strong);
+    background: linear-gradient(var(--accent) 0 0) 0/8% no-repeat
+      var(--border-strong);
     background-position: -10% 0;
     animation: l4 1s steps(11) infinite;
   }
@@ -884,20 +876,21 @@ body {
   }
 }
 
-
 .portfolio-action {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   justify-content: center;
-  gap: .5rem;
+  gap: 0.5rem;
   border-radius: 999px;
-  padding: .5rem .9rem;
+  padding: 0.5rem 0.9rem;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  transition: border-color .2s, opacity .2s;
+  transition:
+    border-color 0.2s,
+    opacity 0.2s;
 }
 
 .portfolio-action:focus-visible,
@@ -908,23 +901,37 @@ body {
 
 .portfolio-skip {
   position: fixed;
-  top: .5rem;
-  left: .5rem;
+  top: 0.5rem;
+  left: 0.5rem;
   z-index: 100;
   transform: translateY(-160%);
-  border-radius: .5rem;
-  padding: .65rem 1rem;
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
   color: var(--background);
   background: var(--foreground);
 }
 
-.portfolio-skip:focus { transform: none; }
+.portfolio-skip:focus {
+  transform: none;
+}
 
 @media print {
-  body:has(.portfolio-resume) { color: #111; background: #fff; }
+  body:has(.portfolio-resume) {
+    color: #111;
+    background: #fff;
+  }
   body:has(.portfolio-resume) > header,
-  body:has(.portfolio-resume) > .portfolio-skip { display: none; }
-  .portfolio-resume { padding: 0; }
-  .portfolio-resume * { color: #111 !important; border-color: #bbb !important; }
-  .portfolio-resume article { break-inside: avoid; }
+  body:has(.portfolio-resume) > .portfolio-skip {
+    display: none;
+  }
+  .portfolio-resume {
+    padding: 0;
+  }
+  .portfolio-resume * {
+    color: #111 !important;
+    border-color: #bbb !important;
+  }
+  .portfolio-resume article {
+    break-inside: avoid;
+  }
 }
