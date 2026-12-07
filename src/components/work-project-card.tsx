@@ -13,7 +13,7 @@ export function WorkProjectCard({
     <article className="min-w-0">
       <Link
         href={`/work/${project.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        className="group liquid-panel flex h-full flex-col overflow-hidden rounded-2xl border transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <div className="relative aspect-[2.35] overflow-hidden border-b border-border">
           <ProjectPreview

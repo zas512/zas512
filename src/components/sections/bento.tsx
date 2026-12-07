@@ -6,7 +6,6 @@ import { DomainExpertiseCardBackground } from "../bento/DomainExpertiseCardBackg
 import LocationCard from "../bento/LocationCard";
 import { BentoTechStackCard } from "../bento/TechStackCardBackground";
 import { TrustCardBackground } from "../bento/TrustCardBackground";
-import styles from "./bento-glass.module.css";
 
 export function Bento() {
   const features = [
@@ -57,7 +56,7 @@ export function Bento() {
           <BentoCard
             key={feature.name || feature.className || index}
             {...feature}
-            className={`${feature.className} ${styles.glass}`}
+            className={`${feature.className} liquid-panel`}
             data-glass-card=""
           />
         ))}

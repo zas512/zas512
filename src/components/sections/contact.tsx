@@ -1,5 +1,4 @@
 "use client";
-
 import { profile } from "@/lib/data";
 import {
   ArrowUp,
@@ -7,15 +6,16 @@ import {
   Check,
   Copy,
   Mail,
-  Terminal,
+  Terminal
 } from "lucide-react";
+import Link from "next/link";
 import {
   type CSSProperties,
   type PointerEvent,
   useEffect,
   useId,
   useRef,
-  useState,
+  useState
 } from "react";
 import styles from "./contact.module.css";
 
@@ -25,16 +25,17 @@ const transcript = [
   [">", "Full-stack / Applied AI"],
   ["$", "status"],
   [">", "Open to remote roles"],
-  ["$", "contact --send"],
+  ["$", "contact --send"]
 ];
 
 const wordmarkLayers = [8, 7, 6, 5, 4, 3, 2, 1, 0];
 
-function Wordmark({ illuminated = false }: { illuminated?: boolean }) {
+function Wordmark({
+  illuminated = false
+}: Readonly<{ illuminated?: boolean }>) {
   const id = useId();
   const arch =
     "M0 158V39C0 19 14 8 35 8H162C183 8 197 20 197 39V158H163V108H34V158ZM34 77H163V39H34Z";
-
   return (
     <svg
       viewBox="-5 0 1290 166"
@@ -57,7 +58,6 @@ function Wordmark({ illuminated = false }: { illuminated?: boolean }) {
           <stop offset="1" stopColor={illuminated ? "#c1c5ee" : "#4d566c"} />
         </linearGradient>
         <g id={`${id}-letters`}>
-          {/* Geometric letterforms drawn for this name, not a font or the Solana logo. */}
           <path d="M0 8H195V37L51 127H195V158H0V129L144 39H0Z" />
           <path d={arch} transform="translate(220 0)" />
           <path d="M446 8H481V158H446Z" />
@@ -85,20 +85,18 @@ export function Contact() {
   const terminal = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState("");
   const [writing, setWriting] = useState(false);
-
   useEffect(() => {
     const panel = terminal.current;
     if (!panel || !("IntersectionObserver" in window)) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         if (!motion.matches) setWriting(true);
         observer.disconnect();
       },
-      { threshold: 0.25 },
+      { threshold: 0.25 }
     );
     observer.observe(panel);
     return () => observer.disconnect();
@@ -145,7 +143,11 @@ export function Contact() {
                 <Mail size={16} aria-hidden="true" /> Email me{" "}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-              <button className={styles.copy} type="button" onClick={copyEmail}>
+              <button
+                className={`liquid-control ${styles.copy}`}
+                type="button"
+                onClick={copyEmail}
+              >
                 {copyStatus === "Email address copied." ? (
                   <Check size={16} aria-hidden="true" />
                 ) : (
@@ -156,9 +158,7 @@ export function Contact() {
                   : "Copy email"}
               </button>
             </div>
-            <p className="sr-only" role="status">
-              {copyStatus}
-            </p>
+            <output className="sr-only">{copyStatus}</output>
             {copyStatus.startsWith("Couldn't") && (
               <p className={styles.copyError}>{copyStatus}</p>
             )}
@@ -166,7 +166,7 @@ export function Contact() {
 
           <div
             ref={terminal}
-            className={styles.terminal}
+            className={`liquid-panel ${styles.terminal}`}
             data-writing={writing ? "" : undefined}
             aria-hidden="true"
           >
@@ -188,7 +188,7 @@ export function Contact() {
                     style={
                       {
                         "--delay": `${index * 290}ms`,
-                        "--steps": line.length + 2,
+                        "--steps": line.length + 2
                       } as CSSProperties
                     }
                   >
@@ -203,28 +203,25 @@ export function Contact() {
             </div>
           </div>
         </section>
-
         <div className={styles.footerLine}>
           <nav aria-label="Footer links" className={styles.links}>
             {profile.socials
               .filter(({ label }) => label !== "Email")
               .map(({ label, href }) => (
-                <a key={label} href={href}>
+                <Link key={label} href={href} target="_blank">
                   {label} <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                </Link>
               ))}
           </nav>
-          <a className={styles.back} href="#hero">
+          <Link className={styles.back} href="#hero">
             Back to top <ArrowUp size={15} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
       <div
         className={styles.signature}
         onPointerMove={moveLight}
-        onPointerLeave={(event) =>
-          event.currentTarget.removeAttribute("data-lit")
-        }
+        onPointerLeave={(event) => delete event.currentTarget.dataset.lit}
       >
         <span className="sr-only">{profile.name}</span>
         <Wordmark />

@@ -71,7 +71,7 @@ export function ProjectPageClient({
                 {p.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-border bg-card/60 px-2.5 py-1 text-xs uppercase tracking-[0.14em] text-muted-foreground"
+                    className="liquid-chip rounded-full border border-border px-2.5 py-1 text-xs uppercase tracking-[0.14em] text-muted-foreground"
                   >
                     {tag}
                   </span>
@@ -92,14 +92,14 @@ export function ProjectPageClient({
                   target="_blank"
                   rel="noreferrer"
                   data-cursor="hover"
-                  className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
+                  className="inline-flex items-center gap-2 liquid-control liquid-bright rounded-full px-5 py-2.5 text-sm font-medium text-background transition hover:opacity-90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
                 >
                   Live <ArrowUpRight className="size-4" />
                 </a>
               )}
               {p.githubUrl &&
                 (isPrivateRepo ? (
-                  <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium text-muted-foreground opacity-70">
+                  <span className="inline-flex items-center gap-2 liquid-control rounded-full border px-5 py-2.5 text-sm font-medium text-muted-foreground opacity-70">
                     <SiGithub className="size-4" />
                     Private Repo
                   </span>
@@ -109,7 +109,7 @@ export function ProjectPageClient({
                     target="_blank"
                     rel="noreferrer"
                     data-cursor="hover"
-                    className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-5 py-2.5 text-sm font-medium transition hover:bg-card active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
+                    className="inline-flex items-center gap-2 liquid-control rounded-full border px-5 py-2.5 text-sm font-medium transition hover:bg-card active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45"
                   >
                     <SiGithub className="size-4" />
                     Source
@@ -122,7 +122,7 @@ export function ProjectPageClient({
         {notes && (
           <section
             aria-label="Case study at a glance"
-            className="mt-8 grid gap-5 rounded-2xl border border-border bg-surface p-5 sm:grid-cols-3 sm:p-6"
+            className="liquid-panel mt-8 grid gap-5 rounded-2xl border p-5 sm:grid-cols-3 sm:p-6"
           >
             {[
               ["My role", p.role],
@@ -211,7 +211,7 @@ export function ProjectPageClient({
               {p.description || "No description provided."}
             </p>
             {p.problem && (
-              <div className="rounded-2xl border border-border/50 bg-secondary/20 p-6 shadow-sm">
+              <div className="liquid-panel rounded-2xl border p-6 shadow-sm">
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-accent">
                   <AlertCircle className="size-4" /> The Challenge
                 </div>
@@ -258,7 +258,7 @@ export function ProjectPageClient({
               {p.stack.map((stackItem) => (
                 <span
                   key={stackItem}
-                  className="rounded-full border border-border bg-secondary/40 px-4 py-2 text-xs font-mono text-foreground/90 transition duration-300 hover:border-primary/40 hover:bg-secondary/60"
+                  className="liquid-chip rounded-full border px-4 py-2 text-xs font-mono text-foreground/90 transition duration-300 hover:border-primary/40 hover:bg-secondary/60"
                 >
                   {stackItem}
                 </span>
@@ -276,7 +276,7 @@ export function ProjectPageClient({
               {p.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="glow-ring rounded-2xl border border-border bg-card/40 p-6 transition duration-300 hover:scale-[1.02]"
+                  className="liquid-panel rounded-2xl border p-6 transition duration-300 hover:scale-[1.02]"
                 >
                   <div className="font-display text-4xl text-foreground md:text-5xl">
                     {metric.value}
@@ -299,7 +299,7 @@ export function ProjectPageClient({
               {p.gallery.map((src, i) => (
                 <div
                   key={src}
-                  className="group overflow-hidden rounded-2xl border border-border bg-secondary/10 shadow-md transition duration-300 hover:border-primary/40"
+                  className="group liquid-panel overflow-hidden rounded-2xl border shadow-md transition duration-300 hover:border-primary/40"
                 >
                   {isVideoUrl(src) ? (
                     // biome-ignore lint/a11y/useMediaCaption: Existing product footage is provided without a caption file.

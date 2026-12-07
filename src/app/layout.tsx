@@ -7,6 +7,7 @@ import { Link } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./liquid-glass.css";
 
 export const metadata: Metadata = {
   title: "Zain Ali | Full-Stack Engineer",

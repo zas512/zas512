@@ -39,7 +39,7 @@ export default function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-2.5 md:mt-13">
             <Link
               href="#work"
-              className="portfolio-action pointer-events-auto bg-foreground pl-5 text-background hover:opacity-85"
+              className="portfolio-action liquid-control liquid-bright pointer-events-auto pl-5"
             >
               <p>See what shipped</p>
               <span className="flex size-8 items-center justify-center rounded-full bg-background text-accent">
@@ -48,7 +48,7 @@ export default function Hero() {
             </Link>
             <a
               href={`mailto:${profile.email}`}
-              className="portfolio-action pointer-events-auto border border-border-strong bg-background/70 text-foreground hover:border-accent"
+              className="portfolio-action liquid-control pointer-events-auto border text-foreground"
             >
               Email <Mail aria-hidden="true" className="size-4" />
             </a>

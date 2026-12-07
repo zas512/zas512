@@ -1,0 +1,142 @@
+/* Shared glass material. Mirror the light at the edge, not across the text. */
+body :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar) {
+  --glass-light: 225 236 255;
+  --glass-tint: 166 160 218;
+  --glass-base: #12131a;
+  --glass-top: 26 28 39;
+  --glass-bottom: 12 13 20;
+  --glass-alpha: 0.67;
+  --glass-rim: 0.43;
+  --glass-pool: 0.19;
+  --glass-shade: rgb(0 0 0 / 0.72);
+  --glass-reflect:
+    radial-gradient(
+      ellipse 95% 78% at 9% -13%,
+      rgb(var(--glass-light) / var(--glass-pool)),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 80% 58% at 94% 112%,
+      rgb(var(--glass-tint) / 0.23),
+      transparent 77%
+    );
+  border-color: rgb(var(--glass-light) / 0.18);
+  background: var(--glass-reflect), var(--glass-base);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-light) / var(--glass-rim)),
+    inset 1px 0 1px rgb(var(--glass-light) / 0.14),
+    inset 0 -1px 0 rgb(var(--glass-tint) / 0.31),
+    inset 0 -10px 22px -16px rgb(var(--glass-tint) / 0.63),
+    0 13px 30px -20px var(--glass-shade);
+}
+
+body .liquid-control {
+  --glass-rim: 0.61;
+  --glass-pool: 0.26;
+  --glass-alpha: 0.77;
+}
+
+body .liquid-control:is(:hover, :focus-visible) {
+  --glass-rim: 0.84;
+  --glass-pool: 0.37;
+  border-color: rgb(var(--glass-light) / 0.42);
+}
+
+body .liquid-selected {
+  --glass-light: 243 226 255;
+  --glass-tint: 159 103 255;
+  --glass-base: #35254c;
+  --glass-top: 72 43 110;
+  --glass-bottom: 36 21 57;
+  --glass-rim: 0.75;
+  --glass-pool: 0.41;
+  color: #fffbff;
+}
+
+body .liquid-bright {
+  --glass-light: 255 255 255;
+  --glass-tint: 159 136 222;
+  --glass-base: #e8e5f4;
+  --glass-top: 235 232 249;
+  --glass-bottom: 200 193 228;
+  --glass-alpha: 0.93;
+  --glass-rim: 0.93;
+  --glass-pool: 0.72;
+  color: #151121;
+}
+
+/* Nested badges share the bevel without re-blurring every marquee tile. */
+body .liquid-chip {
+  --glass-rim: 0.32;
+  --glass-pool: 0.12;
+  background-color: transparent;
+  background-image: var(--glass-reflect);
+  box-shadow:
+    inset 0 1px 0 rgb(var(--glass-light) / var(--glass-rim)),
+    inset 0 -1px 0 rgb(var(--glass-tint) / 0.15);
+}
+
+body .liquid-bar {
+  --glass-base: #101018;
+  --glass-top: 15 16 26;
+  --glass-bottom: 8 9 15;
+  --glass-alpha: 0.77;
+  --glass-rim: 0.12;
+  --glass-pool: 0.1;
+  --glass-reflect: linear-gradient(
+    120deg,
+    rgb(197 210 243 / 0.07),
+    transparent 46%,
+    rgb(176 146 248 / 0.09)
+  );
+}
+
+@supports (
+    (backdrop-filter: blur(8px)) or
+    (-webkit-backdrop-filter: blur(8px))
+  ) {
+  body :is(.liquid-panel, .liquid-control, .liquid-bar) {
+    background:
+      var(--glass-reflect),
+      linear-gradient(
+        155deg,
+        rgb(var(--glass-top) / var(--glass-alpha)),
+        rgb(var(--glass-bottom) / var(--glass-alpha)) 86%
+      );
+  }
+
+  body :is(.liquid-panel, .liquid-bar) {
+    -webkit-backdrop-filter: blur(8px) saturate(145%);
+    backdrop-filter: blur(8px) saturate(145%);
+  }
+
+  /* Only standalone controls sample the page, not controls nested in a glass panel. */
+  body .liquid-control:not(:where(.liquid-panel *, .liquid-bar *)) {
+    -webkit-backdrop-filter: blur(7px) saturate(145%);
+    backdrop-filter: blur(7px) saturate(145%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body :is(.liquid-panel, .liquid-control, .liquid-bar) {
+    background: var(--glass-reflect), var(--glass-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  body :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar) {
+    background: Canvas;
+    border-color: ButtonText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  body .liquid-selected {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

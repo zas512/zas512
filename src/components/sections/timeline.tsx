@@ -56,7 +56,7 @@ function Row({
       </div>
 
       <div
-        className={`min-w-0 rounded-2xl border p-5 sm:p-6 lg:p-8 ${isLatest ? "border-border-strong bg-surface-elevated" : "border-border bg-surface"}`}
+        className={`liquid-panel min-w-0 rounded-2xl border p-5 sm:p-6 lg:p-8 ${isLatest ? "border-border-strong bg-surface-elevated" : "border-border bg-surface"}`}
       >
         <p className="text-sm font-medium text-foreground-muted">
           {item.company}
@@ -111,7 +111,7 @@ function Row({
           {item.stack.map((name) => (
             <li
               key={name}
-              className="rounded-md border border-border px-2.5 py-1 text-xs text-foreground-muted"
+              className="liquid-chip rounded-md border border-border px-2.5 py-1 text-xs text-foreground-muted"
             >
               {name}
             </li>

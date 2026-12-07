@@ -59,7 +59,7 @@ export function ProjectCard({
           }
         }}
         data-cursor="hover"
-        className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:bg-signal-2"
+        className="group liquid-panel flex h-full flex-col justify-between overflow-hidden rounded-2xl border transition-colors duration-300 hover:border-accent/55"
         style={
           {
             // Set custom border-color property dynamically on hover
@@ -107,7 +107,7 @@ export function ProjectCard({
                     )}
                   </div>
 
-                  <span className="rounded-full border border-line bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-dim">
+                  <span className="liquid-chip rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-dim">
                     {project.type === "backend"
                       ? "Backend infrastructure"
                       : "NDA protected"}
@@ -121,7 +121,7 @@ export function ProjectCard({
               {project.tags.slice(0, 2).map((t) => (
                 <span
                   key={t}
-                  className="rounded-full border border-line bg-surface/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-slate backdrop-blur-xs"
+                  className="liquid-chip rounded-full border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.14em] text-slate backdrop-blur-xs"
                 >
                   {t}
                 </span>
@@ -129,7 +129,7 @@ export function ProjectCard({
             </div>
 
             {/* Icon link indicator */}
-            <div className="absolute right-4 bottom-4 z-20 inline-flex size-8 items-center justify-center rounded-full border border-line bg-surface/90 text-slate backdrop-blur-xs transition group-hover:border-accent group-hover:bg-accent group-hover:text-background">
+            <div className="absolute right-4 bottom-4 z-20 inline-flex size-8 items-center justify-center liquid-control rounded-full border border-line text-slate transition group-hover:border-accent group-hover:bg-accent group-hover:text-background">
               <ArrowUpRight className="size-3.5 transition-transform group-hover:rotate-12" />
             </div>
           </div>

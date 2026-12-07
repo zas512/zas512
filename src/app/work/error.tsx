@@ -28,13 +28,13 @@ export default function WorkError({
         <button
           type="button"
           onClick={reset}
-          className="rounded-full border border-primary/40 bg-primary/15 px-5 py-2 text-sm text-primary transition hover:bg-primary/20"
+          className="liquid-control liquid-selected rounded-full border bg-primary/15 px-5 py-2 text-sm text-primary transition hover:bg-primary/20"
         >
           Retry
         </button>
         <Link
           href="/work"
-          className="rounded-full border border-border bg-card/60 px-5 py-2 text-sm text-foreground transition hover:bg-card"
+          className="liquid-control rounded-full border bg-card/60 px-5 py-2 text-sm text-foreground transition hover:bg-card"
         >
           Back to all work
         </Link>

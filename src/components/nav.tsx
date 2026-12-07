@@ -8,7 +8,7 @@ export default function Nav() {
   const workActive = pathname === "/work" || pathname.startsWith("/work/");
 
   return (
-    <header className="animate-nav-in fixed inset-x-0 top-0 z-50 border-b border-border bg-background/50 backdrop-blur-sm">
+    <header className="animate-nav-in liquid-bar fixed inset-x-0 top-0 z-50 border-b">
       <nav
         aria-label="Main navigation"
         className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 font-sans sm:px-6 lg:px-8"
@@ -43,9 +43,9 @@ function NavLink({
     <Link
       href={to}
       aria-current={active ? "page" : undefined}
-      className={`inline-flex min-h-11 items-center rounded-lg border px-2.5 font-sans text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${
+      className={`inline-flex min-h-11 items-center rounded-full border px-3.5 font-sans text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${
         active
-          ? "border-border bg-brand-purple text-foreground"
+          ? "liquid-control liquid-selected"
           : "border-transparent text-foreground-muted hover:text-foreground"
       }`}
     >

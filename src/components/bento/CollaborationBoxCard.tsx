@@ -21,7 +21,7 @@ export function CollaborationBoxCard() {
         {delivery.map(({ label, icon: Icon }, index) => (
           <li
             key={label}
-            className={`flex min-w-0 flex-col gap-2 rounded-xl border px-2.5 py-3 text-sm ${index === 2 ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
+            className={`liquid-chip flex min-w-0 flex-col gap-2 rounded-xl border px-2.5 py-3 text-sm ${index === 2 ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
           >
             <Icon aria-hidden="true" className="size-4" />
             {label}

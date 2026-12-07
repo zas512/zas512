@@ -17,7 +17,7 @@ export function FeaturedWork() {
         </div>
         <Link
           href="/work"
-          className="portfolio-action border border-border-strong text-foreground hover:border-accent"
+          className="portfolio-action liquid-control border text-foreground"
         >
           All projects <ArrowRight aria-hidden="true" className="size-4" />
         </Link>

@@ -162,7 +162,7 @@ export function GithubActivity() {
       <h2 id="github-activity-heading" className="nd-heading-l text-foreground">
         GitHub <span className="font-light">activity</span>.
       </h2>
-      <div className={styles.card}>
+      <div className={`liquid-panel ${styles.card}`}>
         <header className={styles.header}>
           <div>
             <p className={styles.summary}>
@@ -177,7 +177,7 @@ export function GithubActivity() {
             </p>
           </div>
           <a
-            className={styles.link}
+            className={`liquid-control ${styles.link}`}
             href={PROFILE}
             target="_blank"
             rel="noreferrer"

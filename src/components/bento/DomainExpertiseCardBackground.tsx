@@ -35,7 +35,7 @@ export function DomainExpertiseCardBackground() {
         {domains.map(({ name, icon: Icon }) => (
           <li
             key={name}
-            className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/60 px-2.5 py-2 text-sm font-medium text-foreground"
+            className="liquid-chip flex min-w-0 items-center gap-2 rounded-lg border border-border bg-background/60 px-2.5 py-2 text-sm font-medium text-foreground"
           >
             <Icon aria-hidden="true" className="size-4 shrink-0 text-highlight-lavender" />
             <span>{name}</span>

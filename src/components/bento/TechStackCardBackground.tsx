@@ -107,7 +107,7 @@ function TechStackRow({
               {logos.map((item) => (
                 <li
                   key={item.title}
-                  className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface-elevated px-2.5 text-sm font-medium text-foreground"
+                  className="liquid-chip flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface-elevated px-2.5 text-sm font-medium text-foreground"
                 >
                   <span aria-hidden="true" className="flex items-center">
                     {item.node}

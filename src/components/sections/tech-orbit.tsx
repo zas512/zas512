@@ -98,11 +98,11 @@ export function TechOrbit() {
           <div className={styles.figure}>
             <div
               ref={field}
-              className={styles.field}
+              className={`liquid-panel ${styles.field}`}
               data-playing={playing}
               aria-hidden="true"
             >
-              <div className={styles.core}>
+              <div className={`liquid-chip ${styles.core}`}>
                 <Layers3 />
                 <span>Product</span>
               </div>
@@ -147,7 +147,7 @@ function OrbitLane({
                 } as CSSProperties
               }
             >
-              <div className={styles.chip}>
+              <div className={`liquid-chip ${styles.chip}`}>
                 {Mark && <Mark />}
                 <span>{tool.name}</span>
               </div>

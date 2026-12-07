@@ -57,7 +57,7 @@ export default function LocationCard() {
           {REGIONS.map((region) => (
             <li
               key={region.code}
-              className={`rounded-full border px-2.5 py-1 text-xs font-medium ${region.code === "PK" ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
+              className={`liquid-chip rounded-full border px-2.5 py-1 text-xs font-medium ${region.code === "PK" ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
             >
               {region.label}
             </li>

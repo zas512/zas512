@@ -29,7 +29,7 @@ export default function WorkPage() {
         </div>
         <a
           href={`mailto:${profile.email}`}
-          className="portfolio-action border border-border-strong text-foreground hover:border-accent"
+          className="portfolio-action liquid-control border text-foreground"
         >
           Get in touch
         </a>

@@ -58,12 +58,30 @@
 }
 
 .email {
-  background: #eee9f6;
-  color: #16101e;
+  /* Keep the bright glass finish on one stable layer. */
+  background-color: #dbd3ee;
+  background-image: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 67%),
+    transparent 72%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 94%),
+    inset 0 -1px 0 rgb(159 136 222 / 40%);
+  color: #151121;
 }
 
-.email:hover {
-  background: #d9c3ff;
+.email:is(:hover, :focus-visible) {
+  background-color: #c8b4f0;
+}
+
+@media (forced-colors: active) {
+  .email {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    box-shadow: none;
+    color: ButtonText;
+  }
 }
 
 .copy {

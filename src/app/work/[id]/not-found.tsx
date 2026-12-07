@@ -15,7 +15,7 @@ export default function WorkProjectNotFound() {
       </p>
       <Link
         href="/work"
-        className="mt-8 rounded-full border border-primary/40 bg-primary/15 px-5 py-2 text-sm text-primary transition hover:bg-primary/20"
+        className="liquid-control mt-8 rounded-full border border-primary/40 bg-primary/15 px-5 py-2 text-sm text-primary transition hover:bg-primary/20"
       >
         View all projects
       </Link>
