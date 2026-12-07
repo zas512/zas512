@@ -3,12 +3,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Keep the fallback for this navigation if a face misses the first paint. */
 @font-face {
   font-family: Diatype;
   src: url("/fonts/ABCDiatype-Light.1a9eca98.woff2") format("woff2");
   font-weight: 300;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -16,7 +17,7 @@
   src: url("/fonts/ABCDiatype-Regular.2505c0cb.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -24,7 +25,7 @@
   src: url("/fonts/ABCDiatype-Medium.c86deac8.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -32,7 +33,7 @@
   src: url("/fonts/ABCDiatype-Bold.f2bf1e1c.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -40,7 +41,7 @@
   src: url("/fonts/ABCDiatypeSemi-Mono-Regular.39db908c.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -48,7 +49,7 @@
   src: url("/fonts/ABCDiatypeSemi-Mono-Medium.bc3bf3a6.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @font-face {
@@ -56,7 +57,7 @@
   src: url("/fonts/ABCDiatypeSemi-Mono-Bold.9bc44e28.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 @theme inline {
@@ -101,6 +102,8 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -250,13 +253,15 @@
 :root,
 .dark {
   --void: #000;
-  --signal: #101012;
-  --signal-2: #17171a;
-  --cyan: #55e9ab;
+  /* Solana-inspired roles: black canvas, neutral panels, green actions, purple atmosphere. */
+  --signal: #121212;
+  --signal-2: #1c1c1c;
+  --cyan: #14f195;
+  --brand-purple: #9945ff;
   --amber: #ffc526;
   --bone: #fff;
   --slate: #ababba;
-  --slate-dim: #81818d;
+  --slate-dim: #92929f;
   --line: #ece4fd1f;
   --highlight-green: #55e9ab;
   --highlight-gold: #ffc526;
@@ -295,7 +300,7 @@
   --border: var(--line);
   --border-strong: #ece4fd33;
   --accent: var(--cyan);
-  --accent-soft: rgb(85 233 171 / 13%);
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --accent-foreground: var(--void);
   --primary: var(--cyan);
   --primary-foreground: var(--void);
@@ -306,7 +311,7 @@
   --input: rgba(255, 255, 255, 0.08);
   --ring: var(--cyan);
   --glow: var(--cyan);
-  --glow-2: rgb(85 233 171 / 30%);
+  --glow-2: color-mix(in srgb, var(--brand-purple) 30%, transparent);
 }
 
 @layer base {
@@ -335,8 +340,8 @@
     text-decoration: none;
   }
   ::selection {
-    background: color-mix(in oklab, var(--primary) 40%, transparent);
-    color: var(--foreground);
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
@@ -834,7 +839,7 @@ body {
     height: 13px;
     -webkit-mask: linear-gradient(90deg, #000 25%, #0000 0) 0/10%;
     mask: linear-gradient(90deg, #000 25%, #0000 0) 0/10%;
-    background: linear-gradient(#55e9ab 0 0) 0/8% no-repeat #ece4fd33;
+    background: linear-gradient(var(--accent) 0 0) 0/8% no-repeat var(--border-strong);
     background-position: -10% 0;
     animation: l4 1s steps(11) infinite;
   }
@@ -888,8 +893,10 @@ body {
   gap: .5rem;
   border-radius: 999px;
   padding: .5rem .9rem;
-  font-size: .875rem;
-  font-weight: 600;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   transition: border-color .2s, opacity .2s;
 }
 

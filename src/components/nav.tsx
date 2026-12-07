@@ -8,10 +8,10 @@ export default function Nav() {
   const workActive = pathname === "/work" || pathname.startsWith("/work/");
 
   return (
-    <header className="animate-nav-in fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl backdrop-saturate-150">
+    <header className="animate-nav-in fixed inset-x-0 top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl backdrop-saturate-150">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 font-mono tracking-wider sm:px-6 lg:px-8"
+        className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 font-sans sm:px-6 lg:px-8"
       >
         <Link
           href="/"
@@ -48,9 +48,9 @@ function NavLink({
     <Link
       href={to}
       aria-current={active ? "page" : undefined}
-      className={`rounded-full border px-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent font-mono text-xs uppercase tracking-widest transition-colors ${
+      className={`inline-flex min-h-11 items-center rounded-full border px-2.5 font-sans text-sm font-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors ${
         active
-          ? "border-white/10 bg-white/10 text-foreground"
+          ? "border-border bg-surface text-foreground"
           : "border-transparent text-foreground-muted hover:text-foreground"
       }`}
     >

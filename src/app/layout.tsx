@@ -1,3 +1,4 @@
+import { FontPreloads } from "@/components/font-preloads";
 import Navbar from "@/components/nav";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -18,6 +19,7 @@ export default async function RootLayout({
   return (
     <html suppressHydrationWarning lang="en">
       <body className="dark">
+        <FontPreloads />
         <a href="#main-content" className="portfolio-skip">
           Skip to content
         </a>

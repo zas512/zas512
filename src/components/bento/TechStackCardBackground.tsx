@@ -1,5 +1,4 @@
 "use client";
-import LogoLoop from "@/components/LogoLoop";
 import {
   Archive,
   Bot,
@@ -12,7 +11,15 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
-import { useMemo, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
+import styles from "./tech-stack-marquee.module.css";
 import {
   SiAsterisk,
   SiDocker,
@@ -61,54 +68,82 @@ function LuGlyph({
   );
 }
 
-function techPillRender(item: TechLogo, _key: string) {
-  const pill = (
-    <span className="inline-flex h-10 items-center gap-4 rounded-lg border border-white/10 bg-white/5 px-4 py-2 tracking-wide text-zinc-200 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]">
-      <span className="flex items-center [&_svg]:size-[1.05rem]">
-        {item.node}
-      </span>
-      <span className="font-mono text-sm text-zinc-400 mt-1">{item.title}</span>
-    </span>
-  );
-  return (
-    <p className="inline-flex shrink-0 no-underline outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-violet-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950">
-      {pill}
-    </p>
-  );
-}
-
 function TechStackRow({
   direction,
   logos,
-  ariaLabel,
+  label,
+  running,
 }: Readonly<{
   direction: "left" | "right";
   logos: TechLogo[];
-  ariaLabel: string;
+  label: string;
+  running: boolean;
 }>) {
   return (
-    <div className="relative h-12 w-full overflow-hidden sm:h-13 md:h-12.5">
-      <LogoLoop
-        logos={logos}
-        speed={38}
-        direction={direction}
-        logoHeight={28}
-        gap={22}
-        pauseOnHover={false}
-        scaleOnHover
-        fadeOut
-        fadeOutColor="rgb(9 9 11)"
-        ariaLabel={ariaLabel}
-        renderItem={(item: TechLogo, key: string) =>
-          techPillRender(item as TechLogo, String(key))
-        }
-        className="h-full"
-      />
+    <div className="min-w-0 border-t border-border pt-3">
+      <p className="mb-2 text-xs font-medium text-foreground-muted">{label}</p>
+      <section
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: The named scroll region needs keyboard access.
+        tabIndex={0}
+        aria-label={`${label} tools`}
+        className={`${styles.container} rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+      >
+        <div
+          className={styles.track}
+          data-direction={direction}
+          data-running={running}
+          style={
+            {
+              "--tools-duration": `${Math.max(28, logos.length * 3.2)}s`,
+            } as CSSProperties
+          }
+        >
+          {[false, true].map((duplicate) => (
+            <ul
+              key={String(duplicate)}
+              aria-hidden={duplicate || undefined}
+              className={styles.sequence}
+            >
+              {logos.map((item) => (
+                <li
+                  key={item.title}
+                  className="flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-border bg-surface-elevated px-2.5 text-sm font-medium text-foreground"
+                >
+                  <span aria-hidden="true" className="flex items-center">
+                    {item.node}
+                  </span>
+                  {item.title}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
 
 export function BentoTechStackCard() {
+  const root = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let inView = false;
+    const sync = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = Boolean(entry?.isIntersecting);
+      sync();
+    });
+    observer.observe(el);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
   const rowLanguagesAndFrontend = useMemo<TechLogo[]>(
     () => [
       {
@@ -276,36 +311,37 @@ export function BentoTechStackCard() {
   );
 
   return (
-    <div className="flex h-full flex-col gap-6">
-      <p className="text-balance font-display tracking-wide text-xl w-full text-center text-zinc-100 md:text-3xl p-4">
-        Crafting experiences powered by next-gen tech
-      </p>
-      <div className="flex flex-1 flex-col gap-2 overflow-hidden">
+    <div
+      ref={root}
+      className="flex h-full min-w-0 flex-col gap-4 p-5 sm:p-6 lg:justify-center"
+    >
+      <div>
+        <h3 className="font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+          Tools I build with
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-foreground-muted">
+          From interface to API, data, and deployment.
+        </p>
+      </div>
+      <div className="grid min-w-0 gap-3">
         <TechStackRow
           direction="left"
           logos={rowLanguagesAndFrontend}
-          ariaLabel="Languages and front-end stack"
+          label="Languages & frontend"
+          running={visible}
         />
         <TechStackRow
           direction="right"
           logos={rowBackendAndDatabase}
-          ariaLabel="Backend and database stack"
+          label="Backend & databases"
+          running={visible}
         />
         <TechStackRow
           direction="left"
           logos={rowCloudAndGeneral}
-          ariaLabel="Cloud, DevOps, and general tooling"
+          label="Cloud, AI & delivery"
+          running={visible}
         />
-      </div>
-      <div className="hidden lg:flex shrink-0 mx-6 flex-col overflow-hidden rounded-xl border border-white/10 bg-zinc-950/40 backdrop-blur-md transition-all duration-500 ease-out -bottom-4 absolute h-44">
-        <div className="flex shrink-0 items-center gap-2 rounded-t-xl bg-line p-4">
-          <span className="size-2 rounded-full bg-red-500/90" />
-          <span className="size-2 rounded-full bg-yellow-500/90" />
-          <span className="size-2 rounded-full bg-green-500/85" />
-        </div>
-        <p className="text-center leading-relaxed text-lg text-stone-300 p-6">
-          Websites that stand out and make a difference
-        </p>
       </div>
     </div>
   );

@@ -1,42 +1,83 @@
 "use client";
+
 import { Globe } from "@/components/ui/globe";
+import type { COBEOptions } from "cobe";
+import { useEffect, useRef, useState } from "react";
 
 const REGIONS = [
   { code: "GB", label: "UK" },
   { code: "PK", label: "Pakistan" },
-  { code: "US", label: "USA" }
+  { code: "US", label: "USA" },
 ];
 
-const LocationCard = () => {
-  return (
-    <div className="relative h-full w-full overflow-hidden">
-      <div className="relative z-10 flex flex-col items-center gap-4 px-6 pt-6 text-center">
-        <p className="text-balance font-display tracking-wide text-xl w-full text-center text-zinc-100 md:text-3xl">
-          Flexible with time zone communications
-        </p>
-
-        <div className="flex items-center gap-2">
-          {REGIONS.map((region) => (
-            <div
-              key={region.code}
-              className={`
-                flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-xs
-                ${
-                  region.label === "Pakistan"
-                    ? "border-blue-500/60 bg-blue-500/10 text-blue-300"
-                    : "border-white/10 bg-white/5 text-neutral-400"
-                }
-              `}
-            >
-              <span className="font-semibold">{region.code}</span>
-              <span>{region.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <Globe className="absolute top-40 left-1/2 -translate-x-1/2 w-125 sm:w-145 md:w-170 lg:w-190 max-w-none pointer-events-auto" />
-    </div>
-  );
+const globeConfig: COBEOptions = {
+  width: 420,
+  height: 420,
+  devicePixelRatio: 1,
+  phi: 0,
+  theta: 0.28,
+  dark: 1,
+  diffuse: 0.55,
+  mapSamples: 8500,
+  mapBrightness: 1.3,
+  baseColor: [0.57, 0.37, 0.86],
+  markerColor: [0.08, 0.95, 0.58],
+  glowColor: [0.27, 0.12, 0.42],
 };
 
-export default LocationCard;
+export default function LocationCard() {
+  const root = useRef<HTMLDivElement>(null);
+  const [showGlobe, setShowGlobe] = useState(false);
+
+  useEffect(() => {
+    const node = root.current;
+    if (!node) return;
+    const query = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 64rem)");
+    let inView = false;
+    const sync = () => setShowGlobe(inView && query.matches && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = Boolean(entry?.isIntersecting);
+      sync();
+    });
+    observer.observe(node);
+    query.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      query.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return (
+    <div ref={root} className="relative h-full w-full overflow-hidden">
+      <div className="relative z-10 px-5 pt-5 sm:px-6 sm:pt-6">
+        <p className="text-sm font-medium text-foreground-muted">Time zones I can work with</p>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {REGIONS.map((region) => (
+            <li
+              key={region.code}
+              className={`rounded-full border px-2.5 py-1 text-xs font-medium ${region.code === "PK" ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
+            >
+              {region.label}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div aria-hidden="true" className="absolute inset-x-0 top-20 bottom-3">
+        <div className="absolute top-1/2 left-1/2 aspect-square w-4/5 max-w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-highlight-lavender/20 bg-[radial-gradient(circle_at_38%_28%,var(--glow-2),transparent_65%)]">
+          <span className="absolute inset-x-[20%] inset-y-0 rounded-[50%] border border-highlight-lavender/15" />
+          <span className="absolute inset-x-0 inset-y-[28%] rounded-[50%] border border-highlight-lavender/15" />
+          <span className="absolute top-[46%] left-[60%] size-1.5 rounded-full bg-accent" />
+        </div>
+        {showGlobe && (
+          <Globe
+            className="top-1/2 left-1/2 w-full max-w-105 -translate-x-1/2 -translate-y-1/2"
+            config={globeConfig}
+          />
+        )}
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-surface via-surface/85 to-transparent" />
+    </div>
+  );
+}

@@ -1,0 +1,23 @@
+.sections {
+  --section-gap: clamp(3.5rem, 7vw, 7rem);
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  padding-block: clamp(2.5rem, 4vw, 3.25rem) var(--section-gap);
+}
+
+.sections > * + * {
+  margin-block-start: var(--section-gap);
+}
+
+/* Shift from capabilities to work history without boxing in either section. */
+.sections > [id="experience"] {
+  border-block-start: 1px solid #2b2930;
+  padding-block-start: clamp(2.75rem, 5.5vw, 5.5rem);
+}
+
+.engineering {
+  display: grid;
+  min-inline-size: 0;
+  gap: clamp(2.75rem, 4.5vw, 4.25rem);
+}

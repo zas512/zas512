@@ -1,0 +1,270 @@
+.footer {
+  border-block-start: 1px solid #232127;
+  background: #09080c;
+  color: #f5f2f9;
+}
+
+.inner {
+  max-inline-size: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(3.5rem, 9vw, 7.5rem);
+  scroll-margin-block-start: 5rem;
+}
+
+.intro h2 {
+  font-size: clamp(2.85rem, 7vw, 6rem);
+  line-height: 0.96;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.intro p {
+  max-inline-size: 32ch;
+  margin-block-start: 1rem;
+  color: #b6b0c0;
+  font-size: clamp(0.95rem, 1.55vw, 1.16rem);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-block-start: 1.6rem;
+}
+
+.email,
+.copy {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  border-radius: 0.55rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition:
+    background-color 170ms ease,
+    border-color 170ms ease;
+}
+
+.email {
+  background: #eee9f6;
+  color: #16101e;
+}
+
+.email:hover {
+  background: #d9c3ff;
+}
+
+.copy {
+  border: 1px solid #41374d;
+  color: #e9e2f1;
+  cursor: pointer;
+}
+
+.copy:hover {
+  border-color: #a48abf;
+  background: #241b2d;
+}
+
+.copyError {
+  overflow-wrap: anywhere;
+}
+
+.terminal {
+  overflow: hidden;
+  border: 1px solid #342c40;
+  border-radius: 0.85rem;
+  background: #131017;
+  box-shadow: 0 24px 54px -36px #000;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(0.75rem, 1.3vw, 0.925rem);
+  font-variant-ligatures: none;
+}
+
+.terminalBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-block-end: 1px solid #2c2536;
+  padding: 0.78rem clamp(0.75rem, 2.25vw, 1.4rem);
+  background: #1b1622;
+  color: #dcd3e6;
+}
+
+.terminalBar span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.terminalLabel {
+  color: #aea1bd;
+}
+
+.transcript {
+  padding: clamp(0.95rem, 2.5vw, 1.75rem) clamp(0.75rem, 2.25vw, 1.4rem);
+}
+
+.row {
+  display: grid;
+  justify-items: start;
+  line-height: 1.9;
+  color: #c0b3cd;
+}
+
+.row[data-command] {
+  color: #f2edf9;
+}
+.row[data-command]:not(:first-child) {
+  margin-block-start: 0.35rem;
+}
+
+.typed {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.prompt {
+  display: inline-block;
+  inline-size: 2ch;
+  color: #cfadff;
+}
+
+.caret {
+  display: inline-block;
+  inline-size: 0.55ch;
+  block-size: 0.9em;
+  margin-inline-start: 0.4ch;
+  background: #c8a7ff;
+  vertical-align: -0.05em;
+}
+
+.footerLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  border-block-start: 1px solid #2c2633;
+  padding-block: 0.8rem;
+  color: #c8bed3;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.2rem;
+}
+.links a,
+.back {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 44px;
+  font-size: 0.875rem;
+}
+.links a:hover,
+.back:hover {
+  color: #f4e9ff;
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.footer :is(a, button):focus-visible {
+  outline: 2px solid #ceafff;
+  outline-offset: 4px;
+  border-radius: 0.3rem;
+}
+
+.signature {
+  position: relative;
+  max-inline-size: 110rem;
+  margin: clamp(2rem, 6vw, 5rem) auto 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wordmark {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  stroke-width: 1.25;
+}
+
+@media (max-width: 640px) {
+  .wordmark {
+    stroke-width: 1.85;
+  }
+}
+
+.spotlight {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  mask-image: radial-gradient(
+    ellipse 19rem 10rem at var(--light-x, 50%) var(--light-y, 70%),
+    #000 3%,
+    transparent 86%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) and (
+    prefers-reduced-motion: no-preference
+  ) {
+  .spotlight {
+    display: block;
+  }
+  .signature[data-lit] .spotlight {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal[data-writing] .typed {
+    animation: write-line 260ms steps(var(--steps), end) var(--delay) both;
+  }
+
+  @keyframes write-line {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .email,
+  .copy {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .wordmark use:nth-child(-n + 4) {
+    display: none;
+  }
+
+  .wordmark use:last-child {
+    stroke-width: 3;
+  }
+}

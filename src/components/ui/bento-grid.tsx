@@ -17,7 +17,7 @@ interface BentoCardProps extends ComponentPropsWithoutRef<"div"> {
 const BentoGrid = ({ children, className, ...props }: BentoGridProps) => {
   return (
     <div
-      className={cn("grid w-full auto-rows-88 grid-cols-3 gap-4", className)}
+      className={cn("grid w-full grid-cols-3 gap-4 auto-rows-[minmax(17rem,auto)] lg:auto-rows-[minmax(16rem,1fr)]", className)}
       {...props}
     >
       {children}
@@ -36,21 +36,29 @@ const BentoCard = ({
   <div
     key={name}
     className={cn(
-      "animate-fade-in-up group relative col-span-3 flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface/90 shadow-[0_20px_60px_-40px_rgba(85,233,171,0.28)] transition duration-300",
+      "group relative isolate col-span-3 flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-300 hover:border-border-strong focus-within:border-border-strong",
       className
     )}
     {...props}
   >
-    <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_top_left,rgba(85,233,171,0.12),transparent_36%),radial-gradient(circle_at_bottom_right,rgba(202,159,245,0.12),transparent_34%)]" />
-    <div className="absolute inset-0 z-0">{background}</div>
-    <div className="relative z-10 mt-auto p-5">
-      {(Icon || name || description) && (
-        <div className="pointer-events-none z-10 flex transform-gpu flex-col gap-1 transition-all duration-300">
+    <div
+      className={cn(
+        "z-0",
+        Icon || name || description
+          ? "absolute inset-0"
+          : "relative flex flex-1 flex-col [&>*]:grow"
+      )}
+    >
+      {background}
+    </div>
+    {(Icon || name || description) && (
+      <div className="pointer-events-none relative z-10 mt-auto px-5 pt-8 pb-5 sm:px-6">
+        <div className="flex max-w-[23rem] flex-col gap-1">
           {Icon ? (
-            <Icon className="h-10 w-10 origin-left transform-gpu text-accent" />
+            <Icon className="size-5 text-accent" />
           ) : null}
           {name ? (
-            <h3 className="mt-2 text-lg font-sans font-semibold text-foreground">
+            <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
               {name}
             </h3>
           ) : null}
@@ -60,8 +68,8 @@ const BentoCard = ({
             </p>
           ) : null}
         </div>
-      )}
-    </div>
+      </div>
+    )}
   </div>
 );
 

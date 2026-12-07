@@ -19,7 +19,7 @@ export default function WorkPage() {
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
             Portfolio · {ordered.length} projects
           </p>
-          <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-6xl">
+          <h1 className="nd-heading-xl mt-3 text-foreground">
             Projects
           </h1>
           <p className="mt-4 max-w-xl leading-relaxed text-foreground-muted">

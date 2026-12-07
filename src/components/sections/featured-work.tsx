@@ -5,20 +5,13 @@ import Link from "next/link";
 
 export function FeaturedWork() {
   return (
-    <section
-      id="work"
-      aria-labelledby="selected-work"
-      className="scroll-mt-20 border-b border-border pt-10 pb-14 md:pt-12 md:pb-20"
-    >
+    <section id="work" aria-labelledby="selected-work" className="scroll-mt-24">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
             Portfolio
           </p>
-          <h2
-            id="selected-work"
-            className="mt-2 font-display text-3xl tracking-tight sm:text-4xl"
-          >
+          <h2 id="selected-work" className="nd-heading-l mt-2 text-foreground">
             Selected work
           </h2>
         </div>

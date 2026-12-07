@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 
 type UnicornScene = { destroy: () => void };
 type UnicornStudioApi = {
@@ -21,9 +22,10 @@ declare global {
 }
 
 const SCRIPT_SRC = "/vendor/unicornStudio.umd.js";
+const MOTION_QUERY = "(prefers-reduced-motion: no-preference)";
 let loader: Promise<UnicornStudioApi> | null = null;
 
-function loadUnicorn(): Promise<UnicornStudioApi> {
+export function loadUnicorn(): Promise<UnicornStudioApi> {
   if (window.UnicornStudio) return Promise.resolve(window.UnicornStudio);
   loader ??= new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -42,33 +44,39 @@ function loadUnicorn(): Promise<UnicornStudioApi> {
   return loader;
 }
 
-export default function Unicorn({ src }: Readonly<{ src: string }>) {
+export default function Unicorn({
+  src,
+  poster,
+}: Readonly<{ src: string; poster: string }>) {
   const ref = useRef<HTMLDivElement>(null);
+
+  // Discover the poster and scene assets in the initial HTML, not after hydration.
+  preload(poster, { as: "image", type: "image/webp" });
+  preload(SCRIPT_SRC, { as: "script", media: MOTION_QUERY });
+  preload(src, { as: "fetch", crossOrigin: "anonymous", media: MOTION_QUERY });
 
   useEffect(() => {
     const element = ref.current;
-    if (
-      !element ||
-      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches
-    )
-      return;
+    if (!element || !window.matchMedia(MOTION_QUERY).matches) return;
     let scene: UnicornScene | null = null;
     let cancelled = false;
     loadUnicorn()
-      .then((us) =>
-        us.addScene({
+      .then((us) => {
+        if (cancelled) return;
+        return us.addScene({
           element,
           filePath: src,
           production: true,
-          lazyLoad: true,
-        }),
-      )
+          lazyLoad: false,
+        });
+      })
       .then((s) => {
+        if (!s) return;
         if (cancelled) s.destroy();
         else scene = s;
       })
       .catch(() => {
-        /* No WebGL2 or script failure: the section keeps its black background. */
+        /* If WebGL or the runtime fails, keep the original scene poster. */
       });
     return () => {
       cancelled = true;
@@ -76,5 +84,11 @@ export default function Unicorn({ src }: Readonly<{ src: string }>) {
     };
   }, [src]);
 
-  return <div ref={ref} className="absolute inset-0 z-0 size-full" />;
+  return (
+    <div
+      ref={ref}
+      className="absolute inset-0 z-0 size-full bg-cover bg-center"
+      style={{ backgroundImage: `url("${poster}")` }}
+    />
+  );
 }

@@ -131,6 +131,69 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "verdict",
+    title: "Verdict",
+    tagline: "A legal CRM that keeps matters, clients, deadlines, and documents together.",
+    description:
+      "Verdict gives law firms one workspace for managing matters, clients, tasks, and case documents. A matter-scoped AI assistant helps the team find answers in the documents attached to the case they are working on.",
+    year: "2026",
+    client: "Personal project",
+    role: "Full-Stack Developer",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL",
+      "FastAPI",
+      "RAG",
+    ],
+    tags: ["LegalTech", "SaaS", "AI"],
+    liveUrl: "https://app.laalglobal.com/login",
+    // Add public Cloudinary screenshots as image (cover) and gallery (details).
+    gitHubRepo: "private",
+    accent: "from-emerald-500/25 to-teal-500/15",
+    problem:
+      "Case details, deadlines, and documents are easy to lose track of when they live in separate tools and folders.",
+    features: [
+      "Matter and client records in one workspace",
+      "Task and deadline tracking tied to legal work",
+      "Case document management and matter-scoped AI search",
+      "Role-based access for firm owners, admins, and associates",
+    ],
+  },
+  {
+    slug: "veve-stickerverse",
+    title: "VEVE Stickerverse",
+    tagline: "A Telegram bot and Mini App for buying and selling NFT stickers on TON.",
+    description:
+      "VEVE Stickerverse brings an NFT sticker marketplace into Telegram. Collectors can browse drops, manage their collections, and list stickers for sale. The app supports Telegram Stars for eligible in-app purchases and GRAM for marketplace trading, with TON Connect for wallet interactions on TON.",
+    year: "2026",
+    client: "VEVE Stickerverse",
+    role: "Full-Stack Developer",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Redis",
+      "Telegram Mini Apps",
+      "TON Connect",
+    ],
+    tags: ["Web3", "Telegram", "Marketplace"],
+    gitHubRepo: "private",
+    accent: "from-sky-500/25 to-indigo-500/20",
+    problem:
+      "Collectors need a simple way to discover and trade digital stickers without leaving Telegram for every step.",
+    features: [
+      "Mobile-first Telegram marketplace for buying and selling NFT stickers",
+      "Telegram Stars purchases and GRAM marketplace trading",
+      "TON Connect wallet integration",
+      "Sticker drops, collection management, and marketplace activity",
+    ],
+  },
+  {
     slug: "nexamortgage",
     title: "NexaMortgage",
     tagline: "AI-assisted loan management for U.S. mortgage teams.",

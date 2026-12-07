@@ -1,46 +1,29 @@
-"use client";
 import { experience } from "@/lib/data";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 
 export function Timeline() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.8", "end 0.2"],
-  });
-  const height = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
-
   return (
-    <section className="relative py-24 md:py-32" id="experience">
-      <div className="container mx-auto">
+    <section
+      aria-labelledby="experience-heading"
+      className="relative scroll-mt-24"
+      id="experience"
+    >
+      <div>
         <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
-            03 / EXPERIENCE
-          </p>
-          <h2 className="mt-4 font-display text-4xl leading-[1.05] text-foreground md:text-6xl font-light">
-            A track record of <span className="italic">shipping systems</span>.
+          <h2 id="experience-heading" className="nd-heading-l text-foreground">
+            A track record of{" "}
+            <span className="font-light">shipping systems</span>.
           </h2>
-          <p className="mt-4 text-base text-foreground-muted leading-relaxed font-sans max-w-xl">
+          <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-foreground-muted">
             Building production software, developer tooling, and real-time
             infrastructure at CCRIPT Agency and beyond.
           </p>
         </div>
 
-        <div ref={ref} className="relative mt-20">
-          {/* Central timeline line */}
-          <div className="absolute left-4 top-0 h-full w-px bg-border md:left-1/2 md:-translate-x-1/2" />
-          <motion.div
-            style={{ height }}
-            className="absolute left-4 top-0 w-px bg-accent md:left-1/2 md:-translate-x-1/2"
-          />
-
-          <div className="space-y-16">
-            {experience.map((e, i) => (
-              <Row key={e.company} item={e} index={i} />
-            ))}
-          </div>
-        </div>
+        <ol aria-label="Work history" className="mt-12 list-none md:mt-16">
+          {experience.map((item, index) => (
+            <Row key={item.company} item={item} isLatest={index === 0} />
+          ))}
+        </ol>
       </div>
     </section>
   );
@@ -48,98 +31,93 @@ export function Timeline() {
 
 function Row({
   item,
-  index,
-}: Readonly<{ item: (typeof experience)[number]; index: number }>) {
-  const isLeft = index % 2 === 0;
-  const isCurrent = index === 0;
-
+  isLatest,
+}: Readonly<{ item: (typeof experience)[number]; isLatest: boolean }>) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      className={`relative grid grid-cols-1 gap-6 pl-12 md:grid-cols-2 md:gap-12 md:pl-0`}
-    >
-      {/* Node dot on timeline */}
-      <div
-        className={`absolute left-4 top-2 size-3.5 -translate-x-1.5 rounded-full border border-background ring-4 ring-background md:left-1/2 md:-translate-x-1/2 ${
-          isCurrent ? "bg-accent" : "bg-foreground-subtle"
-        }`}
-      >
-        {isCurrent && (
-          <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-50" />
-        )}
+    <li className="relative grid min-w-0 gap-3 pl-7 not-last:pb-9 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:pl-8 md:not-last:pb-12">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-3.5 bottom-0 left-1.5 w-px bg-border-strong"
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute top-2 left-1.5 size-2.5 -translate-x-1/2 rounded-full ring-4 ring-background ${isLatest ? "bg-accent" : "bg-foreground-subtle"}`}
+      />
+
+      <div className="pt-0.5">
+        <p
+          className={`font-mono text-xs leading-6 ${isLatest ? "text-accent" : "text-foreground-muted"}`}
+        >
+          {item.period.replace(" - ", " – ")}
+        </p>
+        <p className="text-sm leading-6 text-foreground-muted">
+          {item.location}
+        </p>
       </div>
 
-      {/* Role title and period */}
       <div
-        className={`${isLeft ? "md:text-right md:pr-12" : "md:order-2 md:pl-12"}`}
+        className={`min-w-0 rounded-2xl border p-5 sm:p-6 lg:p-8 ${isLatest ? "border-border-strong bg-surface-elevated" : "border-border bg-surface"}`}
       >
-        <div className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-          {item.period}
-        </div>
-        <h3 className="mt-2 font-display text-2xl md:text-3xl text-foreground font-light">
+        <p className="text-sm font-medium text-foreground-muted">
+          {item.company}
+        </p>
+        <h3 className="mt-1 text-pretty font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
           {item.role}
         </h3>
-        <div className="mt-1 font-mono text-xs uppercase tracking-wider text-foreground-muted">
-          {item.company} ·{" "}
-          <span className="text-foreground-subtle">{item.location}</span>
-        </div>
-      </div>
-
-      {/* Details and stack */}
-      <div
-        className={`${isLeft ? "md:pl-12" : "md:order-1 md:pr-12 md:text-right"}`}
-      >
-        <p className="text-sm text-foreground-muted leading-relaxed font-sans">
+        <p className="mt-3 max-w-[70ch] text-sm leading-relaxed text-foreground-muted sm:text-base">
           {item.summary}
         </p>
 
-        {/* Achievements list: Show detailed list for current, compact list for older */}
-        {isCurrent ? (
-          <div className="mt-4">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-foreground-subtle block mb-2">
-              Selected systems & contributions:
-            </span>
-            <ul
-              className={`space-y-2 text-sm text-foreground-muted ${isLeft ? "text-left" : "md:text-right"}`}
-            >
-              {item.achievements.map((a) => (
+        <div className="mt-5 border-t border-border pt-4">
+          <p className="text-sm font-medium text-foreground">Selected work</p>
+          <ul
+            className={`mt-2 text-sm leading-relaxed text-foreground-muted ${isLatest ? "grid gap-x-6 gap-y-2 lg:grid-cols-2" : "flex flex-wrap gap-x-5 gap-y-1.5"}`}
+          >
+            {item.achievements.map((achievement) => {
+              const [name, ...detail] = achievement.split(": ");
+              return (
                 <li
-                  key={a}
-                  className="relative pl-4 md:pl-0 flex items-start gap-2 justify-start md:justify-end md:flex-row-reverse"
+                  key={achievement}
+                  className="flex min-w-0 items-start gap-2.5"
                 >
-                  <span className="text-accent">&bull;</span>
-                  <span>{a}</span>
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.6em] size-1 shrink-0 rounded-full bg-foreground-subtle"
+                  />
+                  <span>
+                    {isLatest ? (
+                      <>
+                        <strong className="font-medium text-foreground">
+                          {name}
+                        </strong>
+                        {detail.length > 0 && (
+                          <span>: {detail.join(": ")}</span>
+                        )}
+                      </>
+                    ) : (
+                      name
+                    )}
+                  </span>
                 </li>
-              ))}
-            </ul>
-          </div>
-        ) : (
-          <div className="mt-3">
-            <span className="font-mono text-xs uppercase tracking-[0.16em] text-foreground-subtle block mb-1">
-              Systems:
-            </span>
-            <p className="text-xs text-foreground-subtle leading-relaxed">
-              {item.achievements.map((a) => a.split(" - ")[0]).join(" · ")}
-            </p>
-          </div>
-        )}
-
-        <div
-          className={`mt-4 flex flex-wrap gap-1.5 ${isLeft ? "" : "md:justify-end"}`}
-        >
-          {item.stack.map((s) => (
-            <span
-              key={s}
-              className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-foreground-muted uppercase tracking-wider"
-            >
-              {s}
-            </span>
-          ))}
+              );
+            })}
+          </ul>
         </div>
+
+        <ul
+          aria-label="Technologies used"
+          className="mt-5 flex flex-wrap gap-1.5"
+        >
+          {item.stack.map((name) => (
+            <li
+              key={name}
+              className="rounded-md border border-border px-2.5 py-1 text-xs text-foreground-muted"
+            >
+              {name}
+            </li>
+          ))}
+        </ul>
       </div>
-    </motion.div>
+    </li>
   );
 }

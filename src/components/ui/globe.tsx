@@ -67,10 +67,12 @@ export function Globe({
     window.addEventListener("resize", onResize);
     onResize();
 
+    const dpr = Math.min(config.devicePixelRatio, window.devicePixelRatio || 1);
     const globe = createGlobe(canvas, {
       ...config,
-      width: widthRef.current * 2,
-      height: widthRef.current * 2
+      devicePixelRatio: dpr,
+      width: Math.round(widthRef.current * dpr),
+      height: Math.round(widthRef.current * dpr)
     });
 
     let animationFrameId: number;
@@ -80,17 +82,15 @@ export function Globe({
       }
       globe.update({
         phi: phiRef.current + rs.get(),
-        width: widthRef.current * 2,
-        height: widthRef.current * 2
+        width: Math.round(widthRef.current * dpr),
+        height: Math.round(widthRef.current * dpr)
       });
       animationFrameId = requestAnimationFrame(render);
     };
 
     render();
 
-    setTimeout(() => {
-      canvas.style.opacity = "1";
-    }, 0);
+    canvas.style.opacity = "1";
 
     return () => {
       cancelAnimationFrame(animationFrameId);

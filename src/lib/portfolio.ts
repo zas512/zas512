@@ -19,6 +19,20 @@ export const projectNotes: Partial<
     }
   >
 > = {
+  verdict: {
+    contribution:
+      "Built the legal CRM across the Next.js dashboard, NestJS API, and Python document-search service.",
+    result:
+      "Firm teams can manage casework and find relevant documents in the context of a matter.",
+    flow: ["Matters & clients", "Case documents", "Matter-scoped search"],
+  },
+  "veve-stickerverse": {
+    contribution:
+      "Worked on a Telegram-native sticker marketplace with payment and wallet flows.",
+    result:
+      "Collectors can discover, buy, and sell NFT stickers inside Telegram.",
+    flow: ["Telegram Mini App", "Stars or GRAM", "TON sticker collection"],
+  },
   jessiai: {
     contribution:
       "Developed the voice-enabled care assistant and integrated emergency alert routing with a live caregiver dashboard.",

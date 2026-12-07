@@ -12,11 +12,18 @@ export default function Hero() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#07342f_0%,transparent_58%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--glow-2)_0%,transparent_58%)]"
       />
-      <div aria-hidden="true" className="absolute inset-0 motion-reduce:hidden">
-        <Unicorn src="/src/img/index/hero-bg.json" />
+      <div aria-hidden="true" className="absolute inset-0">
+        <Unicorn
+          src="/src/img/index/hero-bg.json"
+          poster="/src/img/index/hero-bg.webp"
+        />
       </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#0009,transparent_84%)]"
+      />
       <div className="pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
         <div className="max-w-5xl">
           <h1 className="nd-heading-2xl" id="hero-title">

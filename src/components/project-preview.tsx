@@ -22,10 +22,10 @@ export function ProjectPreview({
     : undefined;
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#0b1216]">
+    <div className="absolute inset-0 overflow-hidden bg-surface">
       <div
         aria-hidden={loaded || undefined}
-        className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_top_right,#16443f,transparent_76%)] px-4"
+        className="absolute inset-0 grid place-items-center bg-[radial-gradient(ellipse_at_top_right,var(--glow-2),transparent_76%)] px-4"
       >
         {flow ? (
           <div className="w-full max-w-xl text-center">

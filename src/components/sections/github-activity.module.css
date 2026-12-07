@@ -1,0 +1,242 @@
+.card {
+  --surface: #131218;
+  --rule: #2d2a36;
+  --subtle: #b2adbf;
+  --chart-gap: clamp(2px, 0.31vw, 4px);
+  --month-height: 1.5rem;
+  margin-block-start: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1rem, 3.6vw, 2.75rem);
+  border: 1px solid var(--rule);
+  border-radius: 1.25rem;
+  background: var(--surface);
+  color: #f5f3fa;
+}
+
+.header,
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.summary {
+  color: var(--subtle);
+  font-size: 0.925rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary strong {
+  color: #e7ddfa;
+  font-weight: 600;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 44px;
+  padding-inline: 0.8rem;
+  border: 1px solid #3b3547;
+  border-radius: 0.6rem;
+  color: #e4d8fa;
+  font-size: 0.875rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.link:hover {
+  border-color: #76638f;
+  background: #242031;
+}
+
+.card a:focus-visible {
+  outline: 2px solid #bd9cff;
+  outline-offset: 4px;
+}
+
+.body {
+  margin-block-start: clamp(1.5rem, 3vw, 2.125rem);
+  animation: calendar-in 260ms ease-out both;
+}
+
+@keyframes calendar-in {
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+}
+
+.weekdays,
+.weeks,
+.week {
+  display: grid;
+  gap: var(--chart-gap);
+}
+
+.weekdays {
+  padding-block-start: calc(var(--month-height) + var(--chart-gap));
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  color: var(--subtle);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.weekdays span {
+  align-self: center;
+}
+
+.weeks {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-radius: 0.25rem;
+}
+
+.week {
+  grid-template-rows: var(--month-height) repeat(7, auto);
+  min-inline-size: 0;
+}
+
+.month {
+  visibility: hidden;
+  inline-size: max-content;
+  color: var(--subtle);
+  font-size: 0.7rem;
+  line-height: 1.2;
+}
+
+.month[data-start] {
+  visibility: visible;
+}
+
+.day {
+  inline-size: 100%;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: clamp(2px, 0.28vw, 4px);
+}
+
+.day[data-level="0"] {
+  background: #262331;
+}
+.day[data-level="1"] {
+  background: #433058;
+}
+.day[data-level="2"] {
+  background: #674593;
+}
+.day[data-level="3"] {
+  background: #9463d1;
+}
+.day[data-level="4"] {
+  background: #c49bff;
+}
+
+.day[data-date]:hover,
+.day:focus-visible,
+.day[data-selected] {
+  outline: 1px solid #f5f3fa;
+  outline-offset: -1px;
+}
+
+.footer {
+  min-block-size: 2.4rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.8rem;
+  border-block-start: 1px solid var(--rule);
+  font-size: 0.75rem;
+  color: var(--subtle);
+}
+
+.legend,
+.swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend {
+  gap: 0.45rem;
+}
+
+.swatches .day {
+  inline-size: 0.65rem;
+}
+
+.recent {
+  display: none;
+}
+
+:is(.recent, .placeholder) a {
+  color: #ddc8ff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.placeholder {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: clamp(10rem, 19vw, 14rem);
+  margin-block-start: 1.5rem;
+  border-block-start: 1px solid var(--rule);
+  color: var(--subtle);
+  font-size: 0.875rem;
+}
+
+.placeholder a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+@media (max-width: 960px) {
+  .week[data-desktop-only],
+  .year {
+    display: none;
+  }
+  .recent {
+    display: inline;
+  }
+}
+
+@media (max-width: 560px) {
+  .week[data-tablet-only] {
+    display: none;
+  }
+  .chart {
+    grid-template-columns: 1.65rem minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: none;
+  }
+  .link {
+    transition: none;
+  }
+}
+.week {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.week:nth-last-child(-n + 2) .month {
+  justify-self: end;
+}

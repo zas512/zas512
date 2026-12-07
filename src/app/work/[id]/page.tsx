@@ -77,7 +77,7 @@ export function ProjectPageClient({
                   </span>
                 ))}
               </div>
-              <h1 className="mt-5 font-display text-5xl leading-none text-foreground md:text-7xl">
+              <h1 className="nd-heading-xl mt-5 text-balance text-foreground">
                 {p.title}
               </h1>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
