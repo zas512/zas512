@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
+import reveal from "../scroll-reveal.module.css";
 import styles from "./github-activity.module.css";
 
 const HANDLE = "zas512";
@@ -162,7 +163,7 @@ export function GithubActivity() {
       <h2 id="github-activity-heading" className="nd-heading-l text-foreground">
         GitHub <span className="font-light">activity</span>.
       </h2>
-      <div className={`liquid-panel ${styles.card}`}>
+      <div data-scroll-reveal="card" className={`liquid-panel ${styles.card} ${reveal.card}`}>
         <header className={styles.header}>
           <div>
             <p className={styles.summary}>

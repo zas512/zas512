@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { WorkProjectCard } from "@/components/work-project-card";
 import { profile, projects } from "@/lib/data";
 import { hiringProjects } from "@/lib/portfolio";
@@ -34,9 +35,10 @@ export default function WorkPage() {
           Get in touch
         </a>
       </header>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      <ScrollReveal scopeId="project-grid" />
+      <div id="project-grid" data-reveal-grid="" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {ordered.map((project) => (
-          <WorkProjectCard key={project.slug} project={project} />
+          <WorkProjectCard key={project.slug} project={project} reveal />
         ))}
       </div>
     </main>

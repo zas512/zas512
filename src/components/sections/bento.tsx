@@ -51,13 +51,13 @@ export function Bento() {
           integration, scalable SaaS product architectures, and DevOps.
         </p>
       </div>
-      <BentoGrid>
+      <BentoGrid data-reveal-grid="">
         {features.map((feature, index) => (
           <BentoCard
             key={feature.name || feature.className || index}
             {...feature}
-            className={`${feature.className} liquid-panel ${index < 2 ? reveal.card : ""}`}
-            data-scroll-reveal={index < 2 ? "" : undefined}
+            className={`${feature.className} liquid-panel ${reveal.card}`}
+            data-scroll-reveal="card"
           />
         ))}
       </BentoGrid>

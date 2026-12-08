@@ -14,7 +14,7 @@ export function WorkProjectCard({
   return (
     <article
       className={reveal ? `min-w-0 ${styles.card}` : "min-w-0"}
-      data-scroll-reveal={reveal ? "" : undefined}
+      data-scroll-reveal={reveal ? "card" : undefined}
     >
       <Link
         href={`/work/${project.slug}`}

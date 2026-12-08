@@ -1,5 +1,4 @@
 "use client";
-
 import { techStack } from "@/lib/data";
 import { Cloud, Layers3 } from "lucide-react";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
@@ -22,7 +21,7 @@ import {
   SiSupabase,
   SiTailwindcss,
   SiTypescript,
-  SiWebrtc,
+  SiWebrtc
 } from "react-icons/si";
 import styles from "./tech-orbit.module.css";
 
@@ -46,14 +45,14 @@ const marks = {
   docker: SiDocker,
   kubernetes: SiKubernetes,
   githubactions: SiGithubactions,
-  webrtc: SiWebrtc,
+  webrtc: SiWebrtc
 };
 
 const appTools = techStack.filter((tool) =>
-  ["Language", "Frontend"].includes(tool.category),
+  ["Language", "Frontend"].includes(tool.category)
 );
 const systemTools = techStack.filter(
-  (tool) => !["Language", "Frontend"].includes(tool.category),
+  (tool) => !["Language", "Frontend"].includes(tool.category)
 );
 
 export function TechOrbit() {
@@ -123,7 +122,7 @@ export function TechOrbit() {
 
 function OrbitLane({
   lane,
-  tools,
+  tools
 }: Readonly<{ lane: "inner" | "outer"; tools: typeof techStack }>) {
   return (
     <div className={styles.lane} data-lane={lane}>
@@ -143,7 +142,7 @@ function OrbitLane({
                 {
                   "--orbit-x": `${50 + Math.cos(angle) * 50}%`,
                   "--orbit-y": `${50 + Math.sin(angle) * 50}%`,
-                  "--tool-ink": ink,
+                  "--tool-ink": ink
                 } as CSSProperties
               }
             >

@@ -23,7 +23,7 @@ export function FeaturedWork() {
           All projects <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
-      <div className="grid gap-4 md:grid-cols-3 md:gap-5">
+      <div data-reveal-grid="" className="grid gap-4 md:grid-cols-3 md:gap-5">
         {hiringProjects.map((project) => (
           <WorkProjectCard key={project.slug} project={project} heading="h3" reveal />
         ))}
