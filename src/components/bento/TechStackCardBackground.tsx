@@ -313,8 +313,8 @@ export function BentoTechStackCard() {
           From interface to API, data and deployment.
         </p>
       </div>
-      <div className="grid flex-1 min-w-0 gap-3">
-        <div className="m-auto space-y-8">
+      <div className="grid min-w-0 flex-1 grid-cols-1 gap-3">
+        <div className="my-auto min-w-0 space-y-8">
           <TechStackRow
             direction="left"
             logos={rowLanguagesAndFrontend}

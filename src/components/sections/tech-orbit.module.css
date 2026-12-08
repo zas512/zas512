@@ -22,12 +22,6 @@
   --orbit-play: running;
 }
 
-@media (hover: hover) {
-  .field[data-playing="true"]:hover {
-    --orbit-play: paused;
-  }
-}
-
 .core,
 .lane,
 .position {
