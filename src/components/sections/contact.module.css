@@ -2,7 +2,6 @@
   position: relative;
   isolation: isolate;
   border-block-start: 1px solid #232127;
-  background: rgb(11 11 17 / 45%);
   color: #f5f2f9;
 }
 
@@ -192,8 +191,8 @@
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
   border-block-start: 1px solid #2c2633;
-  padding-block: 0.8rem;
   color: #c8bed3;
+  padding-block: 1.5rem;
 }
 
 .links {
@@ -226,7 +225,7 @@
 .signature {
   position: relative;
   max-inline-size: 110rem;
-  margin: clamp(2rem, 6vw, 5rem) auto 0;
+  /* margin: clamp(2rem, 6vw, 5rem) auto 0; */
   overflow: hidden;
   isolation: isolate;
 }
@@ -258,9 +257,7 @@
   transition: opacity 260ms ease;
 }
 
-@media (hover: hover) and (pointer: fine) and (
-    prefers-reduced-motion: no-preference
-  ) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .spotlight {
     display: block;
   }
