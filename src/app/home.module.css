@@ -1,3 +1,20 @@
+.main {
+  position: relative;
+  isolation: isolate;
+}
+
+.main::after {
+  position: absolute;
+  z-index: -1;
+  inset: 64% 0 0;
+  pointer-events: none;
+  content: "";
+  background-color: rgb(144 151 174 / 28%);
+  background-image: var(--atmosphere-grain);
+  mask-image: linear-gradient(transparent, black 50%);
+  opacity: 0.115;
+}
+
 .sections {
   --section-gap: clamp(3.5rem, 7vw, 7rem);
   max-inline-size: 80rem;
@@ -20,4 +37,10 @@
   display: grid;
   min-inline-size: 0;
   gap: clamp(2.75rem, 4.5vw, 4.25rem);
+}
+
+@media (forced-colors: active), print {
+  .main::after {
+    display: none;
+  }
 }

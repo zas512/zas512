@@ -1,3 +1,5 @@
+import { RevealText } from "@/components/reveal-text";
+import reveal from "@/components/scroll-reveal.module.css";
 import { experience } from "@/lib/data";
 
 export function Timeline() {
@@ -9,9 +11,9 @@ export function Timeline() {
     >
       <div>
         <div className="max-w-2xl">
-          <h2 id="experience-heading" className="nd-heading-l text-foreground">
-            A track record of{" "}
-            <span className="font-light">shipping systems</span>.
+          <h2 id="experience-heading" data-scroll-reveal="" className="nd-heading-l text-foreground">
+            <RevealText text="A track record of" />{" "}
+            <span className="font-light"><RevealText text="shipping systems." /></span>
           </h2>
           <p className="mt-4 max-w-xl font-sans text-base leading-relaxed text-foreground-muted">
             Building production software, developer tooling, and real-time
@@ -34,10 +36,10 @@ function Row({
   isLatest,
 }: Readonly<{ item: (typeof experience)[number]; isLatest: boolean }>) {
   return (
-    <li className="relative grid min-w-0 gap-3 pl-7 not-last:pb-9 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:pl-8 md:not-last:pb-12">
+    <li data-scroll-reveal="" className={`relative grid min-w-0 gap-3 pl-7 not-last:pb-9 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8 md:pl-8 md:not-last:pb-12 ${reveal.timelineRow}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-3.5 bottom-0 left-1.5 w-px bg-border-strong"
+        className={`pointer-events-none absolute top-3.5 bottom-0 left-1.5 w-px bg-border-strong ${reveal.timelineLine}`}
       />
       <span
         aria-hidden="true"
@@ -56,7 +58,7 @@ function Row({
       </div>
 
       <div
-        className={`liquid-panel min-w-0 rounded-2xl border p-5 sm:p-6 lg:p-8 ${isLatest ? "border-border-strong bg-surface-elevated" : "border-border bg-surface"}`}
+        className={`${reveal.timelineCard} liquid-panel min-w-0 rounded-2xl border p-5 sm:p-6 lg:p-8 ${isLatest ? "border-border-strong bg-surface-elevated" : "border-border bg-surface"}`}
       >
         <p className="text-sm font-medium text-foreground-muted">
           {item.company}

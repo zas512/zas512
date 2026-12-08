@@ -1,7 +1,26 @@
 .footer {
+  position: relative;
+  isolation: isolate;
   border-block-start: 1px solid #232127;
-  background: #09080c;
+  background: rgb(11 11 17 / 45%);
   color: #f5f2f9;
+}
+
+.footer::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-color: rgb(144 151 174 / 28%);
+  background-image: var(--atmosphere-grain);
+  opacity: 0.115;
+}
+
+@media (forced-colors: active), print {
+  .footer::before {
+    display: none;
+  }
 }
 
 .inner {

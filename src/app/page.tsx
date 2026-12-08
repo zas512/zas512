@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { Bento } from "@/components/sections/bento";
 import { Contact } from "@/components/sections/contact";
 import { FeaturedWork } from "@/components/sections/featured-work";
@@ -10,9 +11,10 @@ import styles from "./home.module.css";
 export default function Home() {
   return (
     <>
-      <main>
+      <main className={styles.main}>
         <Hero />
-        <div className={styles.sections}>
+        <div id="portfolio-sections" className={styles.sections}>
+          <ScrollReveal />
           <FeaturedWork />
           <Bento />
           <Timeline />

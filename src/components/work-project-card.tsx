@@ -3,14 +3,19 @@ import type { Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import styles from "./scroll-reveal.module.css";
 
 export function WorkProjectCard({
   project,
   heading: Heading = "h2",
-}: Readonly<{ project: Project; heading?: "h2" | "h3" }>) {
+  reveal = false,
+}: Readonly<{ project: Project; heading?: "h2" | "h3"; reveal?: boolean }>) {
   const notes = projectNotes[project.slug];
   return (
-    <article className="min-w-0">
+    <article
+      className={reveal ? `min-w-0 ${styles.card}` : "min-w-0"}
+      data-scroll-reveal={reveal ? "" : undefined}
+    >
       <Link
         href={`/work/${project.slug}`}
         className="group liquid-panel flex h-full flex-col overflow-hidden rounded-2xl border transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"

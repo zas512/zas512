@@ -1,71 +1,103 @@
 .site {
+  position: relative;
   isolation: isolate;
+  --atmosphere-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23g)' d='M0 0h144v144H0z'/%3E%3C/svg%3E");
 }
 
 .atmosphere {
-  position: fixed;
+  position: absolute;
   z-index: -1;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
+  background: #080810;
 }
 
-.contours {
+.farLight,
+.nearLight {
   position: absolute;
-  inset: -8%;
-  inline-size: 116%;
-  block-size: 116%;
-  animation: drift 32s ease-in-out infinite alternate paused;
+  inset: 0;
 }
 
-.atmosphere[data-moving] .contours {
-  animation-play-state: running;
+.site:has(:global(#hero)) {
+  --blue-start: 110svh;
+  --violet-start: 142svh;
 }
 
-.line {
-  stroke: #75859e;
-  stroke-opacity: 0.19;
-  stroke-width: 1;
+.farLight {
+  background:
+    radial-gradient(ellipse 38vw 34svh at 106% var(--blue-start, 38svh), #4357a58c, transparent 87%),
+    radial-gradient(ellipse 38vw 36svh at 106% 40%, #4357a571, transparent 87%),
+    radial-gradient(ellipse 34vw 32svh at 106% 75%, #4357a568, transparent 87%);
 }
 
-.line:nth-child(2n) {
-  stroke: #6981ad;
-  stroke-opacity: 0.22;
+.nearLight {
+  background:
+    radial-gradient(ellipse 35vw 35svh at -5% var(--violet-start, 75svh), #853e9d81, transparent 87%),
+    radial-gradient(ellipse 36vw 36svh at -5% 53%, #853e9d74, transparent 87%),
+    radial-gradient(ellipse 33vw 33svh at -5% 91%, #853e9d66, transparent 87%);
 }
 
-.trace {
-  stroke: #37506a;
-  stroke-opacity: 0.26;
-  stroke-width: 9;
-  filter: blur(5px);
+.atmosphere::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  opacity: 0.045;
+  background-image: var(--atmosphere-grain);
 }
 
-.echo {
-  opacity: 0.42;
+/* Every tile is anchored to the document; only the dots drift inside it. */
+.particles {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(5, minmax(0, 1fr));
 }
 
-@keyframes drift {
+.particles svg {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    --drift-x: 17px;
+    --drift-y: -13px;
+    animation: particle-drift 15s ease-in-out -3s infinite alternate;
+  }
+
+  .drift:nth-child(2) {
+    --drift-x: -19px;
+    --drift-y: 11px;
+    animation-duration: 21s;
+    animation-delay: -8s;
+  }
+
+  .drift:nth-child(3) {
+    --drift-x: 11px;
+    --drift-y: 18px;
+    animation-duration: 17s;
+    animation-delay: -11s;
+  }
+}
+
+@keyframes particle-drift {
   from {
-    transform: translate3d(-1.6%, -1%, 0) rotate(-1.7deg);
+    transform: translate(0, 0);
   }
   to {
-    transform: translate3d(1.6%, 1%, 0) rotate(1.7deg);
+    transform: translate(var(--drift-x), var(--drift-y));
   }
 }
 
-@media (max-width: 760px) {
-  .contours {
-    opacity: 0.8;
+@media (max-width: 47.99rem) {
+  .extraDot {
+    display: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce), print {
-  .contours {
-    animation: none;
-  }
-}
-
-@media print {
+@media (forced-colors: active), print {
   .atmosphere {
     display: none;
   }

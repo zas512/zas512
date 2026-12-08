@@ -1,3 +1,5 @@
+import { RevealText } from "@/components/reveal-text";
+import reveal from "@/components/scroll-reveal.module.css";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import { FileTextIcon } from "@radix-ui/react-icons";
 import { MapPin } from "lucide-react";
@@ -40,9 +42,9 @@ export function Bento() {
   return (
     <section className="relative scroll-mt-24" id="capabilities">
       <div className="mb-8 max-w-3xl md:mb-12">
-        <h2 className="nd-heading-l text-foreground">
-          Engineering capabilities{" "}
-          <span className="font-light">built on execution</span>.
+        <h2 data-scroll-reveal="" className="nd-heading-l text-foreground">
+          <RevealText text="Engineering capabilities" />{" "}
+          <span className="font-light"><RevealText text="built on execution." /></span>
         </h2>
         <p className="mt-4 text-base text-foreground-muted leading-relaxed font-sans max-w-xl">
           A focused overview of core capabilities spanning AI systems
@@ -54,7 +56,8 @@ export function Bento() {
           <BentoCard
             key={feature.name || feature.className || index}
             {...feature}
-            className={`${feature.className} liquid-panel`}
+            className={`${feature.className} liquid-panel ${index < 2 ? reveal.card : ""}`}
+            data-scroll-reveal={index < 2 ? "" : undefined}
           />
         ))}
       </BentoGrid>

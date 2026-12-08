@@ -1,3 +1,4 @@
+import { RevealText } from "@/components/reveal-text";
 import { WorkProjectCard } from "@/components/work-project-card";
 import { hiringProjects } from "@/lib/portfolio";
 import { ArrowRight } from "lucide-react";
@@ -11,8 +12,8 @@ export function FeaturedWork() {
           <p className="font-mono text-xs tracking-[0.16em] text-accent uppercase">
             Portfolio
           </p>
-          <h2 id="selected-work" className="nd-heading-l mt-2 text-foreground">
-            Selected work
+          <h2 id="selected-work" data-scroll-reveal="" className="nd-heading-l mt-2 text-foreground">
+            <RevealText text="Selected work" />
           </h2>
         </div>
         <Link
@@ -24,7 +25,7 @@ export function FeaturedWork() {
       </div>
       <div className="grid gap-4 md:grid-cols-3 md:gap-5">
         {hiringProjects.map((project) => (
-          <WorkProjectCard key={project.slug} project={project} heading="h3" />
+          <WorkProjectCard key={project.slug} project={project} heading="h3" reveal />
         ))}
       </div>
     </section>

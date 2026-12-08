@@ -52,17 +52,17 @@ export default function LocationCard() {
   return (
     <div ref={root} className="relative h-full w-full overflow-hidden">
       <div className="relative z-10 px-5 pt-5 sm:px-6 sm:pt-6">
-        <p className="text-sm font-medium text-foreground-muted">Time zones I can work with</p>
-        <ul className="mt-3 flex flex-wrap gap-2">
+        <p className="font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl text-center">Time zones I can work with</p>
+        <section className="mt-2 flex gap-3 items-center justify-center">
           {REGIONS.map((region) => (
-            <li
+            <span
               key={region.code}
               className={`liquid-chip rounded-full border px-2.5 py-1 text-xs font-medium ${region.code === "PK" ? "border-accent/35 bg-accent-soft text-accent" : "border-border bg-surface-elevated text-foreground-muted"}`}
             >
               {region.label}
-            </li>
+            </span>
           ))}
-        </ul>
+        </section>
       </div>
       <div aria-hidden="true" className="absolute inset-x-0 top-20 bottom-3">
         <div className="absolute top-1/2 left-1/2 aspect-square w-4/5 max-w-80 -translate-x-1/2 -translate-y-1/2 rounded-full border border-highlight-lavender/20 bg-[radial-gradient(circle_at_38%_28%,var(--glow-2),transparent_65%)]">
