@@ -18,6 +18,7 @@ export function WorkProjectCard({
     >
       <Link
         href={`/work/${project.slug}`}
+        data-sound="open"
         className="group liquid-panel flex h-full flex-col overflow-hidden rounded-2xl border transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
         <div className="relative aspect-[2.35] overflow-hidden border-b border-border">

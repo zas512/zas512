@@ -1,5 +1,6 @@
 "use client";
 import { profile } from "@/lib/data";
+import { playSound } from "@/lib/interaction-sound";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -100,6 +101,7 @@ export function Contact() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopyStatus("Email address copied.");
+      playSound("copied");
     } catch {
       setCopyStatus(`Couldn't copy automatically. Use ${profile.email}.`);
     }
@@ -138,6 +140,7 @@ export function Contact() {
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
               <button
+                data-sound="copy"
                 className={`liquid-control ${styles.copy}`}
                 type="button"
                 onClick={copyEmail}

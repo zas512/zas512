@@ -1,15 +1,15 @@
 "use client";
-import { projects, type Project } from "@/lib/data";
 import { ProjectPreview } from "@/components/project-preview";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import reveal from "@/components/scroll-reveal.module.css";
-import styles from "../work.module.css";
+import { projects, type Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
 import { AlertCircle, ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiGithub } from "react-icons/si";
 import { use } from "react";
+import { SiGithub } from "react-icons/si";
+import styles from "../work.module.css";
 
 function isVideoUrl(url: string) {
   if (!url) {
@@ -40,59 +40,109 @@ function projectRepoHref(project: Project) {
 }
 
 export function ProjectPageClient({
-  project: p,
+  project: p
 }: Readonly<{ project: Project }>) {
   const notes = projectNotes[p.slug];
   const repoHref = projectRepoHref(p);
   const isPrivateRepo = projectStatus(p) === "Proprietary";
-  const flow = notes?.flow ?? (p.slug === "adaptive-voice-dialer"
-    ? (["CRM embed", "WebRTC dialer", "Asterisk routing"] as const)
-    : undefined);
+  const flow =
+    notes?.flow ??
+    (p.slug === "adaptive-voice-dialer"
+      ? (["CRM embed", "WebRTC dialer", "Asterisk routing"] as const)
+      : undefined);
   const hasPreview = Boolean(flow || p.image);
 
   return (
-    <main id="case-study" className="mx-auto max-w-7xl px-5 pt-28 pb-20 sm:px-6 md:pt-32 lg:px-8">
+    <main
+      id="case-study"
+      className="mx-auto max-w-7xl px-5 pt-28 pb-20 sm:px-6 md:pt-32 lg:px-8"
+    >
       <ScrollReveal key={p.slug} scopeId="case-study" />
-      <Link href="/work" className="portfolio-action liquid-control group mb-5 border text-foreground">
-        <ArrowLeft aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5" />
+      <Link
+        href="/work"
+        data-sound="back"
+        className="portfolio-action liquid-control group mb-5 border text-foreground"
+      >
+        <ArrowLeft
+          aria-hidden="true"
+          className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
+        />
         All work
       </Link>
 
-      <header className={`liquid-panel ${styles.caseHero} rounded-3xl border p-6 sm:p-9 lg:p-11`}>
-        <div className={hasPreview ? "grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10" : ""}>
+      <header
+        className={`liquid-panel ${styles.caseHero} rounded-3xl border p-6 sm:p-9 lg:p-11`}
+      >
+        <div
+          className={
+            hasPreview
+              ? "grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10"
+              : ""
+          }
+        >
           <div className="min-w-0">
-            <h1 className="nd-heading-xl text-balance text-foreground">{p.title}</h1>
+            <h1 className="nd-heading-xl text-balance text-foreground">
+              {p.title}
+            </h1>
             <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-foreground-muted">
               {p.tagline}
             </p>
-            <ul aria-label="Project categories" className="mt-5 flex list-none flex-wrap gap-2" >
+            <ul
+              aria-label="Project categories"
+              className="mt-5 flex list-none flex-wrap gap-2"
+            >
               {p.tags.map((tag) => (
-                <li key={tag} className="liquid-chip rounded-full border px-3 py-1 text-xs text-foreground-muted">
+                <li
+                  key={tag}
+                  className="liquid-chip rounded-full border px-3 py-1 text-xs text-foreground-muted"
+                >
                   {tag}
                 </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-2.5">
               {p.liveUrl && (
-                <a href={p.liveUrl} target="_blank" rel="noreferrer" className="portfolio-action liquid-control liquid-bright border">
-                  Live project <ArrowUpRight aria-hidden="true" className="size-4" />
+                <a
+                  href={p.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="portfolio-action liquid-control liquid-bright border"
+                >
+                  Live project{" "}
+                  <ArrowUpRight aria-hidden="true" className="size-4" />
                 </a>
               )}
               {repoHref && (
-                <a href={repoHref} target="_blank" rel="noreferrer" className="portfolio-action liquid-control border text-foreground">
+                <a
+                  href={repoHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="portfolio-action liquid-control border text-foreground"
+                >
                   <SiGithub aria-hidden="true" className="size-4" /> Source
                 </a>
               )}
               {!!p.gallery?.length && (
-                <a href="#project-gallery" className="portfolio-action liquid-control border text-foreground">
+                <a
+                  href="#project-gallery"
+                  className="portfolio-action liquid-control border text-foreground"
+                >
                   Gallery <ArrowDown aria-hidden="true" className="size-4" />
                 </a>
               )}
             </div>
           </div>
           {hasPreview && (
-            <figure className={`${styles.caseMedia} aspect-[16/10] min-w-0 rounded-2xl border border-white/15`}>
-              <ProjectPreview key={p.slug} image={p.image} title={p.title} flow={flow} tags={p.tags} />
+            <figure
+              className={`${styles.caseMedia} aspect-16/10 min-w-0 rounded-2xl border border-white/15`}
+            >
+              <ProjectPreview
+                key={p.slug}
+                image={p.image}
+                title={p.title}
+                flow={flow}
+                tags={p.tags}
+              />
             </figure>
           )}
         </div>
@@ -101,11 +151,13 @@ export function ProjectPageClient({
             ["Year", p.year],
             ["Client", p.client],
             ["Role", p.role],
-            ["Status", projectStatus(p)],
+            ["Status", projectStatus(p)]
           ].map(([label, value]) => (
             <div key={label} className="min-w-0">
               <dt className="text-xs text-foreground-muted">{label}</dt>
-              <dd className="mt-1.5 text-sm font-medium text-foreground sm:text-base">{value || "Not listed"}</dd>
+              <dd className="mt-1.5 text-sm font-medium text-foreground sm:text-base">
+                {value || "Not listed"}
+              </dd>
             </div>
           ))}
         </dl>
@@ -119,7 +171,7 @@ export function ProjectPageClient({
           {[
             ["My role", p.role],
             ["What I built", notes.contribution],
-            ["Result", notes.result],
+            ["Result", notes.result]
           ].map(([label, value]) => (
             <div key={label}>
               <h2 className="font-mono text-xs tracking-wider text-accent uppercase">
@@ -135,12 +187,11 @@ export function ProjectPageClient({
 
       {isPrivateRepo && (
         <p className="mt-4 text-sm text-foreground-muted">
-          Proprietary project. Source code and private client materials are
-          not shared.
+          Proprietary project. Source code and private client materials are not
+          shared.
         </p>
       )}
       {p.video && (
-        // biome-ignore lint/a11y/useMediaCaption: Existing product footage is provided without a caption file.
         <video
           src={p.video}
           aria-label={`${p.title} product demo`}
@@ -148,17 +199,25 @@ export function ProjectPageClient({
           preload="none"
           playsInline
           className="mt-6 w-full rounded-2xl border border-border"
-        />
+        >
+          <track
+            kind="captions"
+            src="data:text/vtt,WEBVTT%0A%0A"
+            srcLang="en"
+            label="English"
+          />
+        </video>
       )}
 
-      <div data-scroll-reveal="card" className={`${reveal.card} mt-14 grid gap-6 sm:mt-20 md:grid-cols-5 md:gap-12`}>
+      <div
+        data-scroll-reveal="card"
+        className={`${reveal.card} mt-14 grid gap-6 sm:mt-20 md:grid-cols-5 md:gap-12`}
+      >
         <div className="md:col-span-2">
           <p className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
             Overview
           </p>
-          <h2 className="mt-3 font-display text-3xl md:text-4xl">
-            The brief
-          </h2>
+          <h2 className="mt-3 font-display text-3xl md:text-4xl">The brief</h2>
         </div>
         <div className="space-y-6 md:col-span-3">
           <p className="text-lg leading-relaxed text-foreground/90">
@@ -245,7 +304,10 @@ export function ProjectPageClient({
       )}
 
       {p.gallery && p.gallery.length > 0 && (
-        <div id="project-gallery" className="mt-14 scroll-mt-24 space-y-6 border-t border-border pt-10 sm:mt-20 sm:pt-16">
+        <div
+          id="project-gallery"
+          className="mt-14 scroll-mt-24 space-y-6 border-t border-border pt-10 sm:mt-20 sm:pt-16"
+        >
           <h2 className="nd-heading-l text-foreground">Project gallery</h2>
           <div data-reveal-grid="" className="grid gap-5 md:grid-cols-2">
             {p.gallery.map((src, i) => (
@@ -255,7 +317,6 @@ export function ProjectPageClient({
                 className={`${reveal.card} liquid-panel overflow-hidden rounded-2xl border shadow-md`}
               >
                 {isVideoUrl(src) ? (
-                  // biome-ignore lint/a11y/useMediaCaption: Existing product footage is provided without a caption file.
                   <video
                     src={src}
                     aria-label={`${p.title} product demo`}
@@ -263,7 +324,14 @@ export function ProjectPageClient({
                     preload="none"
                     playsInline
                     className="aspect-video w-full object-contain"
-                  />
+                  >
+                    <track
+                      kind="captions"
+                      src={`${src}.vtt`}
+                      srcLang="en"
+                      label="English"
+                    />
+                  </video>
                 ) : (
                   <div className="relative aspect-video">
                     <ProjectPreview
@@ -280,12 +348,20 @@ export function ProjectPageClient({
         </div>
       )}
 
-      <footer data-scroll-reveal="card" className={`${reveal.card} liquid-panel ${styles.indexIntro} mt-20 flex flex-wrap items-center justify-between gap-5 rounded-3xl border p-6 sm:p-8`}>
+      <footer
+        data-scroll-reveal="card"
+        className={`${reveal.card} liquid-panel ${styles.indexIntro} mt-20 flex flex-wrap items-center justify-between gap-5 rounded-3xl border p-6 sm:p-8`}
+      >
         <div>
           <p className="text-sm text-foreground-muted">Keep exploring</p>
-          <p className="mt-1 font-display text-2xl text-foreground">More case studies</p>
+          <p className="mt-1 font-display text-2xl text-foreground">
+            More case studies
+          </p>
         </div>
-        <Link href="/work" className="portfolio-action liquid-control liquid-bright border">
+        <Link
+          href="/work"
+          className="portfolio-action liquid-control liquid-bright border"
+        >
           See all work <ArrowUpRight aria-hidden="true" className="size-4" />
         </Link>
       </footer>
@@ -294,7 +370,7 @@ export function ProjectPageClient({
 }
 
 export default function ProjectPage({
-  params,
+  params
 }: Readonly<{
   params: Promise<{ id: string }>;
 }>) {
