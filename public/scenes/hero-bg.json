@@ -78,7 +78,7 @@
       "rotation": 0,
       "trackAxes": "xy",
       "fitToCanvas": 1,
-      "src": "/remote/assets.unicorn.studio/images/89f3MApYUBOB8HvPPd4bMxtGFXh1/u2813459499_dark_black_background_with_purple_and_green_gradi_6ca36148-36ce-463f-83f6-e2f29c75875a_3.png",
+      "src": "/scenes/hero-texture.png",
       "naturalWidth": 1456,
       "naturalHeight": 816,
       "compiledFragmentShaders": [

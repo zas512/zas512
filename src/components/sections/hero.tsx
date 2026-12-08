@@ -16,8 +16,8 @@ export default function Hero() {
       />
       <div aria-hidden="true" className="absolute inset-0">
         <Unicorn
-          src="/src/img/index/hero-bg.json"
-          poster="/src/img/index/hero-bg.webp"
+          src="/scenes/hero-bg.json"
+          poster="/scenes/hero-bg.webp"
         />
       </div>
       <div

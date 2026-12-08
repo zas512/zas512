@@ -27,7 +27,7 @@ export function Bento() {
       name: "Remote",
       description: "Based in Pakistan, working worldwide.",
       background: <LocationCard />,
-      className: "lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-4"
+      className: "max-lg:min-h-80 lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-4"
     },
     {
       background: <CollaborationBoxCard />,

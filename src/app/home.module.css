@@ -34,13 +34,80 @@
 }
 
 .engineering {
+  position: relative;
+  isolation: isolate;
   display: grid;
   min-inline-size: 0;
   gap: clamp(2.75rem, 4.5vw, 4.25rem);
 }
 
+/* The opposing streaks frame the Toolkit and Activity as one section. */
+@media (min-width: 48rem) {
+  .engineering::before,
+  .engineering::after {
+    position: absolute;
+    z-index: -1;
+    inline-size: min(58%, 45rem);
+    pointer-events: none;
+    content: "";
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .engineering::before {
+    inset-block-start: calc(-1 * var(--section-gap));
+    inset-inline-start: 0;
+    aspect-ratio: 3474 / 495;
+    background-image: url("/images/decor-part-top.webp");
+    opacity: 0.76;
+  }
+
+  .engineering::after {
+    inset-block-end: calc(-1 * var(--section-gap) + 0.5rem);
+    inset-inline-end: 0;
+    aspect-ratio: 3585 / 429;
+    background-image: url("/images/decor-part-bottom.webp");
+    opacity: 0.65;
+  }
+}
+
+/* Keep the richer color near the feet of the project cards, away from the title. */
+.sections > :global(#work) {
+  position: relative;
+  isolation: isolate;
+}
+
+.sections > :global(#work)::before,
+.sections :global([data-delivery-surface])::before {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+}
+
+.sections > :global(#work)::before {
+  inset: auto 0 -1.75rem;
+  block-size: clamp(10rem, 25vw, 21rem);
+  background: url("/images/projects-bg.webp") center bottom / cover no-repeat;
+  mask-image: radial-gradient(ellipse 65% 78% at 50% 59%, #000 18%, transparent 93%);
+  mix-blend-mode: screen;
+  opacity: 0.56;
+}
+
+.sections :global([data-delivery-surface])::before {
+  inset: 12% 0 0;
+  background: url("/images/delivery-glow.webp") left 73% / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent 10%, #000 83%);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
 @media (forced-colors: active), print {
-  .main::after {
+  .main::after,
+  .engineering::before,
+  .engineering::after,
+  .sections > :global(#work)::before,
+  .sections :global([data-delivery-surface])::before {
     display: none;
   }
 }

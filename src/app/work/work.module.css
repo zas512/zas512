@@ -1,0 +1,110 @@
+.indexIntro,
+.caseHero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.indexIntro::before,
+.caseHero::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 100% 5%, rgb(123 117 229 / 23%), transparent 56%),
+    radial-gradient(ellipse at 88% 100%, rgb(61 183 160 / 11%), transparent 46%);
+}
+
+.indexIntro::after,
+.caseHero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: url("/images/decor-bg.webp") right center / min(90%, 52rem) auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent 35%, #000 96%);
+  opacity: 0.76;
+  mix-blend-mode: screen;
+}
+
+.caseHero::after {
+  background-image: url("/images/projects-bg.webp");
+  background-position: right bottom;
+}
+
+.caseMedia {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.caseMedia::after,
+.indexGrid article > a::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(229 231 255 / 40%), inset 0 -1px 0 rgb(165 132 244 / 28%);
+}
+
+.indexGrid article > a {
+  position: relative;
+  transition: border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.indexGrid article > a:is(:hover, :focus-visible) {
+  border-color: rgb(190 183 255 / 52%);
+  box-shadow: inset 0 1px 0 rgb(234 233 255 / 55%), 0 18px 34px -22px rgb(128 107 236 / 62%);
+}
+
+.indexGrid article > a::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: radial-gradient(ellipse 72% 46% at 82% 0%, rgb(208 205 255 / 19%), transparent 78%);
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.indexGrid article > a:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .indexIntro::after,
+  .caseHero::after {
+    animation: glass-settle 820ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes glass-settle {
+  from {
+    opacity: 0.15;
+    transform: translateX(1.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indexGrid article > a,
+  .indexGrid article > a::before {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active), print {
+  .indexIntro::before,
+  .indexIntro::after,
+  .caseHero::before,
+  .caseHero::after,
+  .caseMedia::after,
+  .indexGrid article > a::before,
+  .indexGrid article > a::after {
+    display: none;
+  }
+}

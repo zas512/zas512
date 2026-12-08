@@ -8,7 +8,7 @@ const delivery = [
 
 export function CollaborationBoxCard() {
   return (
-    <div className="flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
+    <div data-delivery-surface="" className="relative isolate flex h-full flex-col justify-between gap-6 p-5 sm:p-6">
       <div className="text-center">
         <h3 className="font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
           Production-ready software

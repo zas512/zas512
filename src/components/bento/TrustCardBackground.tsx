@@ -4,8 +4,8 @@ import { loadUnicorn } from "@/components/Unicorn";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-const SPEED_SCENE = "/src/img/index/performance-bg.json";
-const SPEED_POSTER = "/src/img/index/performance-bg.webp";
+const SPEED_SCENE = "/scenes/performance-bg.json";
+const SPEED_POSTER = "/scenes/performance-bg.webp";
 
 export function TrustCardBackground() {
   const sceneRef = useRef<HTMLDivElement>(null);
