@@ -13,29 +13,85 @@
   background: #080810;
 }
 
-.farLight,
-.nearLight {
-  position: absolute;
-  inset: 0;
-}
-
 .site:has(:global(#hero)) {
   --blue-start: 110svh;
   --violet-start: 142svh;
 }
 
-.farLight {
-  background:
-    radial-gradient(ellipse 38vw 34svh at 106% var(--blue-start, 38svh), #4357a58c, transparent 87%),
-    radial-gradient(ellipse 38vw 36svh at 106% 40%, #4357a571, transparent 87%),
-    radial-gradient(ellipse 34vw 32svh at 106% 75%, #4357a568, transparent 87%);
+/* Page coordinates carry the lights with the document; translate adds idle motion. */
+.glow {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--w);
+  height: var(--h);
+  translate: -50% -50%;
+  rotate: var(--angle, 0deg);
+  background: radial-gradient(ellipse closest-side, var(--color), transparent);
 }
 
-.nearLight {
-  background:
-    radial-gradient(ellipse 35vw 35svh at -5% var(--violet-start, 75svh), #853e9d81, transparent 87%),
-    radial-gradient(ellipse 36vw 36svh at -5% 53%, #853e9d74, transparent 87%),
-    radial-gradient(ellipse 33vw 33svh at -5% 91%, #853e9d66, transparent 87%);
+.blue {
+  --x: 101%;
+  --y: var(--blue-start, 38svh);
+  --w: clamp(14rem, 58vw, 52rem);
+  --h: 53svh;
+  --color: #4357a58c;
+  --dx: -4vw;
+  --dy: 5svh;
+  --speed: 13s;
+  --phase: -4s;
+}
+
+.violet {
+  --x: -2%;
+  --y: var(--violet-start, 75svh);
+  --w: clamp(13rem, 44vw, 42rem);
+  --h: 67svh;
+  --angle: 21deg;
+  --color: #853e9d77;
+  --dx: 4vw;
+  --dy: -6svh;
+  --speed: 18s;
+  --phase: -11s;
+}
+
+.center {
+  --x: 49%;
+  --y: 45%;
+  --w: clamp(18rem, 65vw, 61rem);
+  --h: 42svh;
+  --angle: -12deg;
+  --color: #62539f52;
+  --dx: 6vw;
+  --dy: -4svh;
+  --speed: 16s;
+  --phase: -5s;
+}
+
+.teal {
+  --x: 96%;
+  --y: 71%;
+  --w: clamp(14rem, 55vw, 49rem);
+  --h: 37svh;
+  --angle: -24deg;
+  --color: #327a805e;
+  --dx: -5vw;
+  --dy: -7svh;
+  --speed: 21s;
+  --phase: -12s;
+}
+
+.mauve {
+  --x: 13%;
+  --y: 92%;
+  --w: clamp(13rem, 39vw, 39rem);
+  --h: 57svh;
+  --angle: 28deg;
+  --color: #82506d54;
+  --dx: -4vw;
+  --dy: -5svh;
+  --speed: 19s;
+  --phase: -6s;
 }
 
 .atmosphere::after {
@@ -61,6 +117,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: glow-drift var(--speed) ease-in-out var(--phase) infinite alternate;
+  }
+
   .drift {
     --drift-x: 17px;
     --drift-y: -13px;
@@ -79,6 +139,15 @@
     --drift-y: 18px;
     animation-duration: 17s;
     animation-delay: -11s;
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    translate: -50% -50%;
+  }
+  to {
+    translate: calc(-50% + var(--dx)) calc(-50% + var(--dy));
   }
 }
 

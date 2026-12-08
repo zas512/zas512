@@ -10,8 +10,9 @@ const dots = Array.from({ length: 36 }, (_, i) => ({
 export function SiteAtmosphere() {
   return (
     <div className={styles.atmosphere} data-site-atmosphere="" aria-hidden="true">
-      <div data-atmosphere-layer="far-light" className={styles.farLight} />
-      <div data-atmosphere-layer="near-light" className={styles.nearLight} />
+      {["blue", "violet", "center", "teal", "mauve"].map((glow) => (
+        <div key={glow} data-atmosphere-glow={glow} className={`${styles.glow} ${styles[glow]}`} />
+      ))}
       <div data-atmosphere-layer="particles" className={styles.particles}>
         {[0, 1, 2, 3, 4].map((tile) => (
           <svg key={tile} viewBox="0 0 960 680" preserveAspectRatio="xMidYMid slice">
