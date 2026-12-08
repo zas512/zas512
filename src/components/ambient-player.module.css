@@ -1,0 +1,200 @@
+.player {
+  position: relative;
+  flex: none;
+}
+
+.toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  color: var(--foreground);
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wave {
+  display: flex;
+  height: 1rem;
+  gap: 2px;
+  align-items: center;
+  color: var(--accent);
+}
+
+.wave > span {
+  width: 2px;
+  height: 100%;
+  border-radius: 99px;
+  background: currentColor;
+  transform: scaleY(var(--level, 0.36));
+}
+
+.wave > span:nth-child(even) { transform: scaleY(var(--level, 0.61)); }
+.wave > span:nth-child(3) { transform: scaleY(var(--level, 0.9)); }
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  right: 0;
+  z-index: 2;
+  width: min(19rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  border: 1px solid;
+  border-radius: 1.25rem;
+}
+
+.player > .panel {
+  --glass-alpha: 0.98;
+  --glass-top: 27 24 39;
+  --glass-bottom: 11 12 21;
+  --glass-tint: 162 123 228;
+  --glass-rim: 0.57;
+  --glass-pool: 0.22;
+  --glass-base: #151321;
+  --glass-reflect:
+    radial-gradient(ellipse at right top, rgb(148 109 222 / 24%), transparent 64%),
+    radial-gradient(ellipse at 18% 110%, rgb(52 158 142 / 11%), transparent 55%);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--foreground-muted);
+  font-size: 0.75rem;
+}
+
+.status > span {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status[data-playing="true"] > span {
+  color: var(--accent);
+  box-shadow: 0 0 0.6rem currentColor;
+}
+
+.close {
+  display: grid;
+  width: 2.125rem;
+  height: 2.125rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  color: var(--foreground-muted);
+}
+
+.close:hover { color: var(--foreground); }
+
+.transport {
+  margin-block: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tracks {
+  display: grid;
+  gap: 0.3rem;
+  border-block-start: 1px solid rgb(213 196 250 / 16%);
+  padding-block-start: 0.55rem;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.75rem;
+  padding: 0.42rem 0.65rem;
+  color: var(--foreground);
+  text-align: left;
+}
+
+.track > svg { flex: none; }
+
+.track:hover {
+  background: rgb(202 184 243 / 10%);
+}
+
+.track[aria-pressed="true"] {
+  border-color: rgb(227 207 255 / 30%);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgb(244 229 255 / 18%), transparent 76%),
+    linear-gradient(150deg, rgb(115 79 173 / 43%), rgb(49 32 73 / 52%));
+  box-shadow: inset 0 1px 0 rgb(244 230 255 / 28%), 0 4px 10px rgb(10 6 18 / 26%);
+}
+
+.slider {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 1.625rem;
+  background: transparent;
+  border-radius: 1rem;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #cdb6f3 var(--volume), #464054 var(--volume));
+}
+
+.slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #cdb6f3 var(--volume), #464054 var(--volume));
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-top: calc(2px - 0.4rem);
+  border: 1px solid #fffaff;
+  border-radius: 50%;
+  background: linear-gradient(#f1e5ff, #a981d1);
+  box-shadow: 0 1px 4px #120a23;
+}
+
+.slider::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid #fffaff;
+  border-radius: 50%;
+  background: linear-gradient(#f1e5ff, #a981d1);
+}
+
+.player :is(.close, .track, .slider):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .slider { appearance: auto; }
+  .track[aria-pressed="true"] { border-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel:not([hidden]) {
+    animation: player-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes player-in {
+  from { opacity: 0; transform: translateY(-0.3rem) scale(0.98); }
+}

@@ -1,10 +1,15 @@
 "use client";
 import { profile } from "@/lib/data";
-import { playSound, playToolkitShimmer, unlockSound } from "@/lib/interaction-sound";
+import {
+  playSound,
+  playToolkitShimmer,
+  unlockSound
+} from "@/lib/interaction-sound";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./nav.module.css";
 import { useEffect } from "react";
+import { AmbientPlayer } from "./ambient-player";
+import styles from "./nav.module.css";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -12,10 +17,20 @@ export default function Nav() {
 
   useEffect(() => {
     function onClick(event: MouseEvent) {
-      if (event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (
+        event.button ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey ||
+        event.shiftKey
+      )
+        return;
       const target = event.target instanceof Element ? event.target : null;
-      const control = target?.closest("a[href], button, [role='button'], input[type='button'], input[type='submit']");
-      if (!control?.closest("#main-content, nav[aria-label='Main navigation']")) return;
+      const control = target?.closest(
+        "a[href], button, [role='button'], input[type='button'], input[type='submit']"
+      );
+      if (!control?.closest("#main-content, nav[aria-label='Main navigation']"))
+        return;
       if (control.closest(":disabled, [aria-disabled='true'], [inert]")) return;
       const kind = control.getAttribute("data-sound");
       if (kind === "silent") return;
@@ -24,7 +39,8 @@ export default function Nav() {
         void unlockSound();
         return;
       }
-      const cue = kind === "nav" || kind === "back" || kind === "open" ? kind : "tap";
+      const cue =
+        kind === "nav" || kind === "back" || kind === "open" ? kind : "tap";
       if (!playSound(cue)) void unlockSound().then(() => playSound(cue));
     }
     document.addEventListener("click", onClick, true);
@@ -35,9 +51,12 @@ export default function Nav() {
     if (pathname !== "/" || !("IntersectionObserver" in window)) return;
     const toolkit = document.getElementById("toolkit-heading");
     if (!toolkit) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry && entry.intersectionRatio >= 0.7) playToolkitShimmer();
-    }, { threshold: 0.7 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry && entry.intersectionRatio >= 0.7) playToolkitShimmer();
+      },
+      { threshold: 0.7 }
+    );
     observer.observe(toolkit);
     return () => observer.disconnect();
   }, [pathname]);
@@ -60,7 +79,9 @@ export default function Nav() {
         <div className="flex items-center gap-2 sm:gap-3">
           <div
             className={`${styles.tabs} relative isolate grid items-center`}
-            data-selected={workActive ? "work" : pathname === "/" ? "home" : "none"}
+            data-selected={
+              workActive ? "work" : pathname === "/" ? "home" : "none"
+            }
           >
             <span
               aria-hidden="true"
@@ -69,8 +90,14 @@ export default function Nav() {
               <span className={styles.glass} />
             </span>
             <NavLink to="/" label="Home" active={pathname === "/"} />
-            <NavLink to="/work" label="Work" active={workActive} current={pathname === "/work"} />
+            <NavLink
+              to="/work"
+              label="Work"
+              active={workActive}
+              current={pathname === "/work"}
+            />
           </div>
+          <AmbientPlayer />
         </div>
       </nav>
     </header>
