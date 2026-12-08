@@ -56,7 +56,7 @@ const BentoCard = ({
     </div>
     {(Icon || name || description) && (
       <div className="pointer-events-none relative z-10 mt-auto px-5 pt-8 pb-5 sm:px-6">
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col">
           {Icon ? <Icon className="size-5 text-accent" /> : null}
           {name ? (
             <h3 className="mt-2 font-display text-xl font-medium tracking-tight text-foreground sm:text-2xl">
@@ -64,7 +64,7 @@ const BentoCard = ({
             </h3>
           ) : null}
           {description ? (
-            <p className="w-full text-sm leading-relaxed text-foreground-muted font-sans">
+            <p className="w-full -mt-1 text-sm leading-relaxed text-foreground-muted font-sans">
               {description}
             </p>
           ) : null}

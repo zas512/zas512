@@ -224,8 +224,8 @@
 
 .signature {
   position: relative;
-  max-inline-size: 110rem;
-  /* margin: clamp(2rem, 6vw, 5rem) auto 0; */
+  inline-size: 60%;
+  margin: clamp(1.25rem, 3vw, 2.5rem) auto 0;
   overflow: hidden;
   isolation: isolate;
 }
@@ -234,12 +234,12 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
-  stroke-width: 1.25;
+  stroke-width: 3.8;
 }
 
 @media (max-width: 640px) {
   .wordmark {
-    stroke-width: 1.85;
+    stroke-width: 4.5;
   }
 }
 
@@ -291,14 +291,5 @@
 @media (max-width: 760px) {
   .contact {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 640px) {
-  .wordmark use:nth-child(-n + 4) {
-    display: none;
-  }
-
-  .wordmark use:last-child {
-    stroke-width: 3;
   }
 }

@@ -28,60 +28,54 @@ const transcript = [
   ["$", "contact --send"]
 ];
 
-const wordmarkLayers = [8, 7, 6, 5, 4, 3, 2, 1, 0];
-
-function Wordmark({
-  illuminated = false
-}: Readonly<{ illuminated?: boolean }>) {
-  const id = useId();
-  const arch =
-    "M0 158V39C0 19 14 8 35 8H162C183 8 197 20 197 39V158H163V108H34V158ZM34 77H163V39H34Z";
+function Wordmark({ id, illuminated = false }: Readonly<{ id: string; illuminated?: boolean }>) {
   return (
     <svg
-      viewBox="-5 0 1290 166"
+      viewBox="-34 1 750 136"
       aria-hidden="true"
       className={styles.wordmark}
       data-wordmark=""
     >
       <defs>
-        <linearGradient
-          id={`${id}-ink`}
-          x1="0"
-          y1="0"
-          x2="1277"
-          y2="166"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor={illuminated ? "#aecbfa" : "#4d5b72"} />
-          <stop offset=".45" stopColor={illuminated ? "#c8b8ea" : "#61556e"} />
-          <stop offset=".72" stopColor={illuminated ? "#a7e0d4" : "#366960"} />
-          <stop offset="1" stopColor={illuminated ? "#c1c5ee" : "#4d566c"} />
+        <linearGradient id={illuminated ? `${id}-light` : `${id}-ink`}>
+          <stop stopColor={illuminated ? "#aecbfa" : "#667896"} />
+          <stop offset=".5" stopColor={illuminated ? "#c8b8ea" : "#756481"} />
+          <stop offset="1" stopColor={illuminated ? "#a7e0d4" : "#547e78"} />
         </linearGradient>
-        <g id={`${id}-letters`}>
-          <path d="M0 8H195V37L51 127H195V158H0V129L144 39H0Z" />
-          <path d={arch} transform="translate(220 0)" />
-          <path d="M446 8H481V158H446Z" />
-          <path d="M510 158V26Q510 8 529 8H553Q563 8 570 17L665 119H674V8H709V141Q709 158 691 158H667Q656 158 649 150L553 47H545V158Z" />
-          <path d={arch} transform="translate(789 0)" />
-          <path d="M1015 8H1050V125H1208V158H1046Q1015 158 1015 130Z" />
-          <path d="M1242 8H1277V158H1242Z" />
-        </g>
+        {!illuminated && (
+          <>
+            <g id={`${id}-letters`}>
+              <path d="M0 8H195V37L51 127H195V158H0V129L144 39H0Z" />
+              <path d="M0 158V39C0 19 14 8 35 8H162C183 8 197 20 197 39V158H163V108H34V158ZM34 77H163V39H34Z" transform="translate(220 0)" />
+              <path d="M446 8H481V158H446Z" />
+              <path d="M510 158V26Q510 8 529 8H553Q563 8 570 17L665 119H674V8H709V141Q709 158 691 158H667Q656 158 649 150L553 47H545V158Z" />
+            </g>
+            <g id={`${id}-stack`}>
+              {[2, 1, 0].map((layer) => (
+                <use
+                  key={layer}
+                  href={`#${id}-letters`}
+                  transform={`translate(${layer * -13} ${layer * 10})`}
+                  opacity={[1, 0.9, 0.7][layer]}
+                  strokeWidth={layer === 0 ? undefined : 2}
+                />
+              ))}
+            </g>
+          </>
+        )}
       </defs>
-      <g fill="none" stroke={`url(#${id}-ink)`} strokeLinejoin="round">
-        {wordmarkLayers.map((layer) => (
-          <use
-            key={layer}
-            href={`#${id}-letters`}
-            transform={`translate(${layer * -9} ${layer * 7})`}
-            opacity={1 - layer * 0.068}
-          />
-        ))}
-      </g>
+      <use
+        href={`#${id}-stack`}
+        fill="none"
+        stroke={`url(#${id}-${illuminated ? "light" : "ink"})`}
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
 
 export function Contact() {
+  const wordmarkId = useId();
   const terminal = useRef<HTMLDivElement>(null);
   const [copyStatus, setCopyStatus] = useState("");
   const [writing, setWriting] = useState(false);
@@ -223,10 +217,10 @@ export function Contact() {
         onPointerMove={moveLight}
         onPointerLeave={(event) => delete event.currentTarget.dataset.lit}
       >
-        <span className="sr-only">{profile.name}</span>
-        <Wordmark />
+        <span className="sr-only">Zain</span>
+        <Wordmark id={wordmarkId} />
         <div className={styles.spotlight}>
-          <Wordmark illuminated />
+          <Wordmark id={wordmarkId} illuminated />
         </div>
       </div>
     </footer>
