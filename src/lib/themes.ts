@@ -4,12 +4,32 @@ const ribbon = {
 };
 
 export const portfolioThemes = [
-  { id: "dark", scheme: "dark", hero: ribbon, atmosphere: "glows" },
-  { id: "light", scheme: "light", hero: ribbon, atmosphere: "glows" },
+  {
+    id: "dark",
+    label: "Dark",
+    scheme: "dark",
+    hero: ribbon,
+    atmosphere: "glows",
+  },
+  {
+    id: "light",
+    label: "Light",
+    scheme: "light",
+    hero: ribbon,
+    atmosphere: "glows",
+  },
+  {
+    id: "sakura",
+    label: "Sakura",
+    scheme: "light",
+    hero: ribbon,
+    atmosphere: "sakura",
+  },
 ] as const;
 
 export type PortfolioTheme = (typeof portfolioThemes)[number];
 export const defaultTheme = portfolioThemes[0];
+export const themeChangeEvent = "portfolio-theme-change";
 const storageKey = "portfolio-theme";
 
 export function resolveTheme(id?: string) {
@@ -24,6 +44,7 @@ export function saveTheme(root: HTMLElement, theme: PortfolioTheme) {
   } catch {
     // The selected theme still applies when storage is unavailable.
   }
+  window.dispatchEvent(new Event(themeChangeEvent));
 }
 
 // Only the identifiers and browser color scheme are needed before hydration.

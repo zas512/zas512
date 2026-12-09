@@ -67,11 +67,11 @@
 
 :global([data-theme="light"]) .player > .panel {
   --glass-base: var(--surface);
-  --glass-alpha: 1;
-  --glass-top: 255 254 250;
-  --glass-bottom: 240 245 237;
-  --glass-tint: 195 211 197;
-  --glass-reflect: none;
+  --glass-alpha: 0.9;
+  --glass-top: 255 255 253;
+  --glass-bottom: 222 240 235;
+  --glass-tint: 108 169 161;
+  --glass-reflect: radial-gradient(ellipse at 22% -21%, #fff, transparent 68%);
 }
 
 .status {
@@ -147,10 +147,14 @@
   box-shadow: inset 0 1px 0 rgb(244 230 255 / 28%), 0 4px 10px rgb(10 6 18 / 26%);
 }
 
-:global([data-theme="light"]) .track[aria-pressed="true"] {
+:global([data-color-scheme="light"]) .track[aria-pressed="true"] {
   border-color: var(--border-strong);
   background: var(--light-tint);
   box-shadow: inset 0 1px 0 #fff9;
+}
+
+:global([data-theme="sakura"]) .player > .panel {
+  --glass-alpha: 0.94;
 }
 
 .slider {

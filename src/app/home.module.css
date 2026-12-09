@@ -33,7 +33,7 @@
   padding-block-start: clamp(2.75rem, 5.5vw, 5.5rem);
 }
 
-:global([data-theme="light"]) .sections > [id="experience"] {
+:global([data-color-scheme="light"]) .sections > [id="experience"] {
   border-block-start-color: var(--border-strong);
 }
 
@@ -108,11 +108,36 @@
 
 :global([data-theme="light"]) .engineering::before,
 :global([data-theme="light"]) .engineering::after,
-:global([data-theme="light"]) .sections > :global(#work)::before {
+:global([data-theme="sakura"]) .engineering::before,
+:global([data-theme="sakura"]) .engineering::after,
+:global([data-theme="sakura"]) .sections > :global(#work)::before {
   display: none;
 }
 
-:global([data-theme="light"]) .sections :global([data-delivery-surface])::before {
+:where(:global([data-theme="light"])) .sections > :global(#work)::before,
+:where(:global([data-theme="light"])) .sections > :global(#capabilities)::before {
+  position: absolute;
+  inset: 11% max(-2rem, -2vw) -2rem;
+  z-index: -1;
+  block-size: auto;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse 52% 47% at 22% 69%, var(--glass-backdrop-mint), transparent 94%),
+    radial-gradient(ellipse 59% 61% at 83% 42%, var(--glass-backdrop-blue), transparent 91%);
+  mask-image:
+    linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent),
+    linear-gradient(180deg, transparent, #000 18%, #000 80%, transparent);
+  mask-composite: intersect;
+  mix-blend-mode: normal;
+  opacity: 0.77;
+}
+
+:global([data-theme="light"]) .sections > :global(#capabilities) {
+  isolation: isolate;
+}
+
+:global([data-color-scheme="light"]) .sections :global([data-delivery-surface])::before {
   background: radial-gradient(ellipse at 87% 100%, var(--light-tint), transparent 70%);
   mask-image: none;
   mix-blend-mode: normal;
@@ -124,6 +149,7 @@
   .engineering::before,
   .engineering::after,
   .sections > :global(#work)::before,
+  :where(:global([data-theme="light"])) .sections > :global(#capabilities)::before,
   .sections :global([data-delivery-surface])::before {
     display: none;
   }

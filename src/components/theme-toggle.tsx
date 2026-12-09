@@ -1,25 +1,37 @@
 "use client";
 
 import { inkRevealFrames } from "@/lib/portfolio-theme";
-import { resolveTheme, saveTheme } from "@/lib/themes";
-import { Moon, Sun } from "lucide-react";
-import { type MouseEvent, useRef } from "react";
+import { type PortfolioTheme, portfolioThemes, saveTheme } from "@/lib/themes";
+import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
+import { Check, Flower, Moon, Sun } from "lucide-react";
+import { type MouseEvent, useId, useRef } from "react";
+import { flushSync } from "react-dom";
+
+const icons = { dark: Moon, light: Sun, sakura: Flower };
 
 export function ThemeToggle() {
+  const current = usePortfolioTheme();
+  const id = useId();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const picker = useRef<HTMLFieldSetElement>(null);
   const active = useRef<ViewTransition | null>(null);
   const ink = useRef<SVGPathElement>(null);
+  const Icon = icons[current.id];
 
-  async function toggle(event: MouseEvent<HTMLButtonElement>) {
+  async function choose(
+    event: MouseEvent<HTMLButtonElement>,
+    theme: PortfolioTheme,
+  ) {
     const root = document.documentElement;
     const button = event.currentTarget.getBoundingClientRect();
     const x = event.detail ? event.clientX : button.left + button.width / 2;
     const y = event.detail ? event.clientY : button.top + button.height / 2;
+    picker.current?.hidePopover();
+    trigger.current?.focus({ preventScroll: true });
+    if (current.id === theme.id) return;
 
     function applyTheme() {
-      const next = resolveTheme(
-        root.dataset.theme === "light" ? "dark" : "light",
-      );
-      saveTheme(root, next);
+      flushSync(() => saveTheme(root, theme));
     }
 
     if (active.current) {
@@ -75,19 +87,38 @@ export function ThemeToggle() {
   return (
     <>
       <button
+        ref={trigger}
         type="button"
         className="theme-toggle liquid-control"
-        onClick={toggle}
+        popoverTarget={id}
+        aria-label={`Choose theme (${current.label})`}
       >
-        <Sun aria-hidden="true" data-theme-icon="light" size={16} />
-        <Moon aria-hidden="true" data-theme-icon="dark" size={16} />
-        <span className="sr-only" data-theme-icon="light">
-          Switch to light theme
-        </span>
-        <span className="sr-only" data-theme-icon="dark">
-          Switch to dark theme
-        </span>
+        <Icon aria-hidden="true" size={16} />
       </button>
+      <fieldset
+        id={id}
+        ref={picker}
+        popover="auto"
+        className="theme-options liquid-panel"
+      >
+        <legend className="sr-only">Theme choices</legend>
+        {portfolioThemes.map((theme) => {
+          const ThemeIcon = icons[theme.id];
+          const selected = current.id === theme.id;
+          return (
+            <button
+              key={theme.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={(event) => void choose(event, theme)}
+            >
+              <ThemeIcon size={16} aria-hidden="true" />
+              {theme.label}
+              {selected && <Check size={15} aria-hidden="true" />}
+            </button>
+          );
+        })}
+      </fieldset>
       <svg aria-hidden="true" className="pointer-events-none absolute size-0">
         <defs>
           <filter id="portfolio-ink-edge" colorInterpolationFilters="sRGB">

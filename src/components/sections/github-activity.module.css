@@ -145,22 +145,22 @@
   background: #c49bff;
 }
 
-:global([data-theme="light"]) .card {
+:global([data-color-scheme="light"]) .card {
   --surface: var(--card);
   --rule: var(--border);
   --subtle: var(--foreground-muted);
   color: var(--foreground);
 }
 
-:global([data-theme="light"]) .card :is(.summary strong, a) {
+:global([data-color-scheme="light"]) .card :is(.summary strong, a) {
   color: var(--accent);
 }
 
-:global([data-theme="light"]) .link {
+:global([data-color-scheme="light"]) .link {
   border-color: var(--border-strong);
 }
 
-:global([data-theme="light"]) .link:hover {
+:global([data-color-scheme="light"]) .link:hover {
   background: var(--surface-elevated);
 }
 
@@ -170,8 +170,14 @@
 :global([data-theme="light"]) .day[data-level="3"] { background: #508e73; }
 :global([data-theme="light"]) .day[data-level="4"] { background: #275e4d; }
 
-:global([data-theme="light"]) .card a:focus-visible,
-:global([data-theme="light"]) .day:is(:focus-visible, [data-selected], [data-date]:hover) {
+:global([data-theme="sakura"]) .day[data-level="0"] { background: #f6e6ec; }
+:global([data-theme="sakura"]) .day[data-level="1"] { background: #ecc1d2; }
+:global([data-theme="sakura"]) .day[data-level="2"] { background: #db93b0; }
+:global([data-theme="sakura"]) .day[data-level="3"] { background: #ab587e; }
+:global([data-theme="sakura"]) .day[data-level="4"] { background: #793354; }
+
+:global([data-color-scheme="light"]) .card a:focus-visible,
+:global([data-color-scheme="light"]) .day:is(:focus-visible, [data-selected], [data-date]:hover) {
   outline-color: var(--foreground);
 }
 

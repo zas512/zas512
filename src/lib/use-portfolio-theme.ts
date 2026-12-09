@@ -1,12 +1,9 @@
 import { useSyncExternalStore } from "react";
-import { defaultTheme, resolveTheme } from "./themes";
+import { defaultTheme, resolveTheme, themeChangeEvent } from "./themes";
 
 function subscribe(onChange: () => void) {
-  const observer = new MutationObserver(onChange);
-  observer.observe(document.documentElement, {
-    attributeFilter: ["data-theme"],
-  });
-  return () => observer.disconnect();
+  window.addEventListener(themeChangeEvent, onChange);
+  return () => window.removeEventListener(themeChangeEvent, onChange);
 }
 
 export function usePortfolioTheme() {

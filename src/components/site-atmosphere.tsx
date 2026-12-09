@@ -1,6 +1,7 @@
 "use client";
 
 import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
+import { SakuraAtmosphere } from "./sakura-atmosphere";
 import styles from "./site-atmosphere.module.css";
 
 const dots = Array.from({ length: 36 }, (_, i) => ({
@@ -43,7 +44,7 @@ function GlowAtmosphere() {
   );
 }
 
-const atmospheres = { glows: GlowAtmosphere };
+const atmospheres = { glows: GlowAtmosphere, sakura: SakuraAtmosphere };
 
 export function SiteAtmosphere() {
   const Atmosphere = atmospheres[usePortfolioTheme().atmosphere];

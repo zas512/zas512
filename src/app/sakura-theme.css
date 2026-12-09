@@ -1,0 +1,145 @@
+:root[data-theme="sakura"] {
+  --void: #ece9e1;
+  --signal: #f8f5ed;
+  --signal-2: #e9e3d8;
+  --bone: #252826;
+  --slate: #52554f;
+  --slate-dim: #64665e;
+  --line: #454c4033;
+  --border-strong: #54584966;
+  --cyan: #7d3e46;
+  --primary-foreground: #fff;
+  --accent-foreground: #fff;
+  --destructive-foreground: #fff;
+  --glow-2: #a5907640;
+  --input: #454c401e;
+  --highlight-lavender: #645165;
+  --nav-active-ink: #4f3032;
+  --nav-active-border: #7d3e4659;
+  --nav-active-shadow: #302d2626;
+  --light-tint: #e5d7cd;
+  --light-tint-hover: #dcc9bf;
+  --light-art-filter: invert(1) grayscale(1) sepia(0.2) hue-rotate(80deg)
+    saturate(0.64);
+  --globe-water: #eff0e7;
+  --globe-outline: #6d8273;
+  --globe-land: #a7b5a6;
+  --sakura-card-rule: rgb(93 82 60 / 0.25);
+  --sakura-card-mark: rgb(125 62 70 / 0.7);
+}
+
+[data-theme="sakura"] #hero {
+  --glow-2: transparent;
+  background-color: transparent;
+}
+
+[data-theme="sakura"] [data-site-atmosphere] {
+  display: none;
+}
+
+[data-theme="sakura"] .portfolio-hero-scene {
+  filter: url("#hero-black-key") saturate(0.48);
+}
+
+[data-theme="sakura"] .portfolio-hero-shade {
+  background: linear-gradient(
+    90deg,
+    var(--background) 8%,
+    rgb(236 233 225 / 0.68) 39%,
+    transparent 88%
+  );
+}
+
+.sakura-atmosphere {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(145deg, #f6f2e8, #ece9e1 55%, #dfded6);
+}
+
+.sakura-atmosphere > div {
+  position: absolute;
+  inset: 0;
+}
+
+@media (forced-colors: active), print {
+  .sakura-atmosphere {
+    display: none;
+  }
+}
+
+:where([data-theme="sakura"])
+  body
+  :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar) {
+  --glass-light: 255 255 255;
+  --glass-tint: 146 132 115;
+  --glass-base: var(--surface);
+  --glass-top: 255 252 245;
+  --glass-bottom: 227 221 207;
+  --glass-alpha: 0.74;
+  --glass-reflect: radial-gradient(
+    ellipse 95% 85% at 11% -22%,
+    #fff,
+    transparent 71%
+  );
+  --glass-shade: rgb(48 47 38 / 0.25);
+}
+
+:where([data-theme="sakura"]) body :is(.liquid-bar, .theme-options) {
+  --glass-alpha: 0.94;
+}
+
+:where([data-theme="sakura"]) body .liquid-chip {
+  --glass-reflect: linear-gradient(150deg, #fffc, rgb(227 221 207 / 0.38));
+}
+
+:where([data-theme="sakura"]) body .liquid-bright {
+  --glass-base: #e8d9cd;
+  --glass-top: 247 237 225;
+  --glass-bottom: 221 199 187;
+  --glass-alpha: 0.93;
+  color: var(--nav-active-ink);
+}
+
+:where([data-theme="sakura"]) body .liquid-selected {
+  --glass-base: #65373d;
+  --glass-top: 133 70 75;
+  --glass-bottom: 92 48 53;
+  --glass-reflect: none;
+  --glass-alpha: 0.96;
+}
+
+@media (forced-colors: none) {
+  :where([data-theme="sakura"]) body .liquid-panel:where(:not(.theme-options)) {
+    /* The fine inner rule and inked corners sit below the card content. */
+    --glass-reflect:
+      linear-gradient(var(--sakura-card-mark), var(--sakura-card-mark)) left 9px top 9px / 23px 1px no-repeat,
+      linear-gradient(var(--sakura-card-mark), var(--sakura-card-mark)) left 9px top 9px / 1px 15px no-repeat,
+      repeating-linear-gradient(
+        135deg,
+        var(--sakura-card-mark) 0 1px,
+        transparent 1px 4px
+      ) right 10px bottom 10px / 19px 6px no-repeat,
+      linear-gradient(var(--sakura-card-rule), var(--sakura-card-rule)) right 9px bottom 8px / 33px 1px no-repeat,
+      linear-gradient(160deg, rgb(255 252 242 / 0.53), transparent 62%);
+    border-radius: 0.65rem;
+    box-shadow:
+      inset 0 0 0 4px rgb(255 252 244 / 0.46),
+      inset 0 0 0 5px var(--sakura-card-rule),
+      0 12px 26px -21px rgb(45 42 34 / 0.51);
+  }
+
+  :where([data-theme="sakura"])
+    body
+    :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar) {
+    border-color: var(--border);
+  }
+
+  :where([data-theme="sakura"])
+    body
+    .liquid-control:is(:hover, :focus-visible) {
+    border-color: var(--border-strong);
+  }
+}
