@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="94" viewBox="0 0 126 94">
+  <defs>
+    <linearGradient id="olive" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a4a065"/>
+      <stop offset="1" stop-color="#536140"/>
+    </linearGradient>
+    <linearGradient id="sage" x2=".25" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#afb08a"/>
+      <stop offset="1" stop-color="#73866b"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#786748" stroke-linecap="round">
+    <path d="M119 90C100 81 91 68 76 56S52 40 37 36" stroke-width="1.4"/>
+    <path d="M101 79C90 66 90 53 94 41M83 62C69 62 58 66 51 73" stroke-width=".9"/>
+  </g>
+  <path d="M41 37C24 36 15 28 13 17 28 18 38 24 41 37Z" fill="url(#sage)"/>
+  <path d="M69 51C55 43 50 30 55 16 66 23 73 35 69 51Z" fill="url(#olive)"/>
+  <path d="M53 71C42 82 29 83 21 79 29 69 42 66 53 71Z" fill="url(#sage)"/>
+  <path d="M93 45C89 30 96 17 108 11 110 25 105 37 93 45Z" fill="url(#olive)"/>
+  <g fill="none" stroke="#e8e2bd" stroke-linecap="round">
+    <path d="M40 36 18 21M68 49 57 22M51 73 26 78M94 43 105 17" opacity=".78" stroke-width=".7"/>
+    <path d="m32 31-1-6m-5 2-6 1m43 9 3-7m-6 2-5-4m-15 47-4-4m8 3-3 4m58-46-4-6m6 1 5-4" opacity=".56" stroke-width=".5"/>
+  </g>
+</svg>

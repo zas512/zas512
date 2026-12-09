@@ -3,11 +3,11 @@
 import { inkRevealFrames } from "@/lib/portfolio-theme";
 import { type PortfolioTheme, portfolioThemes, saveTheme } from "@/lib/themes";
 import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
-import { Check, Flower, Moon, Sun } from "lucide-react";
+import { Check, Leaf, Moon, Sun } from "lucide-react";
 import { type MouseEvent, useId, useRef } from "react";
 import { flushSync } from "react-dom";
 
-const icons = { dark: Moon, light: Sun, sakura: Flower };
+const icons = { dark: Moon, light: Sun, sakura: Leaf };
 
 export function ThemeToggle() {
   const current = usePortfolioTheme();

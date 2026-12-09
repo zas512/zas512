@@ -47,11 +47,11 @@ export function loadUnicorn(): Promise<UnicornStudioApi> {
 export default function Unicorn({
   src,
   poster,
-}: Readonly<{ src: string; poster: string }>) {
+}: Readonly<{ src: string; poster?: string }>) {
   const ref = useRef<HTMLDivElement>(null);
 
   // Discover the poster and scene assets in the initial HTML, not after hydration.
-  preload(poster, { as: "image", type: "image/webp" });
+  if (poster) preload(poster, { as: "image", type: "image/webp" });
   preload(SCRIPT_SRC, { as: "script", media: MOTION_QUERY });
   preload(src, { as: "fetch", crossOrigin: "anonymous", media: MOTION_QUERY });
 
@@ -76,7 +76,7 @@ export default function Unicorn({
         else scene = s;
       })
       .catch(() => {
-        /* If WebGL or the runtime fails, keep the original scene poster. */
+          /* If WebGL or the runtime fails, keep the static backdrop. */
       });
     return () => {
       cancelled = true;
@@ -88,7 +88,7 @@ export default function Unicorn({
     <div
       ref={ref}
       className="absolute inset-0 z-0 size-full bg-cover bg-center"
-      style={{ backgroundImage: `url("${poster}")` }}
+      style={poster ? { backgroundImage: `url("${poster}")` } : undefined}
     />
   );
 }

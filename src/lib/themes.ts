@@ -1,7 +1,8 @@
 const ribbon = {
+  kind: "ribbon",
   src: "/scenes/hero-bg.json",
   poster: "/scenes/hero-bg.webp",
-};
+} as const;
 
 export const portfolioThemes = [
   {
@@ -20,9 +21,9 @@ export const portfolioThemes = [
   },
   {
     id: "sakura",
-    label: "Sakura",
+    label: "Riverbank",
     scheme: "light",
-    hero: ribbon,
+    hero: { kind: "water", src: "/scenes/sakura-water.json" },
     atmosphere: "sakura",
   },
 ] as const;

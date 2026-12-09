@@ -29,7 +29,7 @@ export function WorkProjectCard({
             tags={project.tags}
           />
         </div>
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex flex-1 flex-col p-5" data-project-card-copy>
           <p className="font-mono text-[11px] tracking-wider text-foreground-muted uppercase">
             {project.tags[0]} · {project.year}
           </p>
