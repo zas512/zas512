@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { AmbientPlayer } from "./ambient-player";
 import styles from "./nav.module.css";
+import { ThemeToggle } from "./theme-toggle";
 
 export default function Nav() {
   const pathname = usePathname();
@@ -97,6 +98,7 @@ export default function Nav() {
               current={pathname === "/work"}
             />
           </div>
+          <ThemeToggle />
           <AmbientPlayer />
         </div>
       </nav>
@@ -122,7 +124,7 @@ function NavLink({
       aria-current={current ? "page" : undefined}
       className={`relative z-10 inline-flex min-h-11 items-center justify-center rounded-full border border-transparent font-sans text-sm font-normal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none ${
         active
-          ? "text-[#fffbff]"
+          ? "text-[var(--nav-active-ink,#fffbff)]"
           : "text-foreground-muted hover:text-foreground"
       }`}
     >

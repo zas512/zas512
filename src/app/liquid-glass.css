@@ -91,6 +91,47 @@ body .liquid-bar {
   );
 }
 
+:where([data-theme="light"]) body :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar):where(:not(.liquid-bright, .liquid-selected)) {
+  --glass-light: 255 255 255;
+  --glass-tint: 195 211 197;
+  --glass-base: var(--surface);
+  --glass-top: 255 254 250;
+  --glass-bottom: 243 246 239;
+  --glass-shade: rgb(37 54 43 / 0.17);
+  --glass-reflect: none;
+  --glass-alpha: 1;
+  border-color: var(--border);
+}
+
+:where([data-theme="light"]) body .liquid-bar {
+  --glass-alpha: 0.98;
+}
+
+:where([data-theme="light"]) body .liquid-panel {
+  --glass-reflect: linear-gradient(90deg, rgb(18 21 27 / 0.13), transparent 84%);
+}
+
+:where([data-theme="light"]) body .liquid-bright {
+  --glass-base: #deeee3;
+  --glass-top: 243 249 240;
+  --glass-bottom: 213 232 219;
+  --glass-light: 255 255 255;
+  --glass-tint: 158 193 171;
+  --glass-alpha: 1;
+  color: var(--nav-active-ink);
+}
+
+:where([data-theme="light"]) body .liquid-selected {
+  --glass-base: #1f6654;
+  --glass-top: 40 117 97;
+  --glass-bottom: 28 84 70;
+  --glass-tint: 98 165 141;
+}
+
+:where([data-theme="light"]) body .liquid-control:where(:not(.liquid-bright, .liquid-selected)):is(:hover, :focus-visible) {
+  border-color: var(--border-strong);
+}
+
 @supports (
     (backdrop-filter: blur(8px)) or
     (-webkit-backdrop-filter: blur(8px))

@@ -98,9 +98,9 @@ export function TrustCardBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none relative h-full overflow-hidden"
+      className="pointer-events-none relative h-full overflow-hidden not-dark:bg-[radial-gradient(ellipse_at_72%_60%,var(--light-tint),transparent_62%)]"
     >
-      <div className="absolute inset-0 bg-surface">
+      <div className="absolute inset-0 bg-surface not-dark:hidden">
         <div
           ref={sceneRef}
           className="peer absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 data-running:opacity-100"
@@ -114,14 +114,14 @@ export function TrustCardBackground() {
           className="object-cover object-center transition-opacity duration-300 peer-data-running:opacity-0"
         />
       </div>
-      <div className="absolute inset-0 bg-background/20" />
+      <div className="absolute inset-0 bg-background/20 not-dark:hidden" />
       <Image
         src={person.avatar}
         alt=""
         width={320}
         height={320}
         sizes="(min-width: 1280px) 152px, (min-width: 1024px) 144px, (min-width: 640px) 112px, 96px"
-        className="absolute top-6 right-6 size-24 rounded-2xl border border-border-strong object-cover shadow-[0_16px_32px_-18px_#000] sm:right-8 sm:size-28 lg:top-1/2 lg:right-10 lg:size-36 lg:-translate-y-1/2 xl:size-38"
+        className="absolute top-6 right-6 size-24 rounded-2xl border border-border-strong object-cover shadow-[0_16px_32px_-18px_#000] not-dark:shadow-[0_16px_32px_-18px_#324c3d55] sm:right-8 sm:size-28 lg:top-1/2 lg:right-10 lg:size-36 lg:-translate-y-1/2 xl:size-38"
       />
     </div>
   );

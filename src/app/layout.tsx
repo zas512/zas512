@@ -2,12 +2,14 @@ import { FontPreloads } from "@/components/font-preloads";
 import Navbar from "@/components/nav";
 import { SiteAtmosphere } from "@/components/site-atmosphere";
 import styles from "@/components/site-atmosphere.module.css";
+import { defaultTheme, themeInitScript } from "@/lib/themes";
 import { Analytics } from "@vercel/analytics/next";
 import { Link } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./liquid-glass.css";
+import "./portfolio-theme.css";
 
 export const metadata: Metadata = {
   title: "Zain Ali | Full-Stack Engineer",
@@ -21,8 +23,17 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html suppressHydrationWarning lang="en" data-scroll-behavior="smooth">
-      <body className={`dark ${styles.site}`}>
+    <html
+      suppressHydrationWarning
+      lang="en"
+      data-theme={defaultTheme.id}
+      data-color-scheme={defaultTheme.scheme}
+      data-scroll-behavior="smooth"
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className={styles.site}>
         <SiteAtmosphere />
         <FontPreloads />
         <Link href="#main-content" className="portfolio-skip">

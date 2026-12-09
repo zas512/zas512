@@ -1,7 +1,7 @@
-import Unicorn from "@/components/Unicorn";
 import { profile } from "@/lib/data";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { ThemedHeroScene } from "./themed-hero-scene";
 
 export default function Hero() {
   return (
@@ -14,15 +14,20 @@ export default function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--glow-2)_0%,transparent_58%)]"
       />
-      <div aria-hidden="true" className="absolute inset-0">
-        <Unicorn
-          src="/scenes/hero-bg.json"
-          poster="/scenes/hero-bg.webp"
-        />
+      <div aria-hidden="true" className="portfolio-hero-scene absolute inset-0">
+        <svg className="pointer-events-none absolute size-0">
+          <defs>
+            {/* Fade the scene's baked-in black to transparency while keeping its RGB colors. */}
+            <filter id="hero-black-key" colorInterpolationFilters="sRGB">
+              <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  1 1 1 0 -0.035" />
+            </filter>
+          </defs>
+        </svg>
+        <ThemedHeroScene />
       </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#0009,transparent_84%)]"
+        className="portfolio-hero-shade pointer-events-none absolute inset-0"
       />
       <div className="pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
         <div className="max-w-5xl">

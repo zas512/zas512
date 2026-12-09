@@ -40,6 +40,19 @@
   transition-duration: 105ms;
 }
 
+:global([data-theme="light"]) .glass {
+  border-color: #637e6b4d;
+  background: var(--light-tint);
+  box-shadow: inset 0 1px 1px #fff, 0 3px 10px #32473716;
+}
+
+@media (max-width: 23rem) {
+  .tabs {
+    --tab-width: 3.25rem;
+    --tab-gap: 0.125rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .indicator,
   .glass {

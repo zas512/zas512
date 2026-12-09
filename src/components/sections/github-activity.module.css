@@ -145,6 +145,36 @@
   background: #c49bff;
 }
 
+:global([data-theme="light"]) .card {
+  --surface: var(--card);
+  --rule: var(--border);
+  --subtle: var(--foreground-muted);
+  color: var(--foreground);
+}
+
+:global([data-theme="light"]) .card :is(.summary strong, a) {
+  color: var(--accent);
+}
+
+:global([data-theme="light"]) .link {
+  border-color: var(--border-strong);
+}
+
+:global([data-theme="light"]) .link:hover {
+  background: var(--surface-elevated);
+}
+
+:global([data-theme="light"]) .day[data-level="0"] { background: #ebece4; }
+:global([data-theme="light"]) .day[data-level="1"] { background: #c5ddc9; }
+:global([data-theme="light"]) .day[data-level="2"] { background: #91bb9e; }
+:global([data-theme="light"]) .day[data-level="3"] { background: #508e73; }
+:global([data-theme="light"]) .day[data-level="4"] { background: #275e4d; }
+
+:global([data-theme="light"]) .card a:focus-visible,
+:global([data-theme="light"]) .day:is(:focus-visible, [data-selected], [data-date]:hover) {
+  outline-color: var(--foreground);
+}
+
 .day[data-date]:hover,
 .day:focus-visible,
 .day[data-selected] {

@@ -156,7 +156,7 @@ export function BentoTechStackCard() {
         title: "React.js"
       },
       {
-        node: <SiNextdotjs className={si("text-white")} />,
+        node: <SiNextdotjs className={si("text-foreground")} />,
         title: "Next.js"
       },
       {
@@ -168,7 +168,7 @@ export function BentoTechStackCard() {
         title: "Tailwind CSS"
       },
       {
-        node: <SiShadcnui className={si("text-white")} />,
+        node: <SiShadcnui className={si("text-foreground")} />,
         title: "shadcn/ui"
       },
       {
@@ -186,7 +186,7 @@ export function BentoTechStackCard() {
         title: "Node.js"
       },
       {
-        node: <SiExpress className={si("text-white")} />,
+        node: <SiExpress className={si("text-foreground")} />,
         title: "Express.js"
       },
       {
@@ -252,7 +252,7 @@ export function BentoTechStackCard() {
         title: "Git"
       },
       {
-        node: <SiGithub className={si("text-white")} />,
+        node: <SiGithub className={si("text-foreground")} />,
         title: "GitHub"
       },
       {

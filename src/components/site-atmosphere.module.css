@@ -10,7 +10,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: #080810;
+  background: var(--atmosphere-base, #080810);
 }
 
 .site:has(:global(#hero)) {
@@ -35,7 +35,7 @@
   --y: var(--blue-start, 38svh);
   --w: clamp(14rem, 58vw, 52rem);
   --h: 53svh;
-  --color: #4357a58c;
+  --color: var(--atmosphere-blue, #4357a58c);
   --dx: -4vw;
   --dy: 5svh;
   --speed: 13s;
@@ -48,7 +48,7 @@
   --w: clamp(13rem, 44vw, 42rem);
   --h: 67svh;
   --angle: 21deg;
-  --color: #853e9d77;
+  --color: var(--atmosphere-violet, #853e9d77);
   --dx: 4vw;
   --dy: -6svh;
   --speed: 18s;
@@ -61,7 +61,7 @@
   --w: clamp(18rem, 65vw, 61rem);
   --h: 42svh;
   --angle: -12deg;
-  --color: #62539f52;
+  --color: var(--atmosphere-center, #62539f52);
   --dx: 6vw;
   --dy: -4svh;
   --speed: 16s;
@@ -74,7 +74,7 @@
   --w: clamp(14rem, 55vw, 49rem);
   --h: 37svh;
   --angle: -24deg;
-  --color: #327a805e;
+  --color: var(--atmosphere-teal, #327a805e);
   --dx: -5vw;
   --dy: -7svh;
   --speed: 21s;
@@ -87,7 +87,7 @@
   --w: clamp(13rem, 39vw, 39rem);
   --h: 57svh;
   --angle: 28deg;
-  --color: #82506d54;
+  --color: var(--atmosphere-mauve, #82506d54);
   --dx: -4vw;
   --dy: -5svh;
   --speed: 19s;

@@ -44,7 +44,7 @@ export function ProjectPreview({
                       className="size-3 shrink-0 text-accent"
                     />
                   )}
-                  <span className="rounded-md border border-white/15 bg-black/50 px-2 py-1.5 text-[10px] leading-tight text-white sm:text-[11px]">
+                  <span className="rounded-md border border-white/15 bg-black/50 px-2 py-1.5 text-[10px] leading-tight text-white sm:text-[11px] not-dark:border-border not-dark:bg-surface-elevated not-dark:text-foreground">
                     {step}
                   </span>
                 </div>

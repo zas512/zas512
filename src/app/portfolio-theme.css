@@ -1,0 +1,91 @@
+:root {
+  color-scheme: dark;
+}
+
+:root[data-color-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  --void: #f7f6f0;
+  --signal: #fffefa;
+  --signal-2: #efefe7;
+  --bone: #1c2825;
+  --slate: #485751;
+  --slate-dim: #5d6c65;
+  --line: #293f331f;
+  --border-strong: #293f3340;
+  --cyan: #146653;
+  --accent-foreground: #fff;
+  --primary-foreground: #fff;
+  --destructive-foreground: #fff;
+  --glow-2: #c6dfd369;
+  --input: #293f331a;
+  --highlight-lavender: #67577e;
+  --nav-active-ink: #204437;
+  --atmosphere-base: var(--background);
+  --atmosphere-blue: #c7ddd646;
+  --atmosphere-violet: #efe3c343;
+  --atmosphere-center: #d3e0cc4d;
+  --atmosphere-teal: #c3dcd353;
+  --atmosphere-mauve: #ede2c945;
+  --light-tint: #e3eee5;
+  --light-art-filter: invert(1) grayscale(1) sepia(0.24) hue-rotate(104deg)
+    saturate(0.85) contrast(1.12);
+  --globe-water: #edf3eb;
+  --globe-outline: #719581;
+  --globe-land: #9cbba7;
+}
+
+.portfolio-hero-shade {
+  background: linear-gradient(90deg, #0009, transparent 84%);
+}
+
+[data-theme="light"] .portfolio-hero-scene {
+  filter: url("#hero-black-key");
+}
+
+[data-theme="light"] .portfolio-hero-shade {
+  background: linear-gradient(90deg, var(--background), transparent 78%);
+}
+
+.theme-toggle {
+  display: grid;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 50%;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:root:not([data-theme="light"]) [data-theme-icon="dark"],
+:root[data-theme="light"] [data-theme-icon="light"] {
+  display: none;
+}
+
+.theme-revealing::view-transition {
+  pointer-events: none;
+}
+
+.theme-revealing::view-transition-group(root),
+.theme-revealing::view-transition-old(root),
+.theme-revealing::view-transition-new(root) {
+  animation: none;
+}
+
+.theme-revealing::view-transition-old(root),
+.theme-revealing::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+.theme-revealing::view-transition-new(root) {
+  mask-image: url("#portfolio-ink-mask");
+}

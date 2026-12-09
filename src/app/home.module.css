@@ -33,6 +33,10 @@
   padding-block-start: clamp(2.75rem, 5.5vw, 5.5rem);
 }
 
+:global([data-theme="light"]) .sections > [id="experience"] {
+  border-block-start-color: var(--border-strong);
+}
+
 .engineering {
   position: relative;
   isolation: isolate;
@@ -100,6 +104,19 @@
   mask-image: linear-gradient(to bottom, transparent 10%, #000 83%);
   mix-blend-mode: screen;
   opacity: 0.45;
+}
+
+:global([data-theme="light"]) .engineering::before,
+:global([data-theme="light"]) .engineering::after,
+:global([data-theme="light"]) .sections > :global(#work)::before {
+  display: none;
+}
+
+:global([data-theme="light"]) .sections :global([data-delivery-surface])::before {
+  background: radial-gradient(ellipse at 87% 100%, var(--light-tint), transparent 70%);
+  mask-image: none;
+  mix-blend-mode: normal;
+  opacity: 0.85;
 }
 
 @media (forced-colors: active), print {

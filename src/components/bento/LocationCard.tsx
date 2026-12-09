@@ -67,14 +67,14 @@ export default function LocationCard() {
       </div>
       <div aria-hidden="true" className="absolute inset-x-0 top-20 bottom-12 lg:bottom-3">
         <svg viewBox="0 0 200 200" className="absolute top-1/2 left-1/2 aspect-square w-[78%] max-w-56 -translate-x-1/2 -translate-y-1/2 opacity-80 lg:max-w-80" fill="none">
-          <circle cx="100" cy="100" r="93" fill="#171124" stroke="#65517f" />
-          <g stroke="#8570ab" strokeOpacity=".27">
+          <circle cx="100" cy="100" r="93" fill="var(--globe-water, #171124)" stroke="var(--globe-outline, #65517f)" />
+          <g stroke="var(--globe-outline, #8570ab)" strokeOpacity=".27">
             <ellipse cx="100" cy="100" rx="62" ry="93" />
             <ellipse cx="100" cy="100" rx="29" ry="93" />
             <ellipse cx="100" cy="100" rx="93" ry="44" />
             <path d="M7 100h186" />
           </g>
-          <g fill="#9475cd" fillOpacity=".55" stroke="#bda0fc" strokeOpacity=".65">
+          <g fill="var(--globe-land, #9475cd)" fillOpacity=".55" stroke="var(--globe-outline, #bda0fc)" strokeOpacity=".65">
             <path d="m29 66 10-15 12-5 11 4 8-7 12 3-5 13-10 6-4 12-7 5 5 11-9-1-8-12-10-3z" />
             <path d="m62 98 13 3 9 8 15 1 8 8-7 19-10 9-5 13-9 10-4-6 2-16-6-10-3-20-6-8z" />
             <path d="m96 62 5-6 9 2 4 7-5 7-12-2-5 5-5-3z" />
@@ -85,7 +85,7 @@ export default function LocationCard() {
         </svg>
         {showGlobe && (
           <Globe
-            className="top-1/2 left-1/2 w-[78%] max-w-64 lg:w-full lg:max-w-105 -translate-x-1/2 -translate-y-1/2"
+            className="top-1/2 left-1/2 w-[78%] max-w-64 lg:w-full lg:max-w-105 -translate-x-1/2 -translate-y-1/2 not-dark:filter-(--light-art-filter)"
             config={globeConfig}
           />
         )}

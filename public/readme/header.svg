@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 200" width="960" height="200" role="img">
+<title>Hey! I am Zain Ali, Full-stack Engineer</title>
+<defs><linearGradient id="hex"><stop stop-color="#82ddfa"/><stop offset="1" stop-color="#eb86fc"/></linearGradient><g id="glyph" stroke="url(#hex)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M0-46 39-23V23L0 46-39 23V-23Z"/><path d="m-18-10-10 10 10 10m36-20 10 10-10 10m-14-23-13 26"/></g></defs>
+<path fill="#03080c" d="M0 0h960v200H0z"/>
+<g fill="none" stroke="#183341" stroke-width="1.15" opacity=".9">
+<path d="M0 4 43 26 95 6 130 40 184 13 228 38 286 20 327 59 382 11 433 55 486 26 526 62 570 12 620 36 674 7 719 49 769 16 822 49 872 8 916 33 960 8M0 85l43-59 43 70 44-56 43 53 55-55 43 69 56-48 53 50 53-54 47 69 46-62 50 52 44-78 51 70 48-57 50 70 53-70 43 68 51-84 44 47M0 165l48-40 38-29 49 48 38-51 64 53 34-39 60 42 49-40 45 57 55-42 55 37 41-47 51 35 44-43 50 52 48-39 49 38 47-40 48 37 47-74M0 199l48-74 36 75 51-56 56 56 46-54 38 32 56-29 41 51 53-34 58 34 52-39 45 39 47-51 52 51 42-42 53 42 44-43 52 43 43-46 47 46M43 26l87 14 98-2 99 21 106-4 93 7 94-26 99 13 103 0 94-16M48 125l87 19 102 2 94 3 94 17 110-5 92-12 94 9 97-1 95-3"/>
+</g>
+<g fill="#69a7c3" opacity=".72"><circle cx="43" cy="26" r="2"/><circle cx="130" cy="40" r="2"/><circle cx="184" cy="13" r="2"/><circle cx="228" cy="38" r="2"/><circle cx="286" cy="20" r="2"/><circle cx="327" cy="59" r="2"/><circle cx="237" cy="146" r="2"/><circle cx="331" cy="149" r="2"/><circle cx="425" cy="166" r="2"/><circle cx="526" cy="62" r="2"/><circle cx="620" cy="36" r="2"/><circle cx="627" cy="149" r="2"/><circle cx="721" cy="158" r="2"/><circle cx="769" cy="119" r="2"/><circle cx="822" cy="49" r="2"/><circle cx="916" cy="33" r="2"/><circle cx="913" cy="154" r="2"/></g>
+<use href="#glyph" transform="translate(75 100)"/><use href="#glyph" transform="translate(885 100)"/>
+<text x="480" y="100" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif" font-size="41">Hey! I am Zain Ali!</text>
+<text x="480" y="134" fill="#56e0ff" text-anchor="middle" font-family="Arial, sans-serif" font-style="italic" font-size="20">Full-stack Engineer</text>
+</svg>

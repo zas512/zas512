@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-color-scheme="dark"] *));
 
 @font-face {
   font-family: Diatype;
@@ -244,8 +244,7 @@
   }
 }
 
-:root,
-.dark {
+:root {
   --void: #000;
   --signal: #121212;
   --signal-2: #1c1c1c;

@@ -1,3 +1,6 @@
+"use client";
+
+import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
 import styles from "./site-atmosphere.module.css";
 
 const dots = Array.from({ length: 36 }, (_, i) => ({
@@ -7,7 +10,7 @@ const dots = Array.from({ length: 36 }, (_, i) => ({
   opacity: 0.24 + (i % 5) * 0.11,
 }));
 
-export function SiteAtmosphere() {
+function GlowAtmosphere() {
   return (
     <div className={styles.atmosphere} data-site-atmosphere="" aria-hidden="true">
       {["blue", "violet", "center", "teal", "mauve"].map((glow) => (
@@ -38,4 +41,11 @@ export function SiteAtmosphere() {
       </div>
     </div>
   );
+}
+
+const atmospheres = { glows: GlowAtmosphere };
+
+export function SiteAtmosphere() {
+  const Atmosphere = atmospheres[usePortfolioTheme().atmosphere];
+  return <Atmosphere />;
 }

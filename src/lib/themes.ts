@@ -1,0 +1,39 @@
+const ribbon = {
+  src: "/scenes/hero-bg.json",
+  poster: "/scenes/hero-bg.webp",
+};
+
+export const portfolioThemes = [
+  { id: "dark", scheme: "dark", hero: ribbon, atmosphere: "glows" },
+  { id: "light", scheme: "light", hero: ribbon, atmosphere: "glows" },
+] as const;
+
+export type PortfolioTheme = (typeof portfolioThemes)[number];
+export const defaultTheme = portfolioThemes[0];
+const storageKey = "portfolio-theme";
+
+export function resolveTheme(id?: string) {
+  return portfolioThemes.find((theme) => theme.id === id) ?? defaultTheme;
+}
+
+export function saveTheme(root: HTMLElement, theme: PortfolioTheme) {
+  root.dataset.colorScheme = theme.scheme;
+  root.dataset.theme = theme.id;
+  try {
+    localStorage.setItem(storageKey, theme.id);
+  } catch {
+    // The selected theme still applies when storage is unavailable.
+  }
+}
+
+// Only the identifiers and browser color scheme are needed before hydration.
+const initialThemes = portfolioThemes.map(({ id, scheme }) => ({ id, scheme }));
+export const themeInitScript = `try {
+  const saved = localStorage.getItem(${JSON.stringify(storageKey)});
+  const theme = ${JSON.stringify(initialThemes)}.find((theme) => theme.id === saved);
+  if (theme) {
+    const root = document.documentElement;
+    root.dataset.colorScheme = theme.scheme;
+    root.dataset.theme = theme.id;
+  }
+} catch {}`;
