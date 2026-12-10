@@ -70,6 +70,13 @@
   }
 }
 
+:global([data-theme="terminal"]) .glass {
+  border: 1px solid #365543;
+  border-radius: 0.35rem;
+  background: #1e3125;
+  box-shadow: none;
+}
+
 @media (forced-colors: active) {
   .indicator {
     display: none;

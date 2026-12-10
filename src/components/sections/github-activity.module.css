@@ -176,6 +176,12 @@
 :global([data-theme="sakura"]) .day[data-level="3"] { background: #ab587e; }
 :global([data-theme="sakura"]) .day[data-level="4"] { background: #793354; }
 
+:global([data-theme="terminal"]) .day[data-level="0"] { background: #223029; }
+:global([data-theme="terminal"]) .day[data-level="1"] { background: #31503c; }
+:global([data-theme="terminal"]) .day[data-level="2"] { background: #4c7753; }
+:global([data-theme="terminal"]) .day[data-level="3"] { background: #73a66a; }
+:global([data-theme="terminal"]) .day[data-level="4"] { background: #a7e38b; }
+
 :global([data-color-scheme="light"]) .card a:focus-visible,
 :global([data-color-scheme="light"]) .day:is(:focus-visible, [data-selected], [data-date]:hover) {
   outline-color: var(--foreground);

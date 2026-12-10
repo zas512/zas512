@@ -1,4 +1,5 @@
 import { ProjectPreview } from "@/components/project-preview";
+import { TerminalProjectPreview } from "@/components/terminal-project-preview";
 import type { Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
 import { ArrowUpRight } from "lucide-react";
@@ -28,6 +29,7 @@ export function WorkProjectCard({
             flow={notes?.flow}
             tags={project.tags}
           />
+          <TerminalProjectPreview slug={project.slug} />
         </div>
         <div className="flex flex-1 flex-col p-5" data-project-card-copy>
           <p className="font-mono text-[11px] tracking-wider text-foreground-muted uppercase">

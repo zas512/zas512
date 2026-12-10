@@ -1,6 +1,7 @@
 "use client";
 import { person } from "@/app/resources";
 import { loadUnicorn } from "@/components/Unicorn";
+import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
@@ -8,10 +9,11 @@ const SPEED_SCENE = "/scenes/performance-bg.json";
 const SPEED_POSTER = "/scenes/performance-bg.webp";
 
 export function TrustCardBackground() {
+  const terminal = usePortfolioTheme().id === "terminal";
   const sceneRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = sceneRef.current;
-    if (!element || !("IntersectionObserver" in window)) return;
+    if (terminal || !element || !("IntersectionObserver" in window)) return;
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let intersecting = false;
     let disposed = false;
@@ -48,7 +50,7 @@ export function TrustCardBackground() {
             lazyLoad: false,
             fps: 24,
             dpi: 1,
-            scale: 0.75
+            scale: 0.75,
           });
         })
         .then((next) => {
@@ -79,7 +81,7 @@ export function TrustCardBackground() {
         intersecting = entry.isIntersecting && entry.intersectionRatio >= 0.18;
         sync();
       },
-      { threshold: 0.18 }
+      { threshold: 0.18 },
     );
 
     observer.observe(element);
@@ -93,14 +95,18 @@ export function TrustCardBackground() {
       motion.removeEventListener("change", sync);
       stop();
     };
-  }, []);
+  }, [terminal]);
 
   return (
     <div
       aria-hidden="true"
+      data-trust-art=""
       className="pointer-events-none relative h-full overflow-hidden not-dark:bg-[radial-gradient(ellipse_at_72%_60%,var(--light-tint),transparent_62%)]"
     >
-      <div className="absolute inset-0 bg-surface not-dark:hidden">
+      <div
+        className="absolute inset-0 bg-surface not-dark:hidden"
+        data-trust-motion=""
+      >
         <div
           ref={sceneRef}
           className="peer absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-300 data-running:opacity-100"

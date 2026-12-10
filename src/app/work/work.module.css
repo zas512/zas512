@@ -97,6 +97,28 @@
   opacity: 1;
 }
 
+:global([data-theme="terminal"]) :is(.indexIntro, .caseHero)::before {
+  background: radial-gradient(ellipse at 88% 0%, #1f392a, transparent 63%);
+}
+
+:global([data-theme="terminal"]) :is(.indexIntro, .caseHero)::after {
+  background: var(--terminal-grid);
+  background-size: 22px 22px;
+}
+
+:global([data-theme="terminal"]) :is(.caseMedia, .indexGrid article > a)::after {
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+:global([data-theme="terminal"]) .indexGrid article > a:is(:hover, :focus-visible) {
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px -18px #5a9b6640;
+}
+
+:global([data-theme="terminal"]) .indexGrid article > a::before {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .indexIntro::after,
   .caseHero::after {

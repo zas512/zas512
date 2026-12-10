@@ -47,6 +47,9 @@ function GlowAtmosphere() {
 const atmospheres = { glows: GlowAtmosphere, sakura: SakuraAtmosphere };
 
 export function SiteAtmosphere() {
-  const Atmosphere = atmospheres[usePortfolioTheme().atmosphere];
+  const { atmosphere } = usePortfolioTheme();
+  if (atmosphere === "none") return null;
+
+  const Atmosphere = atmospheres[atmosphere];
   return <Atmosphere />;
 }

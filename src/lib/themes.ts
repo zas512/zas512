@@ -26,6 +26,13 @@ export const portfolioThemes = [
     hero: { kind: "water", src: "/scenes/sakura-water.json" },
     atmosphere: "sakura",
   },
+  {
+    id: "terminal",
+    label: "Terminal",
+    scheme: "dark",
+    hero: { kind: "trace" },
+    atmosphere: "none",
+  },
 ] as const;
 
 export type PortfolioTheme = (typeof portfolioThemes)[number];

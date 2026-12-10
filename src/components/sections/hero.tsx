@@ -29,7 +29,7 @@ export default function Hero() {
         aria-hidden="true"
         className="portfolio-hero-shade pointer-events-none absolute inset-0"
       />
-      <div className="pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
+      <div className="portfolio-hero-content pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
         <div className="max-w-5xl">
           <h1 className="nd-heading-2xl" id="hero-title">
             Shipping full-stack <br className="hidden md:block" />

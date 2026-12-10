@@ -144,6 +144,22 @@
   opacity: 0.85;
 }
 
+:global([data-theme="terminal"]) .engineering::before,
+:global([data-theme="terminal"]) .engineering::after {
+  display: none;
+}
+
+:global([data-theme="terminal"]) .sections > :global(#work)::before,
+:global([data-theme="terminal"]) .sections :global([data-delivery-surface])::before {
+  background: var(--terminal-grid);
+  background-size: 22px 22px;
+  mix-blend-mode: normal;
+}
+
+:global([data-theme="terminal"]) .sections > [id="experience"] {
+  border-block-start-color: var(--border);
+}
+
 @media (forced-colors: active), print {
   .main::after,
   .engineering::before,

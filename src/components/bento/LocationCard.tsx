@@ -1,6 +1,8 @@
 "use client";
 
 import { Globe } from "@/components/ui/globe";
+import type { PortfolioTheme } from "@/lib/themes";
+import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
 import type { COBEOptions } from "cobe";
 import { useEffect, useRef, useState } from "react";
 
@@ -26,7 +28,35 @@ const globeConfig: COBEOptions = {
   markers: [{ location: [33.7, 73.1], size: 0.065 }],
 };
 
+// COBE shades the canvas in WebGL, separately from the CSS-colored SVG fallback.
+const globeThemes = {
+  dark: globeConfig,
+  light: {
+    ...globeConfig,
+    dark: 0,
+    mapBrightness: 1.6,
+    baseColor: [0.45, 0.63, 0.53],
+    markerColor: [0.16, 0.43, 0.33],
+    glowColor: [0.83, 0.91, 0.84],
+  },
+  sakura: {
+    ...globeConfig,
+    dark: 0,
+    mapBrightness: 1.55,
+    baseColor: [0.55, 0.63, 0.55],
+    markerColor: [0.49, 0.24, 0.27],
+    glowColor: [0.89, 0.9, 0.83],
+  },
+  terminal: {
+    ...globeConfig,
+    baseColor: [0.41, 0.69, 0.43],
+    markerColor: [0.72, 0.98, 0.56],
+    glowColor: [0.12, 0.27, 0.15],
+  },
+} satisfies Record<PortfolioTheme["id"], COBEOptions>;
+
 export default function LocationCard() {
+  const { id } = usePortfolioTheme();
   const root = useRef<HTMLDivElement>(null);
   const [showGlobe, setShowGlobe] = useState(false);
 
@@ -85,8 +115,8 @@ export default function LocationCard() {
         </svg>
         {showGlobe && (
           <Globe
-            className="top-1/2 left-1/2 w-[78%] max-w-64 lg:w-full lg:max-w-105 -translate-x-1/2 -translate-y-1/2 not-dark:filter-(--light-art-filter)"
-            config={globeConfig}
+            className="top-1/2 left-1/2 w-[78%] max-w-64 lg:w-full lg:max-w-105 -translate-x-1/2 -translate-y-1/2"
+            config={globeThemes[id]}
           />
         )}
       </div>

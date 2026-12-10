@@ -11,6 +11,7 @@ import "./globals.css";
 import "./liquid-glass.css";
 import "./portfolio-theme.css";
 import "./sakura-theme.css";
+import "./terminal-theme.css";
 
 export const metadata: Metadata = {
   title: "Zain Ali | Full-Stack Engineer",

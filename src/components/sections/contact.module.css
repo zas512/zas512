@@ -269,6 +269,49 @@
   vertical-align: -0.05em;
 }
 
+:global([data-theme="terminal"]) .footer {
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+:global([data-theme="terminal"]) .footer::after {
+  display: none;
+}
+
+:global([data-theme="terminal"]) :is(.terminalBar, .footerLine) {
+  border-color: var(--border);
+  color: var(--foreground-muted);
+}
+
+:global([data-theme="terminal"]) .terminalBar {
+  background: var(--surface-elevated);
+}
+
+:global([data-theme="terminal"]) :is(.terminalLabel, .row:not([data-command])) {
+  color: var(--foreground-muted);
+}
+
+:global([data-theme="terminal"]) .prompt {
+  color: var(--accent);
+}
+
+:global([data-theme="terminal"]) .caret {
+  background: var(--accent);
+}
+
+:global([data-theme="terminal"]) .email {
+  border: 1px solid var(--border-strong);
+  border-radius: 0.45rem;
+  background: #263d2b;
+  box-shadow: none;
+  color: var(--foreground);
+}
+
+:global([data-theme="terminal"]) :is(.email, .copy):is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: #2b4534;
+}
+
 .footerLine {
   display: flex;
   flex-wrap: wrap;
