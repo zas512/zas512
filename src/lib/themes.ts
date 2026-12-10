@@ -4,6 +4,14 @@ const ribbon = {
   poster: "/scenes/hero-bg.webp",
 } as const;
 
+const arcade = {
+  id: "arcade",
+  label: "Arcade",
+  scheme: "dark",
+  hero: { kind: "arcade" },
+  atmosphere: "none",
+} as const;
+
 export const portfolioThemes = [
   {
     id: "dark",
@@ -33,6 +41,7 @@ export const portfolioThemes = [
     hero: { kind: "trace" },
     atmosphere: "none",
   },
+  ...(process.env.NODE_ENV === "development" ? [arcade] : []),
 ] as const;
 
 export type PortfolioTheme = (typeof portfolioThemes)[number];

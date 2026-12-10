@@ -51,6 +51,26 @@
   background: linear-gradient(90deg, var(--background), transparent 78%);
 }
 
+[data-theme="arcade"] {
+  --void: #0b1425;
+  --signal: #121e31;
+  --signal-2: #1a2940;
+  --cyan: #ffca72;
+  --glow-2: #c18a391c;
+}
+[data-theme="arcade"] .portfolio-hero-shade {
+  background: linear-gradient(180deg, #0b1425 5%, #0b1425e3 42%, transparent 78%);
+}
+.arcade-hero-canvas {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: clamp(15rem, 49%, 29rem);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
 .theme-toggle {
   display: grid;
   inline-size: 2.75rem;

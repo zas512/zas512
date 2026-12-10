@@ -47,3 +47,6 @@ next-env.d.ts
 .impeccable
 .codegraph
 landing
+
+# Original game art for the local arcade preview only
+/public/arcade-local/

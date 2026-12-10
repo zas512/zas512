@@ -31,6 +31,7 @@ const globeConfig: COBEOptions = {
 // COBE shades the canvas in WebGL, separately from the CSS-colored SVG fallback.
 const globeThemes = {
   dark: globeConfig,
+  arcade: globeConfig,
   light: {
     ...globeConfig,
     dark: 0,
