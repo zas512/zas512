@@ -39,9 +39,9 @@ function Wordmark({ id, illuminated = false }: Readonly<{ id: string; illuminate
     >
       <defs>
         <linearGradient id={illuminated ? `${id}-light` : `${id}-ink`}>
-          <stop stopColor={illuminated ? "#aecbfa" : "#667896"} />
-          <stop offset=".5" stopColor={illuminated ? "#c8b8ea" : "#756481"} />
-          <stop offset="1" stopColor={illuminated ? "#a7e0d4" : "#547e78"} />
+          <stop stopColor="var(--wordmark-start)" />
+          <stop offset=".5" stopColor="var(--wordmark-middle)" />
+          <stop offset="1" stopColor="var(--wordmark-end)" />
         </linearGradient>
         {!illuminated && (
           <>
@@ -57,8 +57,8 @@ function Wordmark({ id, illuminated = false }: Readonly<{ id: string; illuminate
                   key={layer}
                   href={`#${id}-letters`}
                   transform={`translate(${layer * -13} ${layer * 10})`}
-                  opacity={[1, 0.9, 0.7][layer]}
-                  strokeWidth={layer === 0 ? undefined : 2}
+                  opacity={[1, 1, 0.94][layer]}
+                  strokeWidth={[undefined, 2.9, 2.55][layer]}
                 />
               ))}
             </g>

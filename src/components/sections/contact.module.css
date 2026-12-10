@@ -350,11 +350,44 @@
 }
 
 .signature {
+  --wordmark-start: #667896;
+  --wordmark-middle: #756481;
+  --wordmark-end: #547e78;
+  --wordmark-lit-start: #aecbfa;
+  --wordmark-lit-middle: #c8b8ea;
+  --wordmark-lit-end: #a7e0d4;
   position: relative;
   inline-size: 60%;
   margin: clamp(1.25rem, 3vw, 2.5rem) auto 0;
   overflow: hidden;
   isolation: isolate;
+}
+
+:global([data-theme="light"]) .signature {
+  --wordmark-start: #507f76;
+  --wordmark-middle: #719477;
+  --wordmark-end: #608684;
+  --wordmark-lit-start: #366759;
+  --wordmark-lit-middle: #4a7452;
+  --wordmark-lit-end: #396d69;
+}
+
+:global([data-theme="sakura"]) .signature {
+  --wordmark-start: #82674e;
+  --wordmark-middle: #95736f;
+  --wordmark-end: #638477;
+  --wordmark-lit-start: #795437;
+  --wordmark-lit-middle: #7d3e46;
+  --wordmark-lit-end: #3e6b5a;
+}
+
+:global([data-theme="terminal"]) .signature {
+  --wordmark-start: #699979;
+  --wordmark-middle: #8bbe80;
+  --wordmark-end: #558f79;
+  --wordmark-lit-start: #b8efa0;
+  --wordmark-lit-middle: #d0f5ae;
+  --wordmark-lit-end: #80d5ac;
 }
 
 .wordmark {
@@ -371,6 +404,9 @@
 }
 
 .spotlight {
+  --wordmark-start: var(--wordmark-lit-start);
+  --wordmark-middle: var(--wordmark-lit-middle);
+  --wordmark-end: var(--wordmark-lit-end);
   display: none;
   pointer-events: none;
   position: absolute;
