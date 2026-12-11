@@ -1,0 +1,260 @@
+:root[data-theme="arcade"] {
+  --void: #0b1425;
+  --signal: #14243a;
+  --signal-2: #20334c;
+  --bone: #f5f6ed;
+  --slate: #b4c6d7;
+  --slate-dim: #94aec5;
+  --line: #38526d;
+  --border-strong: #6387a4;
+  --cyan: #ffca72;
+  --amber: #ffd286;
+  --arcade-aqua: #70dce7;
+  --arcade-coral: #ffa28a;
+  --arcade-ink: #0d1829;
+  --arcade-dark-rim: #09121f;
+  --glow-2: #70dce723;
+  --radius: 0.5rem;
+  --highlight-green: var(--arcade-aqua);
+  --highlight-lavender: var(--arcade-aqua);
+  --nav-active-ink: #ffdb9f;
+  --input: #243953;
+  --globe-water: #102639;
+  --globe-land: #66c8d5;
+  --globe-outline: #4d91a8;
+  --arcade-scanlines: repeating-linear-gradient(
+    180deg,
+    transparent 0 4px,
+    rgb(4 12 25 / 0.15) 4px 5px
+  );
+}
+
+[data-theme="arcade"] body {
+  scrollbar-color: #6387a4 var(--arcade-ink);
+  background-image:
+    radial-gradient(ellipse at 100% 25%, #15294280, transparent 55%),
+    radial-gradient(ellipse at 0% 70%, #172a3f60, transparent 60%);
+}
+
+[data-theme="arcade"]
+  body
+  :is(.liquid-panel, .liquid-control, .liquid-chip, .liquid-bar) {
+  --arcade-trim: var(--arcade-aqua);
+  --arcade-panel-tint: #1d3650;
+  --arcade-edge: color-mix(in srgb, var(--arcade-trim) 56%, var(--line));
+  border-color: var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 #b6ddff24,
+    0 12px 25px -18px #000d;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+[data-theme="arcade"] body .liquid-panel {
+  background:
+    linear-gradient(90deg, var(--arcade-edge) 0 1.5rem, transparent 1.5rem) left
+    top / 100% 2px no-repeat,
+    linear-gradient(
+      135deg,
+      var(--arcade-panel-tint),
+      var(--surface) 62%,
+      var(--arcade-ink)
+    );
+  box-shadow:
+    inset 0 1px 0 #b6ddff21,
+    inset 0 -3px 0 var(--arcade-dark-rim),
+    0 15px 36px -22px #000e;
+}
+
+[data-theme="arcade"] body :is(.liquid-control, .liquid-chip) {
+  border-radius: 0.3rem;
+  background: linear-gradient(#253b54, #17283e);
+  box-shadow:
+    inset 0 1px 0 #aed4fb38,
+    inset 0 -2px 0 var(--arcade-dark-rim);
+}
+
+[data-theme="arcade"] body .liquid-bright {
+  border-color: #ffdc9a;
+  background: linear-gradient(#ffda94, #efaa52);
+  color: #201608;
+  box-shadow:
+    inset 0 1px 0 #fff1c4,
+    inset 0 -2px 0 #ad6b29,
+    0 6px 14px -8px #060e1a;
+}
+
+[data-theme="arcade"] body .liquid-selected {
+  border-color: #a77b4a;
+  background: #483621;
+  color: var(--nav-active-ink);
+}
+
+[data-theme="arcade"]
+  body
+  :is(.liquid-control, .liquid-panel):is(:hover, :focus-visible) {
+  border-color: var(--border-strong);
+}
+
+[data-theme="arcade"]
+  body
+  :is(.liquid-bright, .liquid-selected):is(:hover, :focus-visible) {
+  border-color: #ffe5ac;
+}
+
+[data-theme="arcade"] body .liquid-bar {
+  border-radius: 0;
+  border-color: #3d5974;
+  background: linear-gradient(180deg, #172942, #0d192c);
+  box-shadow:
+    inset 0 -2px 0 #09121f,
+    0 4px 18px -6px #030812b3;
+}
+
+[data-theme="arcade"] .theme-options {
+  padding: 0.35rem;
+}
+
+/* Each cabinet gets its own trim. Keep project artwork and text as the focus. */
+[data-theme="arcade"]
+  body
+  article:has([data-project-card-copy])
+  > .liquid-panel {
+  --arcade-trim: var(--amber);
+  --arcade-panel-tint: #302b30;
+}
+
+[data-theme="arcade"]
+  body
+  article:has([data-project-card-copy]):nth-of-type(3n + 2)
+  > .liquid-panel {
+  --arcade-trim: var(--arcade-aqua);
+  --arcade-panel-tint: #1d364b;
+}
+
+[data-theme="arcade"]
+  body
+  article:has([data-project-card-copy]):nth-of-type(3n)
+  > .liquid-panel {
+  --arcade-trim: var(--arcade-coral);
+  --arcade-panel-tint: #352a38;
+}
+
+[data-theme="arcade"] [data-project-card-preview] {
+  isolation: isolate;
+  border: 1px solid var(--arcade-edge);
+  border-radius: 0.2rem;
+  margin: 0.5rem 0.5rem 0;
+}
+
+[data-theme="arcade"] [data-project-card-preview]::after {
+  position: absolute;
+  inset: 0;
+  background: var(--arcade-scanlines);
+  box-shadow: inset 0 0 18px #06102580;
+  pointer-events: none;
+  content: "";
+}
+
+[data-theme="arcade"] [data-project-card-copy] {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--arcade-edge) 0 3px,
+      transparent 3px 7px
+    )
+    right 0.85rem bottom 0.8rem / 1.55rem 3px no-repeat;
+}
+
+[data-theme="arcade"] [data-project-card-copy] > :last-child {
+  color: var(--arcade-trim);
+}
+
+/* Capability art follows the content of each card. */
+[data-theme="arcade"] body [data-capability] {
+  border-top: 2px solid var(--arcade-edge);
+}
+
+[data-theme="arcade"] body [data-capability="trust"] {
+  --arcade-trim: var(--amber);
+  --arcade-panel-tint: #2e3037;
+}
+
+[data-theme="arcade"] [data-trust-motion] {
+  display: none;
+}
+
+[data-theme="arcade"] [data-trust-art] {
+  --arcade-step: #9ab2bc30;
+  --arcade-spark: #ffca72a3;
+  background:
+    linear-gradient(var(--arcade-spark), var(--arcade-spark))
+    4.15rem 1.6rem / 3px 15px no-repeat,
+    linear-gradient(var(--arcade-spark), var(--arcade-spark))
+    3.775rem 1.975rem / 15px 3px no-repeat,
+    linear-gradient(var(--arcade-step), var(--arcade-step)) left 2.95rem top
+    2.9rem / 3.15rem 0.7rem no-repeat,
+    linear-gradient(var(--arcade-step), var(--arcade-step)) left 1.7rem top
+    3.6rem / 4.4rem 0.7rem no-repeat,
+    linear-gradient(var(--arcade-step), var(--arcade-step)) left 0.45rem top
+    4.3rem / 5.65rem 0.7rem no-repeat,
+    var(--arcade-scanlines),
+    linear-gradient(145deg, #29384c 3%, transparent 75%);
+}
+
+[data-theme="arcade"] [data-trust-portrait] {
+  border-color: var(--arcade-edge);
+  border-radius: 0.4rem;
+  box-shadow: 0 0 0 3px var(--arcade-ink), 0 10px 24px -8px #000d;
+}
+
+[data-theme="arcade"] body [data-capability="stack"] {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 23px, #70dce711 23px 24px),
+    linear-gradient(165deg, #1c3750, var(--arcade-ink));
+}
+
+[data-theme="arcade"] body [data-capability="location"] {
+  background:
+    radial-gradient(ellipse at 50% 59%, #1a4b65 0, transparent 62%),
+    var(--arcade-scanlines), var(--arcade-ink);
+}
+
+[data-theme="arcade"] body [data-capability="delivery"] {
+  --arcade-trim: var(--arcade-coral);
+  background:
+    repeating-linear-gradient(-45deg, #ffa28a50 0 6px, transparent 6px 12px)
+    left bottom / 100% 5px no-repeat,
+    linear-gradient(155deg, #382c3a, var(--arcade-ink) 80%);
+}
+
+[data-theme="arcade"] body [data-capability="domains"] {
+  --arcade-trim: var(--amber);
+  background:
+    radial-gradient(circle, #ffd28632 1px, transparent 1.5px) right bottom /
+    13px 13px,
+    linear-gradient(105deg, #222c40, var(--arcade-ink));
+}
+
+[data-theme="arcade"] #experience ol > li > span:nth-child(2) {
+  border-radius: 1px;
+}
+
+[data-theme="arcade"] body #experience li:first-child .liquid-panel {
+  --arcade-trim: var(--amber);
+  --arcade-panel-tint: #30313b;
+}
+
+[data-theme="arcade"] body #toolkit .liquid-panel {
+  background:
+    var(--arcade-scanlines),
+    radial-gradient(ellipse at center, #21465f, var(--arcade-ink) 76%);
+}
+
+@media (forced-colors: active), print {
+  [data-theme="arcade"] [data-project-card-preview]::after {
+    display: none;
+  }
+}

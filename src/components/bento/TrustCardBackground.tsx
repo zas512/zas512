@@ -9,11 +9,12 @@ const SPEED_SCENE = "/scenes/performance-bg.json";
 const SPEED_POSTER = "/scenes/performance-bg.webp";
 
 export function TrustCardBackground() {
-  const terminal = usePortfolioTheme().id === "terminal";
+  const { id } = usePortfolioTheme();
+  const usesCustomArtwork = id === "terminal" || id === "arcade";
   const sceneRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = sceneRef.current;
-    if (terminal || !element || !("IntersectionObserver" in window)) return;
+    if (usesCustomArtwork || !element || !("IntersectionObserver" in window)) return;
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let intersecting = false;
     let disposed = false;
@@ -95,7 +96,7 @@ export function TrustCardBackground() {
       motion.removeEventListener("change", sync);
       stop();
     };
-  }, [terminal]);
+  }, [usesCustomArtwork]);
 
   return (
     <div
@@ -123,6 +124,7 @@ export function TrustCardBackground() {
       <div className="absolute inset-0 bg-background/20 not-dark:hidden" />
       <Image
         src={person.avatar}
+        data-trust-portrait=""
         alt=""
         width={320}
         height={320}

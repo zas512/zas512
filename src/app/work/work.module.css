@@ -119,6 +119,50 @@
   display: none;
 }
 
+:global([data-theme="arcade"]) :is(.indexIntro, .caseHero)::before {
+  background:
+    radial-gradient(ellipse at 88% 28%, #295371, transparent 68%),
+    linear-gradient(125deg, #172942, #1c334e);
+}
+
+:global([data-theme="arcade"]) :is(.indexIntro, .caseHero)::after {
+  /* Low-resolution terrain silhouettes echo the scrolling stage. */
+  background: linear-gradient(0deg, #0a2337, #316078);
+  clip-path: polygon(
+    0 94%, 33% 94%, 33% 90%, 43% 90%, 43% 83%, 51% 83%,
+    51% 75%, 59% 75%, 59% 82%, 65% 82%, 65% 69%, 73% 69%,
+    73% 51%, 81% 51%, 81% 37%, 88% 37%, 88% 56%, 94% 56%,
+    94% 46%, 100% 46%, 100% 100%, 0 100%
+  );
+  mask-image: linear-gradient(90deg, transparent 25%, #000 90%);
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+:global([data-theme="arcade"]) .caseHero::after {
+  background: linear-gradient(0deg, #1a243b, #97654d);
+  opacity: 0.5;
+}
+
+:global([data-theme="arcade"]) :is(.caseMedia, .indexGrid article > a)::after {
+  box-shadow: none;
+}
+
+:global([data-theme="arcade"]) .indexGrid article > a::before {
+  display: none;
+}
+
+:global([data-theme="arcade"]) .indexGrid article > a:is(:hover, :focus-visible) {
+  border-color: var(--arcade-edge);
+  box-shadow: 0 16px 32px -20px #030b18;
+}
+
+@media (forced-colors: active), print {
+  :global([data-theme="arcade"]) :is(.indexIntro, .caseHero)::after {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .indexIntro::after,
   .caseHero::after {

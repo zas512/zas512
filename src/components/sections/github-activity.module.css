@@ -182,6 +182,27 @@
 :global([data-theme="terminal"]) .day[data-level="3"] { background: #73a66a; }
 :global([data-theme="terminal"]) .day[data-level="4"] { background: #a7e38b; }
 
+:global([data-theme="arcade"]) .card {
+  --surface: #14283e;
+  --rule: #38526d;
+  --subtle: #b4c6d7;
+  color: var(--foreground);
+}
+
+:global([data-theme="arcade"]) :is(.summary strong, .link) {
+  color: var(--arcade-aqua);
+}
+
+:global([data-theme="arcade"]) .card a:focus-visible {
+  outline-color: var(--accent);
+}
+
+:global([data-theme="arcade"]) .day[data-level="0"] { background: #233d56; }
+:global([data-theme="arcade"]) .day[data-level="1"] { background: #32617a; }
+:global([data-theme="arcade"]) .day[data-level="2"] { background: #2d899f; }
+:global([data-theme="arcade"]) .day[data-level="3"] { background: #59bed0; }
+:global([data-theme="arcade"]) .day[data-level="4"] { background: #8de6ed; }
+
 :global([data-color-scheme="light"]) .card a:focus-visible,
 :global([data-color-scheme="light"]) .day:is(:focus-visible, [data-selected], [data-date]:hover) {
   outline-color: var(--foreground);

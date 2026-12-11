@@ -390,6 +390,60 @@
   --wordmark-lit-end: #80d5ac;
 }
 
+:global([data-theme="arcade"]) .signature {
+  --wordmark-start: #71bbd2;
+  --wordmark-middle: #edb66d;
+  --wordmark-end: #d48c79;
+  --wordmark-lit-start: #a2f2ff;
+  --wordmark-lit-middle: #ffdf9e;
+  --wordmark-lit-end: #ffb9a5;
+}
+
+:global([data-theme="arcade"]) .footer {
+  border-color: var(--line);
+  background:
+    repeating-linear-gradient(90deg, #eebd7a85 0 7px, transparent 7px 13px)
+      center top / min(24rem, 60%) 2px no-repeat,
+    linear-gradient(180deg, #12243a, var(--background));
+  color: var(--foreground);
+}
+
+:global([data-theme="arcade"]) .footer::after {
+  display: none;
+}
+
+:global([data-theme="arcade"]) :is(.terminalBar, .footerLine) {
+  border-color: var(--border);
+  color: var(--foreground-muted);
+}
+
+:global([data-theme="arcade"]) .terminalBar {
+  background: var(--surface-elevated);
+}
+
+:global([data-theme="arcade"]) :is(.terminalLabel, .row:not([data-command])) {
+  color: var(--foreground-muted);
+}
+
+:global([data-theme="arcade"]) :is(.prompt, .footer a:hover) {
+  color: var(--accent);
+}
+
+:global([data-theme="arcade"]) .caret {
+  background: var(--accent);
+}
+
+:global([data-theme="arcade"]) .email {
+  border: 1px solid var(--border-strong);
+  border-radius: 0.4rem;
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+:global([data-theme="arcade"]) .footer :is(a, button):focus-visible {
+  outline-color: var(--accent);
+}
+
 .wordmark {
   display: block;
   inline-size: 100%;

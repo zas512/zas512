@@ -12,6 +12,7 @@ import { TrustCardBackground } from "../bento/TrustCardBackground";
 export function Bento() {
   const features = [
     {
+      variant: "trust",
       Icon: FileTextIcon,
       name: "Trust & Reliability",
       description: "On-time delivery, clear communication, and zero guesswork.",
@@ -19,10 +20,12 @@ export function Bento() {
       className: "lg:col-start-1 lg:col-end-3 lg:row-start-1 lg:row-end-2"
     },
     {
+      variant: "stack",
       background: <BentoTechStackCard />,
       className: "lg:col-start-3 lg:col-end-4 lg:row-start-1 lg:row-end-3"
     },
     {
+      variant: "location",
       Icon: MapPin,
       name: "Remote",
       description: "Based in Pakistan, working worldwide.",
@@ -30,10 +33,12 @@ export function Bento() {
       className: "max-lg:min-h-80 lg:col-start-1 lg:col-end-2 lg:row-start-2 lg:row-end-4"
     },
     {
+      variant: "delivery",
       background: <CollaborationBoxCard />,
       className: "lg:col-start-2 lg:col-end-3 lg:row-start-2 lg:row-end-3"
     },
     {
+      variant: "domains",
       background: <DomainExpertiseCardBackground />,
       className: "lg:col-start-2 lg:col-end-4 lg:row-start-3 lg:row-end-4"
     }
@@ -52,11 +57,12 @@ export function Bento() {
         </p>
       </div>
       <BentoGrid data-reveal-grid="">
-        {features.map((feature, index) => (
+        {features.map(({ variant, ...feature }) => (
           <BentoCard
-            key={feature.name || feature.className || index}
+            key={variant}
             {...feature}
             className={`${feature.className} liquid-panel ${reveal.card}`}
+            data-capability={variant}
             data-scroll-reveal="card"
           />
         ))}
