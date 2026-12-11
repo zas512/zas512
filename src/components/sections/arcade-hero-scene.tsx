@@ -5,7 +5,7 @@ import { type ArcadeSprites, drawArcadeScene } from "./arcade-hero-art";
 
 async function loadSprite(name: string) {
   const sprite = new Image();
-  sprite.src = `/arcade-local/${name}.png`;
+  sprite.src = `/arcade/${name}.png`;
   try {
     await sprite.decode();
     return sprite;
@@ -73,15 +73,13 @@ export function ArcadeHeroScene() {
     reduced.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     resize();
-    if (process.env.NODE_ENV === "development") {
-      void Promise.all(["mario", "h", "l", "s"].map(loadSprite)).then(
-        ([runner, ...pickups]) => {
-          if (disposed) return;
-          sprites = { runner, pickups };
-          refresh();
-        },
-      );
-    }
+    void Promise.all(["mario", "h", "l", "s"].map(loadSprite)).then(
+      ([runner, ...pickups]) => {
+        if (disposed) return;
+        sprites = { runner, pickups };
+        refresh();
+      },
+    );
 
     return () => {
       disposed = true;
