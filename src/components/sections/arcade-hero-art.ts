@@ -7,7 +7,13 @@ export type ArcadeSprites = {
 
 const sky = "#0b1425";
 const cycle = 9400;
-const scrollSpeed = 0.061;
+const sceneryCycle = cycle * 4;
+const fullTurn = Math.PI * 2;
+const tileWidth = 15;
+const tileVariants = 7;
+const scrollSpeed = (tileWidth * tileVariants * 22) / sceneryCycle;
+const jumpDuration = 590;
+const landingLead = 45;
 const cells = [
   {
     at: 1550,
@@ -105,7 +111,7 @@ function alienShip(
   pixel(ctx, "#90a99a", 9, 7, 20, 1);
   pixel(ctx, "#203740", 8, 10, 7, 2);
   pixel(ctx, "#203740", 28, 10, 7, 2);
-  const lamp = Math.floor(ms / 210) % 3;
+  const lamp = Math.floor((ms / sceneryCycle) * 180) % 3;
   pixel(ctx, lamp === 0 ? "#ceef99" : "#94bf83", 16, 11, 3, 1);
   pixel(ctx, lamp === 1 ? "#ceef99" : "#94bf83", 22, 11, 3, 1);
   pixel(ctx, lamp === 2 ? "#ceef99" : "#94bf83", 28, 10, 3, 1);
@@ -115,7 +121,7 @@ function alienShip(
 function jet(ctx: Canvas, x: number, y: number, ms: number) {
   ctx.save();
   ctx.translate(Math.round(x), Math.round(y));
-  const plume = 5 + (Math.floor(ms / 48) % 4);
+  const plume = 5 + (Math.floor((ms / sceneryCycle) * 784) % 4);
   silhouette(ctx, "#295268", [
     [-plume, 10],
     [0, 8],
@@ -174,13 +180,29 @@ function jet(ctx: Canvas, x: number, y: number, ms: number) {
 
 function skyTraffic(ctx: Canvas, w: number, h: number, ms: number) {
   const span = w + 60;
+  const time = ms / sceneryCycle;
   // Positive screen motion lets the scenery pass behind the left-facing runner.
-  const far = ((w * 0.79 + ms * 0.011) % span) - 48;
-  const near = ((w * 0.61 + ms * 0.02) % span) - 48;
-  const patrol = ((w * 0.1 + 73 + ms * 0.044) % (w + 76)) - 58;
-  alienShip(ctx, far, h * 0.28 + Math.sin(ms / 580 + 1) * 1.6, 0.68, true, ms);
-  alienShip(ctx, near, h * 0.47 + Math.sin(ms / 510) * 2.3, 1, false, ms);
-  jet(ctx, patrol, h * 0.54 + Math.sin(ms / 750 + 0.5) * 2.4, ms);
+  const far = ((w * 0.79 + time * span * 2) % span) - 48;
+  const near = ((w * 0.61 + time * span * 3) % span) - 48;
+  const jetSpan = w + 76;
+  const patrol = ((w * 0.1 + 73 + time * jetSpan * 5) % jetSpan) - 58;
+  alienShip(
+    ctx,
+    far,
+    h * 0.28 + Math.sin(time * fullTurn * 10 + 1) * 1.6,
+    0.68,
+    true,
+    ms,
+  );
+  alienShip(
+    ctx,
+    near,
+    h * 0.47 + Math.sin(time * fullTurn * 12) * 2.3,
+    1,
+    false,
+    ms,
+  );
+  jet(ctx, patrol, h * 0.54 + Math.sin(time * fullTurn * 8 + 0.5) * 2.4, ms);
 }
 
 function ridge(
@@ -215,8 +237,11 @@ function landscape(
 
   for (let i = 0; i < 3; i++) {
     const lane = w + 160;
+    const laps = i === 1 ? 2 : 1;
     const x =
-      ((35 + w * (0.34 + i * 0.37) + ms * (0.004 + i * 0.0015)) % lane) - 80;
+      ((35 + w * (0.34 + i * 0.37) + (ms / sceneryCycle) * lane * laps) %
+        lane) -
+      80;
     cloud(
       ctx,
       x,
@@ -247,11 +272,12 @@ function landscape(
   pixel(ctx, "#607053", 0, floor, w, 2);
   pixel(ctx, "#3d4d3d", 0, floor + 2, w, 2);
   const shift = Math.floor(ms * scrollSpeed);
-  const phase = shift % 15;
-  const first = Math.floor(shift / 15);
-  for (let tile = -1; tile * 15 + phase < w; tile++) {
-    const x = tile * 15 + phase;
-    const step = (((tile - first) % 7) + 7) % 7;
+  const phase = shift % tileWidth;
+  const first = Math.floor(shift / tileWidth);
+  for (let tile = -1; tile * tileWidth + phase < w; tile++) {
+    const x = tile * tileWidth + phase;
+    const step =
+      (((tile - first) % tileVariants) + tileVariants) % tileVariants;
     pixel(ctx, "#495d46", x, floor, 1, 6);
     pixel(ctx, "#7b8660", x + 3, floor, 5 + step, 1);
     pixel(ctx, "#3a4640", x, floor + 5 + step, 9, 2);
@@ -394,6 +420,28 @@ function runner(
   pixel(ctx, "#e8b181", hand - 2, y - 15, 3, 3);
   if (held)
     drawHeldWeapon(ctx, x, floor, held, "#3da2a4", "#285765", "#e8b181");
+}
+
+function somersault(
+  ctx: Canvas,
+  x: number,
+  floor: number,
+  progress: number,
+  sprite?: HTMLImageElement,
+) {
+  const arch = 4 * progress * (1 - progress);
+  const lift = Math.round(arch * 33);
+  const tuck = Math.min(1, arch * 1.7);
+  const rotation = progress * progress * (3 - 2 * progress);
+  const shadow = Math.round(14 - arch * 6);
+  pixel(ctx, "#172b30", x - shadow / 2, floor + 1, shadow, 2);
+
+  ctx.save();
+  ctx.translate(x, floor - lift - 14);
+  ctx.rotate(-rotation * fullTurn);
+  ctx.scale(1 - tuck * 0.08, 1 - tuck * 0.3);
+  runner(ctx, 0, 14, 2, undefined, sprite);
+  ctx.restore();
 }
 
 function drawHeldWeapon(
@@ -572,21 +620,18 @@ export function drawArcadeScene(
   const floor = Math.max(1, h - 19);
   const runnerX = Math.round(w * 0.73);
   ctx.imageSmoothingEnabled = false;
-  landscape(ctx, w, h, floor, elapsed);
-  let equipped = -1;
+  landscape(ctx, w, h, floor, elapsed % sceneryCycle);
+
+  // Keep the last pickup equipped across the beat boundary. Before the first
+  // pass, Mario starts unarmed.
+  let equipped = elapsed >= cycle ? cells.length - 1 : -1;
+  let equippedTime = time + cycle;
+  let nextPickup = Number.POSITIVE_INFINITY;
   for (const [index, cell] of cells.entries()) {
     const age = time - cell.at;
-    if (age < 0) {
-      const x = still
-        ? Math.round(runnerX - (index + 1) * w * 0.15)
-        : Math.round(runnerX + age * scrollSpeed);
-      if (x < -7) continue;
-      const y = floor - 10 + Math.round(Math.sin(time / 180 + index) * 2);
-      const sprite = sprites?.pickups[index];
-      if (sprite) ctx.drawImage(sprite, x - 6, y - 6, 12, 12);
-      else pickup(ctx, x, y, index);
-    } else {
+    if (age >= 0) {
       equipped = index;
+      equippedTime = time;
       if (age < 240) {
         for (let i = 0; i < 5; i++) {
           pixel(
@@ -600,14 +645,34 @@ export function drawArcadeScene(
         }
       }
     }
+
+    const until = age < 0 ? -age : cycle - age;
+    nextPickup = Math.min(nextPickup, until);
+    const x = still
+      ? Math.round(runnerX - (index + 1) * w * 0.15)
+      : Math.round(runnerX - until * scrollSpeed);
+    if (x < -7) continue;
+    const bob = Math.round(Math.sin((time / cycle) * fullTurn * 8 + index) * 2);
+    const y = floor - 10 + bob;
+    const sprite = sprites?.pickups[index];
+    if (sprite) ctx.drawImage(sprite, x - 6, y - 6, 12, 12);
+    else pickup(ctx, x, y, index);
   }
 
-  const pose = still ? 0 : Math.floor(time / 53) % 6;
+  const jump = (jumpDuration + landingLead - nextPickup) / jumpDuration;
+  if (!still && jump > 0 && jump < 1) {
+    somersault(ctx, runnerX, floor, jump, sprites?.runner);
+    return;
+  }
+
+  const pose = still
+    ? 0
+    : Math.floor(((elapsed % sceneryCycle) / sceneryCycle) * 720) % 6;
   const held =
     equipped >= 0
-      ? weaponPose(equipped, runnerX, floor, time, pose)
+      ? weaponPose(equipped, runnerX, floor, equippedTime, pose)
       : undefined;
   runner(ctx, runnerX, floor, pose, held, sprites?.runner);
-  if (held) fire(ctx, held, time);
+  if (held) fire(ctx, held, equippedTime);
   ctx.globalAlpha = 1;
 }

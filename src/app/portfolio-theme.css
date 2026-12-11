@@ -62,9 +62,15 @@
   background: none;
 }
 [data-theme="arcade"] [data-hero-scene="arcade"] {
-  inset: 8% 0 0 50%;
+  inset: 8% 0 0 35%;
   mask-image:
-    linear-gradient(90deg, transparent, #000 23%),
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(0 0 0 / 0.18) 17%,
+      rgb(0 0 0 / 0.5) 35%,
+      #000 56%
+    ),
     linear-gradient(180deg, transparent, #000 19%);
   mask-composite: intersect;
 }
