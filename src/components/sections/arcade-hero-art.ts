@@ -14,6 +14,12 @@ const tileVariants = 7;
 const scrollSpeed = (tileWidth * tileVariants * 22) / sceneryCycle;
 const jumpDuration = 590;
 const landingLead = 45;
+const runningFramesPerSceneryCycle = 360;
+const pickupLetters = [
+  ["101", "101", "111", "101", "101"],
+  ["100", "100", "100", "100", "111"],
+  ["111", "100", "111", "001", "111"],
+] as const;
 const cells = [
   {
     at: 1550,
@@ -289,31 +295,23 @@ function landscape(
 
 function pickup(ctx: Canvas, x: number, y: number, index: number) {
   const { color } = cells[index];
-  pixel(ctx, "#101d2b", x - 5, y - 5, 11, 11);
-  pixel(ctx, "#465a63", x - 5, y - 5, 11, 1);
-  pixel(ctx, "#60717a", x - 5, y - 4, 1, 8);
-  pixel(ctx, "#304351", x + 4, y - 4, 1, 8);
-  if (index === 0) {
-    for (let row = -2; row <= 2; row += 2)
-      pixel(ctx, color, x - 3, y + row, 7, 1);
-  } else if (index === 1) {
-    pixel(ctx, color, x - 1, y - 3, 2, 7);
-    pixel(ctx, color, x - 3, y - 1, 6, 3);
-    pixel(ctx, "#e7fff2", x - 1, y, 2, 1);
-  } else {
-    pixel(ctx, color, x - 3, y - 2, 2, 2);
-    pixel(ctx, color, x - 3, y + 2, 2, 2);
-    pixel(ctx, color, x + 1, y, 2, 2);
+  pixel(ctx, "#09131f", x - 5, y - 5, 11, 11);
+  pixel(ctx, "#20334a", x - 4, y - 4, 9, 8);
+  pixel(ctx, "#6d91a4", x - 4, y - 5, 9, 1);
+  pixel(ctx, "#3a5a76", x - 5, y - 4, 1, 8);
+  pixel(ctx, color, x - 3, y + 4, 7, 1);
+  for (const [row, bits] of pickupLetters[index].entries()) {
+    for (let column = 0; column < bits.length; column++) {
+      if (bits[column] === "1")
+        pixel(ctx, color, x - 3 + column * 2, y - 3 + row, 2, 1);
+    }
   }
 }
 
 const stride = [
-  [-7, 5, -4, 6],
-  [-4, 6, 3, 3],
-  [1, 6, 6, 2],
-  [5, -7, 6, -4],
-  [6, -4, 3, 3],
-  [6, 1, 2, 6],
+  [-5, 4, -4, 6],
+  [-2, 2, 5, 4],
+  [4, -5, 6, -4],
 ] as const;
 
 type WeaponPose = {
@@ -360,7 +358,7 @@ function runner(
 ) {
   if (sprite && sprite.width >= 48 && sprite.height >= 32) {
     ctx.save();
-    const frame = Math.floor(pose / 2) * 16;
+    const frame = pose * 16;
     ctx.translate(x, floor);
     ctx.scale(-1, 1);
     if (held) {
@@ -440,7 +438,7 @@ function somersault(
   ctx.translate(x, floor - lift - 14);
   ctx.rotate(-rotation * fullTurn);
   ctx.scale(1 - tuck * 0.08, 1 - tuck * 0.3);
-  runner(ctx, 0, 14, 2, undefined, sprite);
+  runner(ctx, 0, 14, 1, undefined, sprite);
   ctx.restore();
 }
 
@@ -667,7 +665,9 @@ export function drawArcadeScene(
 
   const pose = still
     ? 0
-    : Math.floor(((elapsed % sceneryCycle) / sceneryCycle) * 720) % 6;
+    : Math.floor(
+        ((elapsed % sceneryCycle) / sceneryCycle) * runningFramesPerSceneryCycle,
+      ) % stride.length;
   const held =
     equipped >= 0
       ? weaponPose(equipped, runnerX, floor, equippedTime, pose)
