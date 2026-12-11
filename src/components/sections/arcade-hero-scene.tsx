@@ -1,19 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { type ArcadeSprites, drawArcadeScene } from "./arcade-hero-art";
 
-const root = "/arcade-local";
-const pickups = [
-  { id: "h", at: 0.78, color: "#ffc85b" },
-  { id: "l", at: 0.53, color: "#80efff" },
-  { id: "s", at: 0.28, color: "#ff9b65" },
-] as const;
-const cycle = 10500;
-
-function loadArt(name: string) {
-  const image = new Image();
-  image.src = root + "/" + name + ".png";
-  return image.decode().then(() => image);
+async function loadSprite(name: string) {
+  const sprite = new Image();
+  sprite.src = `/arcade-local/${name}.png`;
+  try {
+    await sprite.decode();
+    return sprite;
+  } catch {
+    return undefined;
+  }
 }
 
 export function ArcadeHeroScene() {
@@ -21,149 +19,77 @@ export function ArcadeHeroScene() {
 
   useEffect(() => {
     const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
+    const ctx = canvas?.getContext("2d", { alpha: false });
     if (!canvas || !ctx) return;
+
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
-    let alive = true;
-    let cleanup: (() => void) | undefined;
+    let visible = true;
+    let elapsed = 0;
+    let previous: number | undefined;
+    let width = 1;
+    let height = 1;
+    let sprites: ArcadeSprites | undefined;
+    let disposed = false;
 
-    Promise.all([
-      loadArt("jungle"),
-      loadArt("ground"),
-      loadArt("mario"),
-      ...pickups.map(({ id }) => loadArt(id)),
-    ]).then(([jungle, ground, mario, ...boxes]) => {
-      if (!alive) return;
-      let visible = true;
-      const start = performance.now();
+    const tick = (now: number) => {
+      if (!visible || document.hidden) return;
+      if (previous !== undefined) elapsed += Math.max(0, now - previous);
+      previous = now;
+      drawArcadeScene(
+        ctx,
+        width,
+        height,
+        reduced.matches ? 0 : elapsed,
+        reduced.matches,
+        sprites,
+      );
+      if (!reduced.matches) frame = requestAnimationFrame(tick);
+    };
 
-      function draw(ms: number) {
-        if (!canvas || !ctx) return;
-        const bounds = canvas.getBoundingClientRect();
-        const scale = Math.max(2, Math.round(bounds.height / 112));
-        const w = Math.max(1, Math.ceil(bounds.width / scale));
-        const h = Math.max(1, Math.ceil(bounds.height / scale));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
-        const still = reduced.matches;
-        const elapsed = still ? 0 : (ms - start) % cycle;
-        const progress = Math.min(1, elapsed / 9700);
-        const floor = h - 16;
-        const x = Math.round(still ? w * 0.87 : w + 13 - (w + 28) * progress);
-        ctx.imageSmoothingEnabled = false;
-        ctx.fillStyle = "#0b1425";
-        ctx.fillRect(0, 0, w, h);
+    function refresh() {
+      cancelAnimationFrame(frame);
+      previous = undefined;
+      tick(performance.now());
+    }
 
-        const sy = Math.min(jungle.height - 1, 10);
-        const sh = Math.min(130, jungle.height - sy);
-        const sw = Math.min(jungle.width, Math.ceil((w * sh) / h));
-        const sx = Math.floor(Math.max(0, jungle.width - sw) * (0.49 + 0.16 * (1 - progress)));
-        ctx.globalAlpha = 0.77;
-        ctx.drawImage(jungle, sx, sy, sw, sh, 0, -2, w, h + 2);
-        ctx.globalAlpha = 1;
-        const dusk = ctx.createLinearGradient(0, 0, 0, h);
-        dusk.addColorStop(0, "#0b1425");
-        dusk.addColorStop(0.43, "#0b142550");
-        dusk.addColorStop(1, "#0b142510");
-        ctx.fillStyle = dusk;
-        ctx.fillRect(0, 0, w, h);
-
-        for (let left = 0; left < w; left += 16) {
-          ctx.drawImage(ground, left, floor, 16, 16);
-        }
-
-        let equipped = -1;
-        let boxX = 0;
-        for (const [i, pickup] of pickups.entries()) {
-          const px = Math.round(w * pickup.at);
-          if (!still && x <= px) {
-            equipped = i;
-            boxX = px;
-          } else {
-            const bob = still ? 0 : Math.round(Math.sin(elapsed / 240 + i) * 2);
-            const box = boxes[i];
-            ctx.drawImage(box, px - 7, floor - 15 + bob, 14, 14);
-          }
-        }
-        const pose = still ? 0 : Math.floor(elapsed / 105) % 3;
-        ctx.save();
-        ctx.translate(x, floor);
-        ctx.scale(-1, 1);
-        ctx.drawImage(mario, pose * 16, 0, 16, 32, -8, -27, 14, 27);
-        ctx.restore();
-
-        if (equipped < 0) return;
-        const gun = pickups[equipped];
-        const y = floor - 15;
-        const pulse = elapsed % (equipped === 0 ? 220 : equipped === 1 ? 570 : 700);
-        ctx.fillStyle = "#17232b";
-        ctx.fillRect(x - 14, y + 1, 13, 4);
-        ctx.fillStyle = gun.color;
-        ctx.fillRect(x - 13, y + 1, equipped === 1 ? 11 : 7, 2);
-
-        if (boxX - x < Math.max(12, w * 0.055)) {
-          ctx.globalAlpha = 0.88;
-          ctx.font = "6px monospace";
-          ctx.fillText(["HEAVY MG", "LASER", "SHOTGUN"][equipped], x - 13, y - 21);
-          ctx.globalAlpha = 1;
-        }
-
-        if (equipped === 1) {
-          if (pulse < 155) {
-            ctx.fillStyle = "#65dfff";
-            ctx.fillRect(x - 70, y, 56, 3);
-            ctx.fillStyle = "#e4fdff";
-            ctx.fillRect(x - 70, y + 1, 56, 1);
-          }
-        } else {
-          const rounds = equipped === 0 ? 2 : 5;
-          for (let i = 0; i < rounds; i++) {
-            const distance = pulse * 0.16 + i * 5;
-            if (distance > 45) continue;
-            ctx.fillRect(Math.round(x - 16 - distance), Math.round(y + (equipped === 2 ? (i - 2) * distance / 13 : i * 2)), 3, 1);
-          }
-        }
-      }
-
-      function tick(ms: number) {
-        if (visible && !document.hidden) draw(ms);
-        if (!reduced.matches && visible && !document.hidden)
-          frame = requestAnimationFrame(tick);
-      }
-      function refresh() {
-        cancelAnimationFrame(frame);
-        if (visible && !document.hidden) tick(performance.now());
-      }
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        refresh();
-      });
-      const resize = new ResizeObserver(refresh);
-      observer.observe(canvas);
-      resize.observe(canvas);
-      document.addEventListener("visibilitychange", refresh);
-      reduced.addEventListener("change", refresh);
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      const pixel = Math.max(2, Math.round(bounds.width / 240));
+      width = Math.max(1, Math.round(bounds.width / pixel));
+      height = Math.max(1, Math.round(bounds.height / pixel));
+      canvas.width = width;
+      canvas.height = height;
       refresh();
-      cleanup = () => {
-        observer.disconnect();
-        resize.disconnect();
-        document.removeEventListener("visibilitychange", refresh);
-        reduced.removeEventListener("change", refresh);
-      };
-    }).catch(() => {
-      // The private preview assets are intentionally not distributed in the repo.
+    };
+
+    const viewport = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      refresh();
     });
+    const size = new ResizeObserver(resize);
+    viewport.observe(canvas);
+    size.observe(canvas);
+    reduced.addEventListener("change", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    resize();
+    void Promise.all(["mario", "h", "l", "s"].map(loadSprite)).then(
+      ([runner, ...pickups]) => {
+        if (disposed) return;
+        sprites = { runner, pickups };
+        refresh();
+      },
+    );
 
     return () => {
-      alive = false;
+      disposed = true;
       cancelAnimationFrame(frame);
-      cleanup?.();
+      viewport.disconnect();
+      size.disconnect();
+      reduced.removeEventListener("change", refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
 
-  return <canvas aria-hidden="true" className="arcade-hero-canvas" ref={ref} />;
+  return <canvas className="arcade-hero-canvas" ref={ref} />;
 }
-

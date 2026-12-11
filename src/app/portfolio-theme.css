@@ -59,16 +59,53 @@
   --glow-2: #c18a391c;
 }
 [data-theme="arcade"] .portfolio-hero-shade {
-  background: linear-gradient(180deg, #0b1425 5%, #0b1425e3 42%, transparent 78%);
+  background: none;
+}
+[data-theme="arcade"] [data-hero-scene="arcade"] {
+  inset: 8% 0 0 50%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 23%),
+    linear-gradient(180deg, transparent, #000 19%);
+  mask-composite: intersect;
+}
+[data-theme="arcade"] .portfolio-hero-content > div {
+  max-inline-size: 48%;
+}
+[data-theme="arcade"] #hero-title {
+  font-size: clamp(2.6rem, 5vw, 5.15rem);
 }
 .arcade-hero-canvas {
   position: absolute;
   inset: auto 0 0;
   display: block;
   width: 100%;
-  height: clamp(15rem, 49%, 29rem);
+  height: 100%;
   image-rendering: pixelated;
   pointer-events: none;
+}
+
+@media (max-width: 63.99rem) {
+  [data-theme="arcade"] .portfolio-hero-content {
+    min-block-size: auto;
+    padding-block-end: clamp(16rem, 40vw, 23rem);
+  }
+  [data-theme="arcade"] .portfolio-hero-content > div {
+    max-inline-size: min(100%, 39rem);
+  }
+  [data-theme="arcade"] [data-hero-scene="arcade"] {
+    inset: auto 0 0;
+    block-size: clamp(15rem, 38vw, 22rem);
+    mask-image: linear-gradient(180deg, transparent, #000 24%);
+  }
+}
+
+@media (forced-colors: active), print {
+  [data-theme="arcade"] [data-hero-scene="arcade"] {
+    display: none;
+  }
+  [data-theme="arcade"] .portfolio-hero-content {
+    padding-block-end: 3rem;
+  }
 }
 
 .theme-toggle {
