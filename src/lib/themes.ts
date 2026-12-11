@@ -41,7 +41,7 @@ export const portfolioThemes = [
     hero: { kind: "trace" },
     atmosphere: "none",
   },
-  ...(process.env.NODE_ENV === "development" ? [arcade] : []),
+  arcade,
 ] as const;
 
 export type PortfolioTheme = (typeof portfolioThemes)[number];

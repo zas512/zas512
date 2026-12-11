@@ -73,13 +73,15 @@ export function ArcadeHeroScene() {
     reduced.addEventListener("change", refresh);
     document.addEventListener("visibilitychange", refresh);
     resize();
-    void Promise.all(["mario", "h", "l", "s"].map(loadSprite)).then(
-      ([runner, ...pickups]) => {
-        if (disposed) return;
-        sprites = { runner, pickups };
-        refresh();
-      },
-    );
+    if (process.env.NODE_ENV === "development") {
+      void Promise.all(["mario", "h", "l", "s"].map(loadSprite)).then(
+        ([runner, ...pickups]) => {
+          if (disposed) return;
+          sprites = { runner, pickups };
+          refresh();
+        },
+      );
+    }
 
     return () => {
       disposed = true;

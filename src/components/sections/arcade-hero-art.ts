@@ -623,7 +623,7 @@ export function drawArcadeScene(
   landscape(ctx, w, h, floor, elapsed % sceneryCycle);
 
   // Keep the last pickup equipped across the beat boundary. Before the first
-  // pass, Mario starts unarmed.
+  // pass, the runner starts unarmed.
   let equipped = elapsed >= cycle ? cells.length - 1 : -1;
   let equippedTime = time + cycle;
   let nextPickup = Number.POSITIVE_INFINITY;
