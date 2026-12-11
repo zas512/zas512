@@ -3,10 +3,15 @@ import { WorkProjectCard } from "@/components/work-project-card";
 import { profile, projects } from "@/lib/data";
 import { hiringProjects } from "@/lib/portfolio";
 import { ArrowDown, Mail } from "lucide-react";
-import type { Metadata } from "next";
+import { absoluteUrl, pageMetadata, projectPath } from "@/lib/site-seo";
 import styles from "./work.module.css";
 
-export const metadata: Metadata = { title: "Work | Zain Ali" };
+export const metadata = pageMetadata({
+  title: "Full-Stack AI & Software Case Studies | Zain Ali",
+  description:
+    "Explore Zain Ali’s software case studies covering voice AI, SaaS workflows, engineering decisions, and what shipped.",
+  path: "/work",
+});
 
 const selected = new Set(hiringProjects.map((project) => project.slug));
 const archive = projects.filter((project) => !selected.has(project.slug));
@@ -15,9 +20,26 @@ const groups = [
   { id: "more-projects", title: "More projects", entries: archive },
 ];
 
+const projectCollection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Software case studies by Zain Ali",
+  url: absoluteUrl("/work"),
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: groups.flatMap(({ entries }) => entries).map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: project.title,
+      url: absoluteUrl(projectPath(project.slug)),
+    })),
+  },
+};
+
 export default function WorkPage() {
   return (
     <main id="work-page" className="mx-auto max-w-7xl px-5 pt-28 pb-20 sm:px-6 md:pt-32 lg:px-8">
+      <JsonLd data={projectCollection} />
       <header className={`liquid-panel ${styles.indexIntro} flex flex-wrap items-end justify-between gap-6 rounded-3xl border p-6 sm:p-9 lg:p-12`}>
         <div>
           <h1 className="nd-heading-xl text-foreground">Projects</h1>
@@ -55,3 +77,4 @@ export default function WorkPage() {
     </main>
   );
 }
+import { JsonLd } from "@/components/json-ld";

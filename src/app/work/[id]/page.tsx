@@ -1,13 +1,13 @@
-"use client";
+import { JsonLd } from "@/components/json-ld";
 import { ProjectPreview } from "@/components/project-preview";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import reveal from "@/components/scroll-reveal.module.css";
-import { projects, type Project } from "@/lib/data";
+import { projects, profile, type Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
+import { absoluteUrl, pageMetadata, personId, projectPath } from "@/lib/site-seo";
 import { AlertCircle, ArrowDown, ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { use } from "react";
 import { SiGithub } from "react-icons/si";
 import styles from "../work.module.css";
 
@@ -39,7 +39,7 @@ function projectRepoHref(project: Project) {
   return project.githubUrl;
 }
 
-export function ProjectPageClient({
+function ProjectCaseStudy({
   project: p
 }: Readonly<{ project: Project }>) {
   const notes = projectNotes[p.slug];
@@ -86,6 +86,12 @@ export function ProjectPageClient({
             </h1>
             <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-foreground-muted">
               {p.tagline}
+            </p>
+            <p className="mt-2 text-sm text-foreground-muted">
+              Case study by{" "}
+              <Link href="/" className="text-accent hover:underline">
+                {profile.name}
+              </Link>
             </p>
             <ul
               aria-label="Project categories"
@@ -369,17 +375,65 @@ export function ProjectPageClient({
   );
 }
 
-export default function ProjectPage({
-  params
-}: Readonly<{
-  params: Promise<{ id: string }>;
-}>) {
-  const { id } = use(params);
+type ProjectPageProps = Readonly<{ params: Promise<{ id: string }> }>;
+
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ id: slug }));
+}
+
+async function getProject(params: ProjectPageProps["params"]) {
+  const { id } = await params;
   const project = projects.find((entry) => entry.slug === id);
+  if (!project) notFound();
+  return project;
+}
 
-  if (!project) {
-    notFound();
-  }
+export async function generateMetadata({ params }: ProjectPageProps) {
+  const project = await getProject(params);
+  return pageMetadata({
+    title: `${project.title} Case Study | ${profile.name}`,
+    description: project.tagline,
+    path: projectPath(project.slug),
+    image: project.image,
+  });
+}
 
-  return <ProjectPageClient project={project} />;
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const project = await getProject(params);
+  const url = absoluteUrl(projectPath(project.slug));
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Article",
+              "@id": `${url}#case-study`,
+              headline: project.title,
+              description: project.tagline,
+              url,
+              mainEntityOfPage: url,
+              author: {
+                "@type": "Person",
+                "@id": personId,
+                name: profile.name,
+                url: absoluteUrl("/"),
+              },
+              image: project.image ? absoluteUrl(project.image) : undefined,
+              keywords: project.tags,
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Work", item: absoluteUrl("/work") },
+                { "@type": "ListItem", position: 2, name: project.title, item: url },
+              ],
+            },
+          ],
+        }}
+      />
+      <ProjectCaseStudy project={project} />
+    </>
+  );
 }

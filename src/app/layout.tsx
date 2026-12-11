@@ -2,6 +2,7 @@ import { FontPreloads } from "@/components/font-preloads";
 import Navbar from "@/components/nav";
 import { SiteAtmosphere } from "@/components/site-atmosphere";
 import styles from "@/components/site-atmosphere.module.css";
+import { homeTitle, isPreview, siteUrl } from "@/lib/site-seo";
 import { defaultTheme, themeInitScript } from "@/lib/themes";
 import { Analytics } from "@vercel/analytics/next";
 import { Link } from "lucide-react";
@@ -15,9 +16,10 @@ import "./terminal-theme.css";
 import "./arcade-theme.css";
 
 export const metadata: Metadata = {
-  title: "Zain Ali | Full-Stack Engineer",
-  description:
-    "Portfolio of Zain Ali, a full-stack engineer building React and Next.js apps, Python APIs, and real-time voice systems."
+  metadataBase: siteUrl,
+  title: homeTitle,
+  robots: isPreview ? { index: false, follow: true } : undefined,
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
 
 export default function RootLayout({

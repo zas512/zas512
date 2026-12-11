@@ -38,8 +38,8 @@ export default function Hero() {
             </span>
           </h1>
           <p className="nd-body-xl mt-5 max-w-120 font-medium text-foreground-muted md:mt-6">
-            I&apos;m {profile.name.substring(0, 4)}, a full-stack engineer building React &
-            Next.js apps, Node & Python APIs, and real-time voice systems.
+            I&apos;m {profile.name}, a full-stack AI engineer building React and
+            Next.js apps, Node.js and Python APIs, and real-time voice systems.
           </p>
           <Link
             href="#work"
