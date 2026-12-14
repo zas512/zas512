@@ -4,6 +4,7 @@ import type { Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { useId } from "react";
 import styles from "./scroll-reveal.module.css";
 
 export function WorkProjectCard({
@@ -12,6 +13,7 @@ export function WorkProjectCard({
   reveal = false,
 }: Readonly<{ project: Project; heading?: "h2" | "h3"; reveal?: boolean }>) {
   const notes = projectNotes[project.slug];
+  const labelId = useId();
   return (
     <article
       className={reveal ? `min-w-0 ${styles.card}` : "min-w-0"}
@@ -19,6 +21,7 @@ export function WorkProjectCard({
     >
       <Link
         href={`/work/${project.slug}`}
+        aria-labelledby={labelId}
         data-sound="open"
         className="group liquid-panel flex h-full flex-col overflow-hidden rounded-2xl border transition-colors hover:border-accent/55 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
       >
@@ -32,12 +35,12 @@ export function WorkProjectCard({
           <TerminalProjectPreview slug={project.slug} />
         </div>
         <div className="flex flex-1 flex-col p-5" data-project-card-copy>
-          <p className="font-mono text-[11px] tracking-wider text-foreground-muted uppercase">
-            {project.tags[0]} · {project.year}
-          </p>
-          <Heading className="mt-2 font-display text-2xl leading-tight text-foreground">
+          <Heading id={labelId} className="font-display text-2xl leading-tight text-foreground">
             {project.title}
           </Heading>
+          <p className="mt-1 text-xs text-foreground-muted">
+            {project.tags[0]} · {project.year}
+          </p>
           <p className="mt-2 mb-4 text-sm leading-relaxed text-foreground-muted">
             {notes?.result ?? project.tagline}
           </p>

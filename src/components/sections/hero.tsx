@@ -15,7 +15,7 @@ export default function Hero() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--glow-2)_0%,transparent_58%)]"
       />
       <div aria-hidden="true" className="portfolio-hero-scene absolute inset-0">
-        <svg className="pointer-events-none absolute size-0">
+        <svg aria-hidden="true" className="pointer-events-none absolute size-0">
           <defs>
             {/* Fade the scene's baked-in black to transparency while keeping its RGB colors. */}
             <filter id="hero-black-key" colorInterpolationFilters="sRGB">
@@ -41,15 +41,23 @@ export default function Hero() {
             I&apos;m {profile.name}, a full-stack AI engineer building React and
             Next.js apps, Node.js and Python APIs, and real-time voice systems.
           </p>
-          <Link
-            href="#work"
-            className="portfolio-action mt-9 liquid-control liquid-bright pointer-events-auto pl-5"
-          >
-            <p className="m-0">See what shipped</p>
-            <span className="flex size-8 items-center justify-center rounded-full bg-background text-accent">
-              <ArrowRight aria-hidden="true" className="size-4" />
-            </span>
-          </Link>
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              href="#work"
+              className="portfolio-action liquid-control liquid-bright pointer-events-auto pl-5"
+            >
+              Selected work
+              <span className="flex size-8 items-center justify-center rounded-full bg-background text-accent">
+                <ArrowRight aria-hidden="true" className="size-4" />
+              </span>
+            </Link>
+            <Link
+              href="#contact"
+              className="pointer-events-auto inline-flex min-h-11 items-center text-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Get in touch
+            </Link>
+          </div>
         </div>
       </div>
     </section>
