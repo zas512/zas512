@@ -893,6 +893,24 @@ body {
 }
 
 .portfolio-action:focus-visible,
+@media (max-width: 36rem) {
+  :root {
+    --portfolio-dock-space: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+
+  #main-content {
+    padding-block-end: var(--portfolio-dock-space);
+  }
+
+  #hero {
+    margin-block-start: env(safe-area-inset-top);
+  }
+
+  :is(#work-page, #case-study) {
+    padding-block-start: max(1.75rem, env(safe-area-inset-top));
+  }
+}
+
 .portfolio-skip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

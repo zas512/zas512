@@ -1,5 +1,6 @@
 import { JsonLd } from "@/components/json-ld";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { WorkArchive } from "@/components/work-archive";
 import { WorkProjectCard } from "@/components/work-project-card";
 import { projects } from "@/lib/data";
 import { hiringProjects } from "@/lib/portfolio";
@@ -71,23 +72,7 @@ export default function WorkPage() {
       {archive.length > 0 && (
         <section id="more-projects" aria-labelledby="more-projects-title" className="mt-14 scroll-mt-24 sm:mt-20">
           <h2 id="more-projects-title" className="nd-heading-l mb-5 text-foreground">Project archive</h2>
-          <ul className="liquid-panel grid list-none gap-x-8 rounded-2xl border px-4 py-2 sm:px-6 md:grid-cols-2">
-            {archive.map((project) => (
-              <li key={project.slug} className="min-w-0 border-b border-border">
-                <Link
-                  href={projectPath(project.slug)}
-                  data-sound="open"
-                  className="group flex min-h-16 items-center justify-between gap-3 rounded-md px-2 py-3 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent hover:bg-accent-soft"
-                >
-                  <div className="min-w-0">
-                    <h3 className="text-base font-medium text-foreground group-hover:text-accent">{project.title}</h3>
-                    <p className="mt-0.5 text-xs text-foreground-muted">{project.tags[0]} · {project.year}</p>
-                  </div>
-                  <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-accent" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <WorkArchive projects={archive.map(({ slug, title, tags, year, stack }) => ({ slug, title, tags, year, stack }))} />
         </section>
       )}
       <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 sm:mt-20">

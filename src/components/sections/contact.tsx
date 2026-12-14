@@ -78,6 +78,7 @@ function Wordmark({ id, illuminated = false }: Readonly<{ id: string; illuminate
 export function Contact() {
   const wordmarkId = useId();
   const terminal = useRef<HTMLDivElement>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [copyStatus, setCopyStatus] = useState("");
   const [writing, setWriting] = useState(false);
   useEffect(() => {
@@ -97,12 +98,17 @@ export function Contact() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
+
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email);
+      clearTimeout(toastTimer.current);
       setCopyStatus("Email address copied.");
+      toastTimer.current = setTimeout(() => setCopyStatus(""), 4500);
       playSound("copied");
     } catch {
+      clearTimeout(toastTimer.current);
       setCopyStatus(`Couldn't copy automatically. Use ${profile.email}.`);
     }
   }
@@ -155,7 +161,9 @@ export function Contact() {
                   : "Copy email"}
               </button>
             </div>
-            <output className="sr-only">{copyStatus}</output>
+            <output className={copyStatus === "Email address copied." ? `liquid-panel ${styles.copyToast}` : "sr-only"}>
+              {copyStatus}
+            </output>
             {copyStatus.startsWith("Couldn't") && (
               <p className={styles.copyError}>{copyStatus}</p>
             )}

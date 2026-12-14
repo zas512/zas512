@@ -5,7 +5,7 @@ import reveal from "@/components/scroll-reveal.module.css";
 import { projects, profile, type Project } from "@/lib/data";
 import { projectNotes } from "@/lib/portfolio";
 import { absoluteUrl, pageMetadata, personId, projectPath } from "@/lib/site-seo";
-import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiGithub } from "react-icons/si";
@@ -64,17 +64,19 @@ function ProjectCaseStudy({
       className="mx-auto max-w-7xl px-5 pt-28 pb-20 sm:px-6 md:pt-32 lg:px-8"
     >
       <ScrollReveal key={p.slug} scopeId="case-study" />
-      <Link
-        href="/work"
-        data-sound="back"
-        className="portfolio-action liquid-control group mb-5 border text-foreground"
-      >
-        <ArrowLeft
-          aria-hidden="true"
-          className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-x-0.5"
-        />
-        All work
-      </Link>
+      <nav aria-label="Breadcrumb" className="mb-5">
+        <ol className="flex list-none flex-wrap items-center gap-x-2 text-sm text-foreground-muted">
+          <li><Link href="/" className="inline-flex min-h-11 items-center hover:underline">Home</Link></li>
+          <li className="flex items-center gap-2">
+            <ChevronRight aria-hidden="true" className="size-3.5" />
+            <Link href="/work" data-sound="back" className="inline-flex min-h-11 items-center hover:underline">Work</Link>
+          </li>
+          <li aria-current="page" className="flex min-h-11 min-w-0 items-center gap-2 text-foreground">
+            <ChevronRight aria-hidden="true" className="size-3.5 shrink-0 text-foreground-muted" />
+            <span>{p.title}</span>
+          </li>
+        </ol>
+      </nav>
 
       <header
         className={`liquid-panel ${styles.caseHero} rounded-3xl border p-6 sm:p-9 lg:p-11`}
@@ -419,8 +421,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {
               "@type": "BreadcrumbList",
               itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Work", item: absoluteUrl("/work") },
-                { "@type": "ListItem", position: 2, name: project.title, item: url },
+                { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+                { "@type": "ListItem", position: 2, name: "Work", item: absoluteUrl("/work") },
+                { "@type": "ListItem", position: 3, name: project.title, item: url },
               ],
             },
           ],

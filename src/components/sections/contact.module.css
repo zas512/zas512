@@ -201,6 +201,21 @@
   overflow-wrap: anywhere;
 }
 
+.copyToast {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom), var(--portfolio-dock-space, 0px));
+  max-inline-size: calc(100vw - 2rem);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
 .terminal {
   overflow: hidden;
   border: 1px solid #342c40;

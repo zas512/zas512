@@ -52,6 +52,14 @@
   border-radius: 1.25rem;
 }
 
+@media (max-width: 36rem) {
+  .player > .panel {
+    inset: auto 0 calc(100% + 0.7rem) auto;
+    width: min(19rem, calc(100vw - 2.75rem));
+    max-height: calc(100dvh - var(--portfolio-dock-space) - 1rem);
+  }
+}
+
 .player > .panel {
   --glass-alpha: 0.98;
   --glass-top: 27 24 39;

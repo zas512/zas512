@@ -269,6 +269,17 @@
   gap: 0.25rem;
 }
 
+.calendarSkeleton {
+  --cell: clamp(0.45rem, 1.4vw, 0.95rem);
+  flex-basis: 100%;
+  block-size: calc(7 * var(--cell));
+  margin-block-start: 0.35rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) - 2px), var(--surface) calc(var(--cell) - 2px) var(--cell)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--cell) - 2px), var(--surface) calc(var(--cell) - 2px) var(--cell)),
+    var(--surface-elevated);
+}
+
 @media (max-width: 960px) {
   .week[data-desktop-only],
   .year {

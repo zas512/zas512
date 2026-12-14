@@ -295,7 +295,10 @@ export function GithubActivity() {
                 </a>
               </>
             ) : (
-              "Loading contributions…"
+              <>
+                <span>Loading contributions…</span>
+                <div aria-hidden="true" className={styles.calendarSkeleton} />
+              </>
             )}
           </div>
         )}

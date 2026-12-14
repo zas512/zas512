@@ -3,7 +3,7 @@
 import { inkRevealFrames } from "@/lib/portfolio-theme";
 import { type PortfolioTheme, portfolioThemes, saveTheme } from "@/lib/themes";
 import { usePortfolioTheme } from "@/lib/use-portfolio-theme";
-import { Check, Gamepad2, Leaf, Moon, Sun, Terminal } from "lucide-react";
+import { Check, Gamepad2, Leaf, Moon, Sun, Terminal, X } from "lucide-react";
 import { type MouseEvent, useId, useRef } from "react";
 import { flushSync } from "react-dom";
 
@@ -102,6 +102,12 @@ export function ThemeToggle() {
         className="theme-options liquid-panel"
       >
         <legend className="sr-only">Theme choices</legend>
+        <div className="theme-sheet-header">
+          <span>Appearance</span>
+          <button type="button" aria-label="Close theme choices" popoverTarget={id} popoverTargetAction="hide">
+            <X aria-hidden="true" size={18} />
+          </button>
+        </div>
         {portfolioThemes.map((theme) => {
           const ThemeIcon = icons[theme.id];
           const selected = current.id === theme.id;

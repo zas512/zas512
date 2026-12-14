@@ -5,7 +5,6 @@ import styles from "@/components/site-atmosphere.module.css";
 import { homeTitle, isPreview, siteUrl } from "@/lib/site-seo";
 import { defaultTheme, themeInitScript } from "@/lib/themes";
 import { Analytics } from "@vercel/analytics/next";
-import { Link } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
@@ -41,9 +40,9 @@ export default function RootLayout({
       <body className={styles.site}>
         <SiteAtmosphere />
         <FontPreloads />
-        <Link href="#main-content" className="portfolio-skip">
+        <a href="#main-content" className="portfolio-skip">
           Skip to content
-        </Link>
+        </a>
         <Navbar />
         <div id="main-content" tabIndex={-1}>
           {children}
