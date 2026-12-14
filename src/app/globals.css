@@ -892,7 +892,6 @@ body {
     opacity 0.2s;
 }
 
-.portfolio-action:focus-visible,
 @media (max-width: 36rem) {
   :root {
     --portfolio-dock-space: calc(4.75rem + env(safe-area-inset-bottom));
@@ -903,7 +902,44 @@ body {
   }
 
   #hero {
-    margin-block-start: env(safe-area-inset-top);
+    --hero-mobile-art: clamp(9rem, 29svh, 19rem);
+    margin-block-start: 0;
+    min-block-size: 100svh;
+  }
+
+  #hero .portfolio-hero-content {
+    min-block-size: inherit;
+    padding-block-start: calc(
+      clamp(2rem, 8svh, 5.5rem) + env(safe-area-inset-top)
+    );
+    padding-block-end: calc(var(--portfolio-dock-space) + var(--hero-mobile-art));
+  }
+
+  #hero #hero-title {
+    max-inline-size: 100%;
+    font-size: clamp(2rem, 10vw, 3.25rem);
+    text-wrap: balance;
+  }
+
+  #hero :is([data-hero-scene="ribbon"], [data-hero-scene="water"]) {
+    inset-block-start: 27%;
+  }
+
+  #hero .portfolio-hero-shade {
+    background: linear-gradient(
+      var(--background) 32%,
+      color-mix(in srgb, var(--background) 88%, transparent) 44%,
+      transparent 68%
+    );
+  }
+
+  #hero [data-hero-scene="arcade"] {
+    inset-block-end: var(--portfolio-dock-space);
+    block-size: var(--hero-mobile-art);
+  }
+
+  #hero [data-hero-scene="trace"] {
+    inset-block-end: var(--portfolio-dock-space);
   }
 
   :is(#work-page, #case-study) {
@@ -911,6 +947,7 @@ body {
   }
 }
 
+.portfolio-action:focus-visible,
 .portfolio-skip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

@@ -57,7 +57,7 @@
     inline-size: min(28rem, calc(100% - 1.5rem));
     margin-inline: auto;
     border: 1px solid var(--border-strong);
-    border-radius: 2rem;
+    border-radius: calc(var(--radius) - 2px);
     animation: none;
   }
 

@@ -32,16 +32,20 @@ export default function Hero() {
       <div className="portfolio-hero-content pointer-events-none relative mx-auto min-h-150 w-full max-w-screen-2xl px-5 pt-12 pb-12 md:min-h-[max(42rem,calc(100svh-4rem))] md:px-8 md:pt-20 xl:px-10 xl:pt-41.25">
         <div className="max-w-5xl">
           <h1 className="nd-heading-2xl" id="hero-title">
-            Shipping full-stack <br className="hidden md:block" />
+            Shipping{" "}
+            <span className="max-[36rem]:whitespace-nowrap">full-stack</span>{" "}
+            <br className="hidden md:block" />
             <span className="font-light">
-              products with intelligent, real-time systems.
+              products with intelligent,{" "}
+              <span className="max-[36rem]:whitespace-nowrap">real-time</span>{" "}
+              systems.
             </span>
           </h1>
           <p className="nd-body-xl mt-5 max-w-120 font-medium text-foreground-muted md:mt-6">
             I&apos;m {profile.name}, a full-stack AI engineer building React and
             Next.js apps, Node.js and Python APIs, and real-time voice systems.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 max-[36rem]:mt-[clamp(1.25rem,3.5svh,2.25rem)] max-[36rem]:gap-x-3">
             <Link
               href="#work"
               className="portfolio-action liquid-control liquid-bright pointer-events-auto pl-5"
