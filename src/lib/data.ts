@@ -131,6 +131,70 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "staypak",
+    title: "StayPak",
+    tagline: "A short-stay marketplace for guests and hosts in Pakistan.",
+    description:
+      "StayPak brings property discovery, booking requests, and host management into one marketplace. It includes an Angular web app, an Expo mobile app, and a NestJS API backed by PostgreSQL.",
+    year: "2026",
+    client: "Personal project",
+    role: "Full Stack Developer",
+    stack: ["Angular", "Expo", "React Native", "NestJS", "Prisma", "PostgreSQL"],
+    tags: ["Marketplace", "Mobile", "Full Stack"],
+    problem:
+      "Guests need to compare short stays by location, dates, and capacity. Hosts need a way to manage listings and booking requests.",
+    features: [
+      "Property search by destination, dates, and guest count",
+      "Guest booking and trip views",
+      "Host listing and booking management",
+    ],
+    githubUrl: "https://github.com/zas512/StayPak-Web",
+    type: "fullstack",
+  },
+  {
+    slug: "typeforge",
+    title: "TypeForge",
+    tagline: "A typing practice app with live feedback and mechanical keyboard sounds.",
+    description:
+      "TypeForge pairs timed, word-count, quote, and free-form typing tests with a visual keyboard. It tracks words per minute and accuracy during a session and lets users customize the keyboard and sound.",
+    year: "2026",
+    client: "Personal project",
+    role: "Developer",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Recharts"],
+    tags: ["Developer Tool", "Audio", "Frontend"],
+    problem:
+      "Typing practice needs immediate feedback without interrupting the rhythm of the test.",
+    features: [
+      "Timed, word-count, quote, and free-form modes",
+      "Live speed and accuracy tracking",
+      "On-screen keyboard with configurable sound",
+    ],
+    githubUrl: "https://github.com/zas512/TypeForge",
+    liveUrl: "https://typeforge.vercel.app/",
+    type: "frontend",
+  },
+  {
+    slug: "carecall",
+    title: "CareCall",
+    tagline: "A prototype for tracking daily voice check-ins and escalations.",
+    description:
+      "CareCall explores AI-assisted phone check-ins for seniors. Its local dashboard uses a sample roster to show scheduled, completed, and escalated calls. The NestJS API contains prototype integrations for voice calls and SMS escalation.",
+    year: "2026",
+    client: "Personal project",
+    role: "Full Stack Developer",
+    stack: ["Next.js", "NestJS", "TypeScript", "Vapi", "Twilio"],
+    tags: ["Voice AI", "Healthcare", "Prototype"],
+    problem:
+      "Care teams need a quick way to see who is due for a check-in and which calls need follow-up.",
+    features: [
+      "Daily roster with example call statuses",
+      "Short, voice-first check-in workflow",
+      "Prototype routes for voice webhooks and SMS escalation",
+    ],
+    githubUrl: "https://github.com/zas512/CareCall",
+    type: "fullstack",
+  },
+  {
     slug: "verdict",
     title: "Verdict",
     tagline: "A legal CRM that keeps matters, clients, deadlines, and documents together.",

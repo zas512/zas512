@@ -17,7 +17,10 @@ export const metadata = pageMetadata({
 });
 
 const selected = new Set(hiringProjects.map((project) => project.slug));
-const archive = projects.filter((project) => !selected.has(project.slug));
+const orderedProjects = [
+  ...hiringProjects,
+  ...projects.filter((project) => !selected.has(project.slug)),
+];
 const projectCollection = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
@@ -25,7 +28,7 @@ const projectCollection = {
   url: absoluteUrl("/work"),
   mainEntity: {
     "@type": "ItemList",
-    itemListElement: [...hiringProjects, ...archive].map((project, index) => ({
+    itemListElement: orderedProjects.map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: project.title,
@@ -46,35 +49,26 @@ export default function WorkPage() {
             covers the problem, the build, and the outcome.
           </p>
         </div>
-        <nav aria-label="Project lists" className="flex flex-wrap gap-2">
-          <a href="#selected-projects" className="portfolio-action liquid-control liquid-bright border">
-            Selected case studies <ArrowDown aria-hidden="true" className="size-4" />
-          </a>
-          {archive.length > 0 && (
-            <a href="#more-projects" className="portfolio-action liquid-control border text-foreground">
-              Project archive <ArrowDown aria-hidden="true" className="size-4" />
-            </a>
-          )}
-        </nav>
+        <a href="#selected-projects" className="portfolio-action liquid-control liquid-bright border">
+          Browse work <ArrowDown aria-hidden="true" className="size-4" />
+        </a>
       </header>
 
-      <ScrollReveal scopeId="work-page" />
-      {hiringProjects.length > 0 && (
-        <section id="selected-projects" aria-labelledby="selected-projects-title" className="mt-11 scroll-mt-24 sm:mt-16">
-          <h2 id="selected-projects-title" className="nd-heading-l mb-5 text-foreground">Selected case studies</h2>
-          <div data-reveal-grid="" className={`${styles.indexGrid} grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5`}>
-            {hiringProjects.map((project) => (
-              <WorkProjectCard key={project.slug} project={project} heading="h3" reveal />
-            ))}
-          </div>
-        </section>
-      )}
-      {archive.length > 0 && (
-        <section id="more-projects" aria-labelledby="more-projects-title" className="mt-14 scroll-mt-24 sm:mt-20">
-          <h2 id="more-projects-title" className="nd-heading-l mb-5 text-foreground">Project archive</h2>
-          <WorkArchive projects={archive.map(({ slug, title, tags, year, stack }) => ({ slug, title, tags, year, stack }))} />
-        </section>
-      )}
+      <ScrollReveal scopeId="selected-projects" />
+      <section id="selected-projects" aria-labelledby="selected-projects-title" className="mt-11 scroll-mt-24 sm:mt-16">
+        <h2 id="selected-projects-title" className="nd-heading-l mb-5 text-foreground">Selected Work</h2>
+        <WorkArchive
+          className={styles.indexGrid}
+          projects={orderedProjects.map((project) => ({
+            slug: project.slug,
+            title: project.title,
+            tags: project.tags,
+            year: project.year,
+            stack: project.stack,
+            card: <WorkProjectCard project={project} heading="h3" reveal />,
+          }))}
+        />
+      </section>
       <footer className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 sm:mt-20">
         <p className="font-display text-2xl text-foreground">Have a project in mind?</p>
         <Link href="/#contact" className="portfolio-action liquid-control liquid-bright border">

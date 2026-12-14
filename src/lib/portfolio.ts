@@ -19,6 +19,27 @@ export const projectNotes: Partial<
     }
   >
 > = {
+  staypak: {
+    contribution:
+      "Built an Angular web app, an Expo mobile app, and a NestJS API for the same marketplace.",
+    result:
+      "Guests can browse the marketplace interface, while hosts have dedicated views for listings and booking requests.",
+    flow: ["Find a stay", "Review listing", "Request booking"],
+  },
+  typeforge: {
+    contribution:
+      "Built the typing modes, virtual keyboard, sound controls, and live performance tracking.",
+    result:
+      "Users can practice with different test modes and see their speed and accuracy during the session.",
+    flow: ["Choose mode", "Type", "Review results"],
+  },
+  carecall: {
+    contribution:
+      "Built a sample check-in dashboard and prototyped the voice and SMS integration in NestJS.",
+    result:
+      "The demo roster shows how a care team could review pending, completed, and escalated check-ins.",
+    flow: ["Schedule check-in", "Review call status", "Escalate if needed"],
+  },
   verdict: {
     contribution:
       "Built the legal CRM across the Next.js dashboard, NestJS API, and Python document-search service.",
